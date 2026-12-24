@@ -17,7 +17,6 @@
 <meta name="theme-color" content="#f6f3ec">
 <meta name="geo.region" content="IN-AP">
 <meta name="geo.placename" content="Guntur, Andhra Pradesh">
-<link rel="sitemap" type="application/xml" href="sitemap.xml">
 
 <!-- Icons -->
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -588,7 +587,7 @@ const bar = $('#top-bar');
 addEventListener('scroll', () => bar.classList.toggle('s', scrollY > 20), { passive: true });
 
 /* hero: notes drift with the mouse, then gather toward the app as you scroll */
-const notes = $$('.n'), heroIn = $('#hero-in'), hero = $('#hero');
+const notes = $$('#notes .n'), heroIn = $('#hero-in'), hero = $('#hero');
 let mx = 0, my = 0, sp = 0;
 const small = () => innerWidth < 640;
 const nx = (n) => +(small() && n.dataset.mx ? n.dataset.mx : n.dataset.x), ny = (n) => +(small() && n.dataset.my ? n.dataset.my : n.dataset.y);
