@@ -397,7 +397,7 @@ function demo(){if((db.clients.length||db.leads.length)&&!confirm('This replaces
  db.services=JSON.parse(JSON.stringify(DEF_SVC));if(!F().setup)Object.assign(db.firm,{name:'Demo CA Associates',phone:'9800000000',setup:true});
  db.clients=[{id:'c1',name:'Rohit Sharma',phone:'9876543210',email:'rohit@example.com',pan:'ABCPS1234K',gstin:'',lang:'',notes:'Salaried. Prefers WhatsApp.',svc:['ITR'],got:{'ITR · PAN card':true,'ITR · Aadhaar card':true}},
  {id:'c2',name:'Amit Traders',phone:'9876500001',email:'',pan:'',gstin:'36ABCDE1234F1Z5',lang:'te',notes:'',svc:['GST','TDS'],got:{'GST · Sales invoices':true}},
- {id:'c3',name:'Neha Designs LLP',phone:'9876500002',email:'neha@example.com',pan:'',gstin:'',lang:'formal',notes:'',svc:['ROC','GST'],got:{}}];
+ {id:'c3',name:'Raja Designs LLP',phone:'9876500002',email:'raja@example.com',pan:'',gstin:'',lang:'formal',notes:'',svc:['ROC','GST'],got:{}}];
  db.leads=[{id:'l1',name:'Ravi',phone:'9000000001',email:'',ch:'WhatsApp',msg:'Hi, I need help with GST registration and filing',tag:'GST',st:'Qualified'},{id:'l2',name:'Pooja',phone:'9000000002',email:'',ch:'Email',msg:'Need help with my ITR and Form 16',tag:'ITR',st:'Qualified'},
  {id:'l3',name:'Nikhil',phone:'9000000003',email:'',ch:'Website',msg:'Looking for company setup',tag:'ROC',st:'Qualified'},{id:'l4',name:'Sana',phone:'9000000004',email:'',ch:'WhatsApp',msg:'Hello, are you available?',tag:'General',st:'New'}];
  db.seq=3;db.seqFY={[fy(new Date())]:3};db.fees=[{id:'f1',cid:'c2',desc:'GST filing – Oct',amt:12500,due:d(-7),on:d(-21),paid:false,inv:invNo(1,new Date())},{id:'f2',cid:'c1',desc:'ITR filing FY 2025-26',amt:3500,due:d(2),on:d(-5),paid:false,inv:invNo(2,new Date())},
