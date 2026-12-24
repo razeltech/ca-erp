@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.0.1 (December 2026)
+
+- Website redesigned: a walk through a real morning in the app, a language switcher showing the actual message templates, and plainer styling.
+- Pricing set from a market check: Free with every feature, Pro ₹999 a year.
+
 ## v4.0 (December 2026)
 
 - **Website:** a landing page (`index.html`) with a feature tour, message samples, pricing and FAQ. The app itself is now `app.html`. Link previews for WhatsApp, Telegram, LinkedIn and X.
