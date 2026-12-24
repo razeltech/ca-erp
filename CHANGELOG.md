@@ -2,7 +2,7 @@
 
 ## v4.0.1 (December 2026)
 
-- Website redesigned: a walk through a real morning in the app, a language switcher showing the actual message templates, and plainer styling.
+- Website redesigned as a scroll story: scattered notes in the hero follow the mouse and gather into the app as you scroll; six short steps then light up the exact part of each screen (briefing, outbox, language, work board, UPI QR, saved files).
 - Pricing set from a market check: Free with every feature, Pro ₹999 a year.
 
 ## v4.0 (December 2026)

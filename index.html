@@ -47,114 +47,126 @@
 <style>
 :root{
   --paper:#f6f3ec; --card:#fffdf8; --ink:#1b1e27; --ink2:#4a4f5c; --mute:#7b7f8a;
-  --rule:#ddd6c8; --rule2:#e9e3d6; --green:#1f5f4a; --green2:#e3ede7; --red:#b3261e;
+  --rule:#ddd6c8; --rule2:#e9e3d6; --green:#1f5f4a; --red:#b3261e; --note:#fff2a8;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Telugu",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
-h2{font-size:clamp(30px,3.6vw,42px);line-height:1.12}
 p{margin:0}
-.num{font-variant-numeric:tabular-nums}
-
-/* buttons */
-.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--ink);transition:background .15s,color .15s}
-.btn.dk{background:var(--ink);color:var(--paper)}.btn.dk:hover{background:#000}
+.btn{display:inline-block;padding:13px 22px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--ink);transition:background .15s,transform .15s}
+.btn.dk{background:var(--ink);color:var(--paper)}.btn.dk:hover{background:#000;transform:translateY(-1px)}
 .btn.lt{background:transparent;color:var(--ink)}.btn.lt:hover{background:var(--card)}
-.lnk{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
-/* top */
-.top{border-bottom:1px solid var(--rule)}
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .2s,border-color .2s;border-bottom:1px solid transparent}
+.top.s{background:#f6f3ecee;backdrop-filter:blur(8px);border-color:var(--rule)}
 .top .w{display:flex;align-items:center;height:64px;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{width:28px;height:28px}
 .brand b{font-family:var(--serif);font-size:21px;font-weight:600}
-.brand small{color:var(--mute);font-size:13px;margin-left:2px}
 .top nav{margin-left:auto;display:flex;gap:24px;font-size:15px;color:var(--ink2)}
 .top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
 .top .btn{padding:8px 14px;font-size:14px}
 
 /* hero */
-.hero{padding:72px 0 0}
-.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.05}
-.hero h1 span{display:block}@media(min-width:760px){.hero h1 span{white-space:nowrap}}
-.hero h1 span:nth-child(3){color:var(--green)}
-.hero .sub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;margin-top:32px;align-items:end}
-.hero .lead{font-size:19px;color:var(--ink2);max-width:36em}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.facts li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.facts li span{color:var(--mute)}
-.shot{margin-top:56px;border:1px solid var(--rule);border-radius:10px 10px 0 0;border-bottom:0;overflow:hidden;background:#fff;box-shadow:0 -1px 0 #fff inset,0 30px 60px -30px #1b1e2740}
-.cap{font-size:13.5px;color:var(--mute);padding:10px 0 0}
+.hero{position:relative;height:100vh;min-height:620px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero .in{position:relative;z-index:2;max-width:760px;padding:0 24px;transition:opacity .1s}
+.hero h1{font-size:clamp(42px,6.4vw,84px);line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);margin:22px auto 0;max-width:34em}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero .meta{margin-top:22px;font-size:14px;color:var(--mute)}
+.notes{position:absolute;inset:0;z-index:1;pointer-events:none}
+.n{position:absolute;font-size:14.5px;line-height:1.35;padding:10px 13px;border-radius:4px;box-shadow:0 10px 24px -12px #1b1e2766,0 1px 0 #0000000d;white-space:nowrap;will-change:transform}
+.n.y{background:var(--note);font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#3b3415}
+.n.g{background:#fff;border-radius:10px 10px 10px 2px;font-family:var(--sans);color:var(--ink)}
+.n.g small{display:block;color:#128c7e;font-weight:700;font-size:12px}
+.n.f{background:#fff;border:1px solid var(--rule);font-family:var(--sans);color:var(--ink2);font-size:13.5px}
+.n.f::before{content:"";display:inline-block;width:12px;height:14px;background:#1d6f42;margin-right:8px;vertical-align:-2px;border-radius:2px}
+.n.r{background:#fff;color:var(--red);font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;border:1.5px solid var(--red)}
+.cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{width:1px;height:34px;background:linear-gradient(var(--mute),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* sections */
-section{padding:96px 0}
+/* story */
+.story{position:relative}
+.story .w{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:56px}
+.steps{padding:0 0 16vh}
+.step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step .k{font:600 14px var(--sans);color:var(--green);letter-spacing:.04em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.step .k::after{content:"";height:1px;width:48px;background:var(--green)}
+.step h2{font-size:clamp(32px,3.6vw,48px);line-height:1.08}
+.step p{font-size:19px;color:var(--ink2);margin-top:14px;max-width:24em}
+.stagewrap{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.stage{width:100%;border:1px solid var(--rule);border-radius:12px;background:#fff;box-shadow:0 40px 80px -40px #1b1e2766;overflow:hidden;transition:transform .25s ease-out}
+.bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#efebe3;border-bottom:1px solid var(--rule)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d5cfc3}
+.bar b{margin-left:12px;font:500 12.5px var(--sans);color:var(--ink2);background:#fff;padding:3px 12px;border-radius:5px}
+.bar span{margin-left:auto;font:600 12px var(--sans);color:var(--mute)}
+.view{position:relative;aspect-ratio:16/10;background:#f4f5f9;overflow:hidden}
+.scr{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .5s,transform .6s;display:flex;justify-content:center;background:#fff}
+.scr.on{opacity:1;transform:none}
+.scr .box{position:relative;height:100%;aspect-ratio:16/10}
+.scr .box img{width:100%;height:100%;object-fit:cover}
+.scr.inv .box{aspect-ratio:820/802}
+.hl{position:absolute;border:2.5px solid var(--green);border-radius:8px;box-shadow:0 0 0 9999px #1b1e2759;transition:all .6s cubic-bezier(.6,.05,.2,1);opacity:0;pointer-events:none}
+.hl.on{opacity:1}
+.ping{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--green);opacity:0;transition:opacity .3s}
+.ping.on{opacity:1}
+.ping::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--green);animation:ping 1.4s infinite}
+@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.ov{position:absolute;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s;pointer-events:none}
+.ov.on{opacity:1;transform:none}
+.chat{left:4%;bottom:6%;width:min(380px,62%);background:#efe7dc;border-radius:12px;box-shadow:0 20px 40px -18px #000a;overflow:hidden}
+.chat .hd{background:var(--green);color:#fff;font-size:13px;padding:8px 12px;display:flex;justify-content:space-between}
+.chat .hd em{font-style:normal;background:#ffffff2e;border-radius:99px;padding:0 8px}
+.chat .bub{margin:12px;background:#d9fdd3;border-radius:8px 0 8px 8px;padding:9px 11px;font-size:13.5px;line-height:1.5;min-height:84px;transition:opacity .25s}
+.stamp{left:73%;top:57%;white-space:nowrap;transform:rotate(-9deg) scale(1.6);border:3px double var(--red);color:var(--red);font:700 13px/1.2 var(--sans);letter-spacing:.12em;padding:6px 10px;border-radius:4px;background:#fffdf8ee;text-align:center;opacity:0;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stamp small{display:block;font-size:10px;letter-spacing:.05em}
+.stamp.on{opacity:1;transform:rotate(-9deg) scale(1)}
+.files{inset:0;display:grid;place-items:center;background:#1b1e27b3;transform:none}
+.files .card{background:var(--card);border-radius:10px;width:min(430px,84%);padding:18px 20px;box-shadow:0 30px 60px -20px #000c;font-size:14px;transform:translateY(16px);transition:transform .5s}
+.files.on .card{transform:none}
+.files .path{font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.files .row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--rule2);font-variant-numeric:tabular-nums}
+.files .row span{color:var(--mute)}
+.files .row.d{padding-left:18px}
+.files .tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.files .tags b{font-size:12px;font-weight:600;background:#e3ede7;color:var(--green);padding:3px 9px;border-radius:99px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.dots i{width:22px;height:3px;border-radius:2px;background:#cbc2af;transition:background .3s,width .3s;cursor:pointer}
+.dots i.on{background:var(--green);width:36px}
+
+/* later sections */
+section{padding:110px 0}
 .rule{border-top:1px solid var(--rule)}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;margin-bottom:56px}
-.intro p{color:var(--ink2);font-size:18px;align-self:end}
-
-/* morning timeline */
-.day{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1.5fr);gap:32px;padding:44px 0;border-top:1px solid var(--rule);align-items:start}
-.day:last-child{border-bottom:1px solid var(--rule)}
-.day time{font-family:var(--serif);font-size:22px;color:var(--green);font-variant-numeric:tabular-nums;padding-top:2px}
-.day h3{font-size:25px;line-height:1.2;margin-bottom:12px}
-.day p{color:var(--ink2)}
-.day p+p{margin-top:10px}
-.day .pic{position:relative;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff}
-.stamp{position:absolute;right:22px;bottom:22px;transform:rotate(-8deg);border:3px double var(--red);color:var(--red);font:700 15px/1.2 var(--sans);letter-spacing:.12em;padding:8px 12px;border-radius:4px;background:#fffdf8e6;text-align:center}
-.stamp small{display:block;font-size:10.5px;letter-spacing:.06em;font-weight:600}
-
-/* languages */
-.lang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.lang .pick{display:flex;gap:0;margin:26px 0 18px;border:1px solid var(--ink);border-radius:6px;overflow:hidden;width:max-content;max-width:100%}
-.lang .pick button{font:600 15px var(--sans);background:transparent;border:0;border-right:1px solid var(--ink);padding:9px 16px;cursor:pointer;color:var(--ink)}
-.lang .pick button:last-child{border-right:0}
-.lang .pick button.on{background:var(--ink);color:var(--paper)}
-.lang .note{font-size:15px;color:var(--mute)}
-.chat{background:#e9e2d6;border-radius:14px;overflow:hidden;border:1px solid var(--rule);max-width:460px;justify-self:end;width:100%}
-.chat .hd{background:#1f5f4a;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:15px}
-.chat .hd i{width:34px;height:34px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;font-style:normal;font-weight:700}
-.chat .hd small{display:block;opacity:.75;font-size:12.5px}
-.chat .bd{padding:22px 16px 26px;min-height:210px}
-.bub{background:#d9fdd3;border-radius:10px 0 10px 10px;padding:10px 12px 8px;margin-left:auto;max-width:92%;font-size:15.5px;line-height:1.55;white-space:pre-wrap;box-shadow:0 1px 0 #0000001a;position:relative}
-.bub .t{display:block;text-align:right;font-size:11.5px;color:#667;margin-top:4px}
-
-/* index of features */
-.idx{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--ink)}
-.idx div{padding:18px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px}
-.idx b{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.3}
+.sh{max-width:640px;margin-bottom:48px}
+.sh h2{font-size:clamp(32px,3.8vw,46px);line-height:1.08}
+.sh p{font-size:18.5px;color:var(--ink2);margin-top:14px}
+.idx{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.idx div{padding:20px 0;border-top:1px solid var(--rule)}
+.idx b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:4px}
 .idx span{color:var(--ink2);font-size:15.5px}
-
-/* privacy */
-.priv{background:var(--green);color:#eef4f0}
-.priv .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px}
-.priv h2{color:#fff}
-.priv .lead{font-size:18.5px;margin-top:20px;color:#d5e4dc}
-.priv dl{margin:0;border-top:1px solid #ffffff40}
-.priv dt{font-family:var(--serif);font-size:20px;color:#fff;padding-top:16px}
-.priv dd{margin:4px 0 0;padding-bottom:16px;border-bottom:1px solid #ffffff40;color:#d5e4dc;font-size:15.5px}
-
-/* pricing */
-.plans{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}
-.plan{padding:32px 32px 30px;display:flex;flex-direction:column}
+.plans{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--card)}
+.plan{padding:34px;display:flex;flex-direction:column}
 .plan+.plan{border-left:1px solid var(--ink)}
 .plan h3{font-size:22px}
-.plan .amt{font-family:var(--serif);font-size:48px;line-height:1;margin:16px 0 6px}
+.plan .amt{font-family:var(--serif);font-size:52px;line-height:1;margin:16px 0 8px}
 .plan .amt small{font:500 16px var(--sans);color:var(--mute)}
 .plan .who{color:var(--ink2);font-size:15.5px;margin-bottom:18px}
-.plan ul{margin:0 0 24px;padding:0;list-style:none;flex:1}
+.plan ul{margin:0 0 26px;padding:0;list-style:none;flex:1}
 .plan li{padding:8px 0;border-top:1px solid var(--rule2);font-size:15.5px}
 .plan .btn{text-align:center}
-.mkt{margin-top:22px;color:var(--ink2);font-size:15.5px;max-width:54em}
-
-/* faq */
+.mkt{margin-top:20px;color:var(--ink2);font-size:15.5px;max-width:54em}
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:56px}
+.faq h2{font-size:clamp(32px,3.8vw,46px);line-height:1.08}
 .faq details{border-top:1px solid var(--rule);padding:16px 0}
 .faq details:last-child{border-bottom:1px solid var(--rule)}
 .faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:20px}
@@ -162,216 +174,280 @@ section{padding:96px 0}
 .faq summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;color:var(--mute)}
 .faq details[open] summary::after{content:"−"}
 .faq details p{color:var(--ink2);margin-top:8px;font-size:16px}
-
-/* end */
-.end{text-align:left}
-.end h2{max-width:18ch}
-.end .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-footer{border-top:1px solid var(--rule);padding:32px 0 48px;font-size:14px;color:var(--mute)}
+.end{text-align:center}
+.end h2{font-size:clamp(36px,5vw,64px);line-height:1.05}
+.end p{font-size:19px;color:var(--ink2);margin-top:16px}
+.end .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+footer{border-top:1px solid var(--rule);padding:30px 0 44px;font-size:14px;color:var(--mute)}
 footer .w{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
 footer p{max-width:60ch}
 
+/* phones and tablets: stage pinned on top, text scrolls beneath */
 @media(max-width:900px){
-  .hero .sub,.intro,.lang,.priv .w,.faq{grid-template-columns:1fr;gap:28px}
-  .day{grid-template-columns:1fr;gap:14px;padding:36px 0}
-  .idx{grid-template-columns:1fr}
-  .chat{justify-self:start}
-  section{padding:72px 0}
+  .top nav{display:none}.top .btn{margin-left:auto}
+  .story .w{grid-template-columns:1fr;gap:0}
+  .stagewrap{order:-1;top:64px;height:auto;padding:10px 0 14px;z-index:5;background:linear-gradient(var(--paper) 88%,transparent)}
+  .steps{padding-bottom:30vh}
+  .step{min-height:62vh;justify-content:flex-start;padding-top:8vh}
+  .step p{font-size:17px}
+  .idx{grid-template-columns:1fr 1fr}
+  .faq{grid-template-columns:1fr;gap:24px}
+  section{padding:80px 0}
+  .dots{display:none}
 }
 @media(max-width:640px){
   body{font-size:16px}
-  .top nav{display:none}.top .btn{margin-left:auto}
-  .brand small{display:none}
-  .hero{padding-top:44px}
-  .shot{margin-top:40px}
-  .idx div{grid-template-columns:1fr;gap:4px}
+  .n{font-size:12.5px;padding:8px 10px}
+  .n.hide-m{display:none}
+  .idx{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr}.plan+.plan{border-left:0;border-top:1px solid var(--ink)}
   .plan{padding:26px 22px}
-  .stamp{right:12px;bottom:12px;font-size:12px;padding:6px 9px}
-  .lang .pick button{padding:9px 11px;font-size:14px}
+  .chat{width:78%}
+  .chat .bub{font-size:12px;min-height:0}
+  .stamp{font-size:9px;padding:4px 6px;left:58%;top:60%}
+  .files .card{font-size:12.5px;padding:12px 14px}
+  .files .row{padding:4px 0}
+  .files .row.d+.row.d{display:none}
+  .files .path{margin-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
 
-<header class="top"><div class="w">
-  <a class="brand" href="#top"><img src="favicon.svg" alt=""><b>Practice Hub</b><small>by Razel Tech</small></a>
-  <nav><a href="#morning">How it works</a><a href="#languages">Languages</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+<header class="top" id="top-bar"><div class="w">
+  <a class="brand" href="#"><img src="favicon.svg" alt=""><b>Practice Hub</b></a>
+  <nav><a href="#story">How it works</a><a href="#more">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
   <a class="btn dk" href="app.html">Open the app</a>
 </div></header>
 
-<main id="top">
-
-<div class="hero"><div class="w">
-  <h1><span>Who owes documents.</span><span>Who owes fees.</span><span>What's due this week.</span></h1>
-  <div class="sub">
-    <div>
-      <p class="lead">Practice Hub goes through your client list every morning and writes the follow-ups for you: in English, Hindi or Telugu, ready to send on WhatsApp. It's built for CAs and tax consultants who run the practice themselves.</p>
-      <div class="cta"><a class="btn dk" href="app.html">Start using it, free</a><a class="btn lt" href="app.html?demo">Look around with sample clients</a></div>
-    </div>
-    <ul class="facts">
-      <li>Sign-up <span>None</span></li>
-      <li>Internet needed <span>Only to open WhatsApp</span></li>
-      <li>Where your data lives <span>On your computer</span></li>
-      <li>Price <span>Free · Pro ₹999 a year</span></li>
-    </ul>
+<main>
+<div class="hero" id="hero">
+  <div class="notes" id="notes" aria-hidden="true">
+    <div class="n y" data-x="9" data-y="20" data-mx="5" data-my="10" data-r="-6" data-d="1.4">Amit Traders: ₹12,500<br>pending since Oct!</div>
+    <div class="n g" data-x="72" data-y="17" data-mx="36" data-my="15.5" data-r="3" data-d="1"><small>Neha Designs</small>Bank statement send chesthanu sir</div>
+    <div class="n r" data-x="80" data-y="62" data-mx="6" data-my="80" data-r="7" data-d="1.7">GSTR-9 due 31 Dec</div>
+    <div class="n f hide-m" data-x="5" data-y="58" data-r="-3" data-d=".8">clients_final_v3 (2).xlsx</div>
+    <div class="n y hide-m" data-x="17" data-y="78" data-r="4" data-d="1.2">Rohit ITR fee — ask?</div>
+    <div class="n g hide-m" data-x="66" data-y="80" data-r="-4" data-d=".9"><small>Mehta &amp; Sons</small>Sir DIR-3 KYC done aa?</div>
+    <div class="n y hide-m" data-x="85" data-y="38" data-r="-8" data-d="1.5">TDS deposit 7th</div>
+    <div class="n f hide-m" data-x="3" data-y="36" data-r="5" data-d="1.1">ack no. — check portal</div>
   </div>
-  <div class="shot"><img src="assets/dash.webp" width="1440" height="900" alt="Practice Hub dashboard: today's briefing, pending fees, messages ready to send and upcoming deadlines" fetchpriority="high"></div>
+  <div class="in" id="hero-in">
+    <h1>Stop running your practice <em>from memory.</em></h1>
+    <p class="lead">Practice Hub turns your client list into today's to-do list, with every WhatsApp follow-up already written.</p>
+    <div class="cta"><a class="btn dk" href="app.html">Start free</a><a class="btn lt" href="app.html?demo">See it with sample clients</a></div>
+    <p class="meta">For CAs and tax consultants · No sign-up · Works offline</p>
+  </div>
+  <div class="cue">Scroll<i></i></div>
+</div>
+
+<div class="story" id="story"><div class="w">
+  <div class="steps">
+    <div class="step" data-i="0"><div class="k">01</div><h2>One list, every morning.</h2><p>Overdue fees, missing documents and close deadlines, counted for you.</p></div>
+    <div class="step" data-i="1"><div class="k">02</div><h2>The follow-ups are already written.</h2><p>Ten reminders, ready. Click WhatsApp, press send.</p></div>
+    <div class="step" data-i="2"><div class="k">03</div><h2>In the language they read.</h2><p>English, Hindi or Telugu, set once for each client.</p></div>
+    <div class="step" data-i="3"><div class="k">04</div><h2>Every filing, tracked to done.</h2><p>From waiting for documents to filed, with the acknowledgement number.</p></div>
+    <div class="step" data-i="4"><div class="k">05</div><h2>Invoices they pay by scan.</h2><p>GST breakup, and a UPI QR for the exact amount.</p></div>
+    <div class="step" data-i="5"><div class="k">06</div><h2>Nothing leaves your computer.</h2><p>No server, no login, no tracking. It works offline.</p></div>
+  </div>
+  <div class="stagewrap">
+    <div style="width:100%">
+      <div class="stage" id="stage">
+        <div class="bar"><i></i><i></i><i></i><b id="lbl">Dashboard</b><span id="cnt">1 / 6</span></div>
+        <div class="view">
+          <div class="scr on" data-s="dash"><div class="box"><img src="assets/dash.webp" width="1440" height="900" alt="Dashboard with today's briefing"></div></div>
+          <div class="scr" data-s="out"><div class="box"><img src="assets/out.webp" width="1440" height="900" alt="Outbox with messages ready to send" loading="lazy"></div></div>
+          <div class="scr" data-s="work"><div class="box"><img src="assets/work.webp" width="1440" height="900" alt="Work board with filing status" loading="lazy"><div class="ov stamp" id="stamp">FILED<small>ACK AA3612250123456</small></div></div></div>
+          <div class="scr inv" data-s="inv"><div class="box"><img src="assets/invoice-crop.webp" width="820" height="802" alt="GST invoice with UPI QR code" loading="lazy"></div></div>
+          <div class="hl" id="hl"></div>
+          <div class="ping" id="ping"></div>
+          <div class="ov chat" id="chat"><div class="hd">Amit Traders <em id="chatL">తెలుగు</em></div><div class="bub" id="chatB"></div></div>
+          <div class="ov files" id="files"><div class="card">
+            <div class="path">This PC › Documents › Practice Hub Data</div>
+            <div class="row"><b>ca-hub-data.json</b><span>today, 9:52 am</span></div>
+            <div class="row"><b>Backups</b><span>one file a day</span></div>
+            <div class="row d"><span>ca-hub-2026-12-25.json</span><span>25 Dec</span></div>
+            <div class="row d"><span>ca-hub-2026-12-24.json</span><span>24 Dec</span></div>
+            <div class="row d"><span>ca-hub-2026-12-23.json</span><span>23 Dec</span></div>
+            <div class="tags"><b>Not uploaded anywhere</b><b>Works offline</b><b>PIN lock</b></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
 </div></div>
 
-<section id="morning" class="rule"><div class="w">
-  <div class="intro">
-    <h2>A Monday in late December, with Practice Hub</h2>
-    <p>GSTR-9 is due on the 31st, two clients still haven't paid last quarter's fee, and three haven't sent their documents. This is what the first half hour looks like.</p>
-  </div>
-
-  <div class="day">
-    <time>9:30</time>
-    <div><h3>Open the dashboard</h3><p>The briefing at the top has already done the sums: ₹12,500 overdue, most of it with Amit Traders, GSTR-9 due in six days for two clients, three clients still missing documents.</p><p>No spreadsheet to scroll and no WhatsApp history to search.</p></div>
-    <div class="pic"><img src="assets/brief.webp" width="1192" height="466" alt="The daily briefing and totals on the dashboard" loading="lazy"></div>
-  </div>
-
-  <div class="day">
-    <time>9:34</time>
-    <div><h3>Send ten messages in five minutes</h3><p>The Outbox holds every message due today: fee reminders, missing-document lists, deadline alerts and replies to new inquiries. Each one is written in the language you set for that client.</p><p>Click <b>WhatsApp</b> and the chat opens with the text filled in. Read it, press send.</p></div>
-    <div class="pic"><img src="assets/out.webp" width="1440" height="900" alt="Outbox with messages ready to send" loading="lazy"></div>
-  </div>
-
-  <div class="day">
-    <time>9:41</time>
-    <div><h3>Mark a return filed</h3><p>The work board shows every filing due in the next 30 days, from <i>waiting for documents</i> to <i>filed</i>. Cards move on their own as documents are ticked off.</p><p>Mark one filed, type the acknowledgement number, and the client gets a confirmation that quotes it.</p></div>
-    <div class="pic"><img src="assets/work.webp" width="1440" height="900" alt="Work tracker board with filing status columns" loading="lazy"><div class="stamp">FILED<small>ACK AA3612250123456</small></div></div>
-  </div>
-
-  <div class="day">
-    <time>9:50</time>
-    <div><h3>Send an invoice they can pay from their phone</h3><p>Invoices are numbered for the financial year and show your GSTIN, the SAC code, place of supply, and CGST + SGST or IGST depending on the client's state.</p><p>Unpaid ones carry a UPI QR code for the exact amount. The client scans it with GPay or PhonePe, and the amount is already filled in.</p></div>
-    <div class="pic"><img src="assets/invoice-crop.webp" width="820" height="802" alt="GST tax invoice with a UPI QR code" loading="lazy" style="max-height:500px;width:auto;margin:0 auto"></div>
-  </div>
-</div></section>
-
-<section id="languages" class="rule"><div class="w lang">
-  <div>
-    <h2>The same reminder, in the language the client actually reads</h2>
-    <p style="color:var(--ink2);font-size:18px;margin-top:18px">Set a language once for each client. Names, amounts, dates and your UPI ID fill themselves in. These are the app's own templates, word for word.</p>
-    <div class="pick" role="tablist"><button class="on" data-l="0">English</button><button data-l="1">Formal</button><button data-l="2">हिन्दी</button><button data-l="3">తెలుగు</button></div>
-    <p class="note">Every message can also be sent by email or copied.</p>
-  </div>
-  <div class="chat" aria-live="polite">
-    <div class="hd"><i>R</i><div>Ramesh Kumar<small>Client · ITR</small></div></div>
-    <div class="bd"><div class="bub" id="bub"></div></div>
-  </div>
-</div></section>
-
-<section class="rule"><div class="w">
-  <div class="intro">
-    <h2>Also in the app</h2>
-    <p>Everything below works offline, in the same single file, with no add-ons to buy.</p>
-  </div>
+<section id="more" class="rule"><div class="w">
+  <div class="sh"><h2>And the rest of the practice.</h2><p>All in the same app, all offline, nothing extra to buy.</p></div>
   <div class="idx">
-    <div><b>Compliance calendar</b><span>GSTR-1, 3B, 9, CMP-08, TDS, advance tax, ITR, tax audit, AOC-4, MGT-7, DIR-3 KYC and LLP forms, each shown with the clients it affects. Add your own.</span></div>
-    <div><b>Due-date extensions</b><span>When a date is extended, click <i>Extend</i> and enter the new one. Reminders and work cards follow it.</span></div>
-    <div><b>Recurring fees</b><span>Monthly, quarterly or yearly retainers raise their own invoice on the right day.</span></div>
-    <div><b>Client statements</b><span>Invoices, payments and the running balance for one client. Print it or send the summary.</span></div>
-    <div><b>Document checklists</b><span>A checklist for each service. Tick documents as they arrive; the reminder lists only what's still missing.</span></div>
-    <div><b>Inquiries</b><span>Log new leads. Each is tagged by service and gets a reply drafted.</span></div>
-    <div><b>Import from Excel</b><span>Bring in your client list from .xlsx or CSV. Columns are matched for you; duplicates are skipped.</span></div>
-    <div><b>Payments &amp; receipts</b><span>Record UPI, cash or bank payments with a reference and print a receipt.</span></div>
-    <div><b>Assistant</b><span>Ask "who owes me money?" or "draft a reminder for Rohit in Telugu". Works without an AI subscription.</span></div>
-    <div><b>PIN lock</b><span>Keeps others using the same computer or phone out, with auto-lock when idle.</span></div>
-    <div><b>Install as an app</b><span>On Windows, Mac, Android or iPhone, with its own icon and window.</span></div>
-    <div><b>Backups</b><span>Auto-save to a folder you choose, with one backup file per day.</span></div>
+    <div><b>Compliance calendar</b><span>GST, TDS, income tax and ROC dates, with the clients each affects.</span></div>
+    <div><b>Date extensions</b><span>Click Extend once; every reminder follows the new date.</span></div>
+    <div><b>Recurring fees</b><span>Monthly or yearly retainers invoice themselves.</span></div>
+    <div><b>Client statements</b><span>Invoices, payments and balance for one client.</span></div>
+    <div><b>Document checklists</b><span>Tick papers as they come; reminders list only what's missing.</span></div>
+    <div><b>Import from Excel</b><span>Bring your client list in from .xlsx or CSV.</span></div>
+    <div><b>Inquiries</b><span>New leads tagged by service, with a reply drafted.</span></div>
+    <div><b>Assistant</b><span>"Who owes me money?" answered offline, no AI key needed.</span></div>
+    <div><b>Install as an app</b><span>On Windows, Mac, Android or iPhone.</span></div>
   </div>
 </div></section>
 
-<section id="privacy" class="priv"><div class="w">
-  <div>
-    <h2>Your clients' PAN, GSTIN and fees never leave your computer</h2>
-    <p class="lead">There's no Practice Hub server and no account. The app runs entirely in your browser and saves to your own disk. We couldn't see your client list if we wanted to.</p>
-  </div>
-  <dl>
-    <dt>No upload, ever</dt><dd>Data is kept in the browser and, if you link a folder, in a file on your computer with daily backups.</dd>
-    <dt>No tracking</dt><dd>The website and the app have no analytics, no cookies and no third-party scripts.</dd>
-    <dt>AI is optional</dt><dd>Nothing needs AI. If you want it, free local AI (Ollama) runs on your own PC, so even that stays private.</dd>
-  </dl>
-</div></section>
-
-<section id="pricing"><div class="w">
-  <div class="intro">
-    <h2>Pricing</h2>
-    <p>The whole app is free. Pro is for practitioners who want the season's due-date changes sent to them and someone to call when they're stuck.</p>
-  </div>
+<section id="pricing" class="rule"><div class="w">
+  <div class="sh"><h2>Free. Pro if you want help.</h2><p>Pro sends you the season's due-date changes and gives you a person to call.</p></div>
   <div class="plans">
     <div class="plan">
       <h3>Free</h3>
       <div class="amt">₹0</div>
-      <p class="who">Every feature, unlimited clients, for as long as you use it.</p>
-      <ul><li>Clients, documents, deadlines and work board</li><li>Messages in four languages</li><li>GST invoices, UPI QR, statements, recurring fees</li><li>Excel import, PIN lock, offline app</li></ul>
+      <p class="who">Every feature, unlimited clients.</p>
+      <ul><li>Clients, documents, deadlines, work board</li><li>Messages in four languages</li><li>GST invoices, UPI QR, statements</li><li>Excel import, PIN lock, offline app</li></ul>
       <a class="btn lt" href="app.html">Start free</a>
     </div>
     <div class="plan">
       <h3>Pro</h3>
       <div class="amt">₹999 <small>a year + GST</small></div>
       <p class="who">For a practice that would rather not track extensions itself.</p>
-      <ul><li>Everything in Free</li><li>Due-date extensions and new filings sent to you each season</li><li>WhatsApp support from a person</li><li>We import your existing client list for you</li></ul>
+      <ul><li>Everything in Free</li><li>Due-date changes sent to you each season</li><li>WhatsApp support from a person</li><li>We import your client list for you</li></ul>
       <a class="btn dk" href="#contact" data-buy>Get Pro</a>
     </div>
   </div>
-  <p class="mkt">Cloud practice software for CA firms usually costs ₹5,000 to ₹7,000 a year, because it's built for teams. Practice Hub is built for one practitioner on one computer, and priced for that.</p>
+  <p class="mkt">Cloud software for CA firms usually costs ₹5,000 to ₹7,000 a year because it's built for teams. Practice Hub is built for one practitioner, and priced for that.</p>
 </div></section>
 
 <section id="faq" class="rule"><div class="w faq">
-  <h2>Questions practitioners ask</h2>
+  <h2>Questions</h2>
   <div>
-    <details><summary>Where exactly is my data stored?</summary><p>In your browser on this device, and in a folder on your computer if you link one (Settings → Data), with one backup file per day. Practice Hub has no server, so nobody else has a copy.</p></details>
-    <details><summary>What happens if I clear my browser or change computers?</summary><p>If you've linked a folder, your data is safe there. You can also export a backup file at any time and restore it on another computer.</p></details>
-    <details><summary>Does it replace Tally or the filing utilities?</summary><p>No. It runs the front office of your practice: follow-ups, documents, fees and deadlines. Keep filing and bookkeeping in the software you already use.</p></details>
-    <details><summary>Does it send WhatsApp messages by itself?</summary><p>No. It opens the chat with the message filled in, and you press send. That keeps your number safe from spam blocks.</p></details>
-    <details><summary>Are the invoices GST compliant?</summary><p>They show both GSTINs, the SAC code, place of supply, CGST + SGST or IGST, the amount in words and a serial number for the financial year. Review the format for your own practice before relying on it.</p></details>
-    <details><summary>Are the due dates always right?</summary><p>They follow the standard statutory calendar. When a date is extended, enter the new one with <i>Extend</i>. Pro subscribers get the season's changes sent to them. Always confirm on the official portal.</p></details>
-    <details><summary>Can I use it on my phone?</summary><p>Yes, in the browser or installed to the home screen. Data stays on the device you use, so pick one main device or move data with a backup file.</p></details>
-    <details><summary>Can my staff use it?</summary><p>Not yet. It's built for one person on one device today. Shared access for firms is planned.</p></details>
+    <details><summary>Where is my data stored?</summary><p>In your browser on this device, and in a folder on your computer if you link one, with a backup file for each day. There is no Practice Hub server.</p></details>
+    <details><summary>What if I clear my browser or change computers?</summary><p>Your linked folder still has everything. You can also export a backup and restore it on another computer.</p></details>
+    <details><summary>Does it replace Tally or the filing utilities?</summary><p>No. It handles follow-ups, documents, fees and deadlines. Keep filing and bookkeeping where they are.</p></details>
+    <details><summary>Does it send WhatsApp messages by itself?</summary><p>No. It opens the chat with the message typed; you press send. Your number stays safe from spam blocks.</p></details>
+    <details><summary>Are the invoices GST compliant?</summary><p>They show both GSTINs, SAC, place of supply, CGST + SGST or IGST, amount in words and a serial number per financial year. Review the format for your practice before relying on it.</p></details>
+    <details><summary>Are the due dates always right?</summary><p>They follow the standard calendar. When a date is extended, use Extend. Always confirm on the official portal.</p></details>
+    <details><summary>Can my staff use it?</summary><p>Not yet. It's built for one person on one device. Shared access for firms is planned.</p></details>
   </div>
 </div></section>
 
-<section id="contact" class="rule"><div class="w end">
-  <h2>Try it on tomorrow morning's list.</h2>
-  <p style="color:var(--ink2);font-size:18px;margin-top:14px;max-width:40em">Open the app, add a few clients or load the sample ones, and see what it writes for you. It takes about two minutes.</p>
+<section id="contact" class="rule end"><div class="w">
+  <h2>Try it on tomorrow's list.</h2>
+  <p>Two minutes to set up. Free, private and offline.</p>
   <div class="cta"><a class="btn dk" href="app.html">Open Practice Hub</a><a class="btn lt" href="app.html?demo">Sample clients</a><span id="contactBtns" style="display:contents"></span></div>
 </div></section>
 </main>
 
 <footer><div class="w">
   <div>© 2026 Razel Tech · Practice Hub</div>
-  <p>Practice Hub is not tax advice. Due dates are indicative; confirm them on the official portals. Practice Hub does not collect or store your data.</p>
+  <p>Not tax advice. Due dates are indicative; confirm them on the official portals. Practice Hub does not collect or store your data.</p>
 </div></footer>
 
 <script>
 /* Contact details for the Pro button. Fill these in to show "WhatsApp us" / "Email us". */
 const CONTACT = { whatsapp: '', email: '' };   // e.g. whatsapp: '919800000000', email: 'hello@yourfirm.in'
 
-const MSG = [
-  "Hello Ramesh, a gentle reminder that ₹5,000 for ITR filing FY 2025-26 is pending (due 20 Dec 2026, 5 days overdue). Pay here: yourfirm@okaxis. Thank you!",
-  "Dear Ramesh,\n\nThis is a reminder that our fee of ₹5,000 towards ITR filing FY 2025-26 is outstanding (due on 20 Dec 2026, overdue by 5 days). Kindly arrange the payment at your earliest convenience: yourfirm@okaxis.\n\nRegards,",
-  "नमस्ते Ramesh जी, याद दिलाना चाहते हैं कि ITR filing FY 2025-26 के लिए ₹5,000 का भुगतान बाकी है (देय तिथि 20 Dec 2026, 5 दिन से बकाया)। भुगतान यहाँ करें: yourfirm@okaxis। धन्यवाद!",
-  "నమస్కారం Ramesh గారు, ITR filing FY 2025-26 కోసం ₹5,000 చెల్లింపు ఇంకా పెండింగ్‌లో ఉంది (గడువు తేదీ 20 Dec 2026, 5 రోజులుగా బాకీ). దయచేసి ఇక్కడ చెల్లించండి: yourfirm@okaxis. ధన్యవాదాలు!"
-];
-const bub = document.getElementById('bub');
-function showLang(i) {
-  bub.textContent = MSG[i];
-  const t = document.createElement('span'); t.className = 't'; t.textContent = '9:34 am ✓✓'; bub.appendChild(t);
-  document.querySelectorAll('.pick button').forEach((b) => b.classList.toggle('on', +b.dataset.l === i));
-}
-document.querySelectorAll('.pick button').forEach((b) => b.addEventListener('click', () => showLang(+b.dataset.l)));
-showLang(0);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 
+/* top bar background once scrolled */
+const bar = $('#top-bar');
+addEventListener('scroll', () => bar.classList.toggle('s', scrollY > 20), { passive: true });
+
+/* hero: notes drift with the mouse, then gather toward the app as you scroll */
+const notes = $$('.n'), heroIn = $('#hero-in'), hero = $('#hero');
+let mx = 0, my = 0, sp = 0;
+const small = () => innerWidth < 640;
+const nx = (n) => +(small() && n.dataset.mx ? n.dataset.mx : n.dataset.x), ny = (n) => +(small() && n.dataset.my ? n.dataset.my : n.dataset.y);
+function placeNotes() { notes.forEach((n) => { n.style.left = nx(n) + '%'; n.style.top = ny(n) + '%'; }); }
+placeNotes();
+function drawNotes() {
+  const W = innerWidth, H = hero.offsetHeight;
+  notes.forEach((n) => {
+    const d = +n.dataset.d, r = +n.dataset.r;
+    const cx = (W * nx(n)) / 100, cy = (H * ny(n)) / 100;
+    const tx = (W * 0.62 - cx) * sp, ty = (H * 1.05 - cy) * sp;          // gather toward where the app appears
+    const px = calm ? 0 : mx * 22 * d, py = calm ? 0 : my * 16 * d;
+    n.style.transform = `translate(${px + tx}px,${py + ty}px) rotate(${r * (1 - sp)}deg) scale(${1 - sp * 0.55})`;
+    n.style.opacity = 1 - sp * 1.1;
+  });
+  heroIn.style.opacity = 1 - sp * 1.4;
+  heroIn.style.transform = `translateY(${-sp * 40}px)`;
+}
+hero.addEventListener('mousemove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; requestAnimationFrame(drawNotes); });
+addEventListener('scroll', () => { sp = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.75))); requestAnimationFrame(drawNotes); }, { passive: true });
+addEventListener('resize', () => { placeNotes(); drawNotes(); });
+drawNotes();
+
+/* story: each step picks a screen, a highlight and an overlay */
+const STEPS = [
+  { s: 'dash', lbl: 'Dashboard', hl: [18.6, 18.8, 79.4, 28.7] },
+  { s: 'out', lbl: 'Outbox', hl: [19.9, 29, 77, 20], ping: [86.8, 39.5] },
+  { s: 'out', lbl: 'Outbox', hl: [22.6, 45.3, 9.8, 4.2], ov: 'chat' },
+  { s: 'work', lbl: 'Work', hl: [18.6, 53, 79.4, 46.5], ov: 'stamp' },
+  { s: 'inv', lbl: 'Invoice', hl: [74.5, 62.8, 17.2, 17.2] },
+  { s: 'dash', lbl: 'Saved on this computer', ov: 'files' }
+];
+const hl = $('#hl'), ping = $('#ping'), stage = $('#stage'), dots = $('#dots');
+const steps = $$('.step');
+steps.forEach((st, i) => { const d = document.createElement('i'); d.title = st.querySelector('h2').textContent; d.onclick = () => st.scrollIntoView({ behavior: 'smooth', block: 'center' }); dots.appendChild(d); });
+let cur = -1;
+function place(el, box, r) {   // r is in % of the screenshot box; convert to % of the view
+  const v = box.parentElement.parentElement.getBoundingClientRect(), b = box.getBoundingClientRect();
+  const ox = ((b.left - v.left) / v.width) * 100, sx = b.width / v.width;
+  el.style.left = ox + r[0] * sx + '%'; el.style.top = r[1] + '%';
+  if (r.length > 2) { el.style.width = r[2] * sx + '%'; el.style.height = r[3] + '%'; }
+}
+function mark() {   // highlight and pulse for the current step
+  const S = STEPS[cur], box = $(`.scr[data-s="${S.s}"] .box`);
+  hl.classList.toggle('on', !!S.hl); if (S.hl) place(hl, box, S.hl);
+  ping.classList.toggle('on', !!S.ping); if (S.ping) place(ping, box, S.ping);
+}
+function show(i) {
+  if (i === cur) return; cur = i;
+  const S = STEPS[i];
+  steps.forEach((st, k) => st.classList.toggle('on', k === i));
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+  $$('.scr').forEach((x) => x.classList.toggle('on', x.dataset.s === S.s));
+  $('#lbl').textContent = S.lbl; $('#cnt').textContent = i + 1 + ' / ' + STEPS.length;
+  mark();
+  ['chat', 'stamp', 'files'].forEach((o) => $('#' + o).classList.remove('on'));
+  if (S.ov) setTimeout(() => cur === i && $('#' + S.ov).classList.add('on'), S.ov === 'stamp' ? 650 : 250);
+}
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && show(+e.target.dataset.i)), { rootMargin: '-45% 0px -45% 0px' });
+steps.forEach((s) => io.observe(s));
+show(0);
+addEventListener('resize', mark);
+
+/* the stage tilts a little toward the mouse */
+if (!calm) {
+  const story = $('#story');
+  story.addEventListener('mousemove', (e) => {
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+    stage.style.transform = `perspective(1400px) rotateY(${x * 6}deg) rotateX(${-y * 5}deg)`;
+  });
+  story.addEventListener('mouseleave', () => { stage.style.transform = ''; });
+}
+
+/* language step: the chat bubble cycles through shortened versions of the app's fee reminder */
+const MSG = [
+  ['తెలుగు', 'నమస్కారం Amit Traders గారు, GST filing – Oct కోసం ₹12,500 చెల్లింపు ఇంకా పెండింగ్‌లో ఉంది. దయచేసి ఇక్కడ చెల్లించండి: democa@okaxis. ధన్యవాదాలు!'],
+  ['हिन्दी', 'नमस्ते Amit Traders जी, याद दिलाना चाहते हैं कि GST filing – Oct के लिए ₹12,500 का भुगतान बाकी है। भुगतान यहाँ करें: democa@okaxis। धन्यवाद!'],
+  ['English', 'Hello Amit Traders, a gentle reminder that ₹12,500 for GST filing – Oct is pending. Pay here: democa@okaxis. Thank you!']
+];
+let mi = 0;
+const chatB = $('#chatB'), chatL = $('#chatL');
+function nextMsg() { chatB.style.opacity = 0; setTimeout(() => { chatL.textContent = MSG[mi][0]; chatB.textContent = MSG[mi][1]; chatB.style.opacity = 1; mi = (mi + 1) % MSG.length; }, 250); }
+nextMsg(); setInterval(() => { if (cur === 2) nextMsg(); }, 2200);
+
+/* contact buttons */
 (() => {
-  const box = document.getElementById('contactBtns'), msg = encodeURIComponent('Hi, I would like to know more about Practice Hub Pro.');
+  const box = $('#contactBtns'), msg = encodeURIComponent('Hi, I would like to know more about Practice Hub Pro.');
   let h = '';
   if (CONTACT.whatsapp) h += `<a class="btn lt" href="https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}?text=${msg}" target="_blank" rel="noopener">WhatsApp us</a>`;
   if (CONTACT.email) h += `<a class="btn lt" href="mailto:${CONTACT.email}?subject=${encodeURIComponent('Practice Hub Pro')}">Email us</a>`;
   box.innerHTML = h;
-  if (!h) document.querySelectorAll('[data-buy]').forEach((a) => { a.removeAttribute('href'); a.textContent = 'Coming soon'; a.style.cssText = 'opacity:.45;pointer-events:none'; });
+  if (!h) $$('[data-buy]').forEach((a) => { a.removeAttribute('href'); a.textContent = 'Coming soon'; a.style.cssText = 'opacity:.45;pointer-events:none'; });
 })();
 </script>
 </body>
