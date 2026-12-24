@@ -5,6 +5,8 @@
 Clients, documents, deadlines, fees, invoices and WhatsApp reminders in one file.<br>
 Works offline, needs no login and no API key, and your data stays on your computer.</p>
 
+<p align="center"><b><a href="https://razeltech.github.io/ca-erp/">Website</a></b> · <b><a href="https://razeltech.github.io/ca-erp/app.html">Open the app</a></b> · <b><a href="https://razeltech.github.io/ca-erp/app.html?demo">Try with demo data</a></b></p>
+
 <p align="center">by <b>Razel Tech</b></p>
 
 ---
@@ -17,16 +19,24 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 |---|---|
 | **Dashboard** | Today's plan: overdue fees, deadlines this week, clients with missing documents, new inquiries. |
 | **Outbox** | Ready-to-send messages for every client who needs one. Click **WhatsApp**, **Email** or **Copy**. Messages are available in English, formal English, Hindi or Telugu. |
+| **Work** | A board for every filing due in the next 30 days: *waiting for documents → ready → in progress → filed*. Cards move by themselves as documents arrive. **Mark filed** records the date and acknowledgement / ARN / SRN and drafts a confirmation message for the client. Add your own tasks too. |
 | **Inquiries** | Log new leads. Each one is tagged (ITR / GST / TDS / ROC...) automatically and gets a reply drafted for it. |
 | **Clients** | PAN, GSTIN, phone, email, preferred language, services and notes, plus a document checklist for each service. Includes search. |
-| **Deadlines** | GST, TDS, income-tax and ROC due dates, with the clients each one affects. Turn off the ones you don't need and add your own. |
-| **Fees** | Track what's billed and what's received. Record payments (date, UPI/cash/bank, reference). Print a **tax invoice** or **receipt** with GST breakup and the amount in words. Invoice numbers are automatic (`INV/2026-27/001`). |
+| **Deadlines** | GST, TDS, income-tax and ROC due dates, with the clients each one affects and how many have filed. Turn off the ones you don't need and add your own. When the government extends a date, click **Extend**, and every reminder and work card follows the new date. |
+| **Fees** | Track what's billed and what's received. Record payments (date, UPI/cash/bank, reference). Print a **tax invoice** or **receipt** with GST breakup and the amount in words. Invoice numbers are automatic and restart every financial year (`INV/2026-27/001`). |
+| **GST invoices** | Supplier and client GSTIN, SAC code, place of supply, CGST + SGST for the same state or IGST for another state, amount in words. Unpaid invoices carry a **UPI QR code** for the exact amount. |
+| **UPI QR** | Click **QR** on any fee to show a scan-to-pay code that opens GPay, PhonePe or Paytm with the amount and invoice number filled in. Made inside the app, offline. |
+| **Recurring fees** | Monthly, quarterly or yearly retainers (e.g. *GST filing ₹1,500/month*) raise their own invoice on the right day. Pause and resume any time. |
+| **Client statement** | A running ledger of invoices and payments with the balance due. Print it (with a QR for the balance) or send the summary on WhatsApp in the client's language. |
+| **Import from Excel** | Bring in your existing client list from `.xlsx`, `.csv` or pasted rows. Columns are matched automatically and duplicates (same PAN, GSTIN or phone) are skipped. |
+| **PIN lock** | Settings → Security. Hides everything behind a PIN, with auto-lock after a few idle minutes. |
+| **Install as an app** | On the website, click **Install app** in Chrome or Edge, or *Add to Home Screen* on a phone. It opens in its own window and works offline. |
 | **Assistant** | Ask in plain English, e.g. *"What should I do first today?"*, *"Who owes me money?"*, *"How much did I collect this month?"*, *"Draft a reminder for Amit in Telugu"*. Works **without AI**. |
 | **Search** | Press **Ctrl + K** anywhere to jump to a client, lead or screen. |
 
 ## Getting started (2 minutes)
 
-1. **Double-click `index.html`.** It opens in your browser. Chrome or Edge is recommended.
+1. **Open <https://razeltech.github.io/ca-erp/app.html>**, or double-click `app.html` in this folder. Chrome or Edge is recommended.
 2. Fill in the setup card: firm name, phone, UPI ID and GST %. Or click **Try with demo data** to explore first.
 3. Go to **Settings → Data → Link a folder (auto-save)** and pick a folder, for example `Documents\Practice Hub Data`.
    From then on every change is saved to that folder automatically, with a dated backup each day.
@@ -41,8 +51,11 @@ There's nothing to install and no account to create.
   - `ca-hub-data.json`, the live data
   - `Backups\ca-hub-YYYY-MM-DD.json`, one backup per day
 - **Settings → Export backup** downloads a full backup file. **Restore backup** loads it back, on this or another computer.
+- **Clients → Import** brings in a client list from Excel (`.xlsx`) or CSV.
 - **Settings → Clients → Excel (CSV)** and **Fees → Excel (CSV)** export your data for Excel.
 - The app reminds you if you haven't backed up in a while.
+- The website version is the same file: it has no server, no analytics and no login. Your data lives only in the browser you open it in.
+- The PIN is stored separately from your data, as a salted hash, and is never part of a backup file.
 
 > **Don't clear browser data for this page without a backup.** If you've linked a folder, your data is safe in that folder anyway.
 
@@ -63,7 +76,7 @@ Backups and exports **never** include your API key.
 
 GSTR-1 · GSTR-3B · CMP-08 · GSTR-9 · TDS/TCS deposit · TDS return (quarterly) · Form 16 · Advance tax · ITR (non-audit and audit) · Tax audit report · AOC-4 · MGT-7 · DIR-3 KYC · LLP Form 11 · LLP Form 8
 
-> Due dates follow the usual statutory calendar. **The government often extends them.** Check the official notifications and add a custom rule or adjust the date when an extension is announced.
+> Due dates follow the usual statutory calendar. **The government often extends them.** Check the official notifications and click **Extend** on that deadline when an extension is announced.
 
 ## Customising
 
@@ -73,7 +86,7 @@ GSTR-1 · GSTR-3B · CMP-08 · GSTR-9 · TDS/TCS deposit · TDS return (quarterl
 
 ## Moving from the older version
 
-If you used `ca-practice-hub2.html`, open this one in **the same browser**. Your clients, fees and settings load automatically.
+Data from v3 (when the app was called `index.html`) loads automatically when you open `app.html` in the same browser from the same place. If you used `ca-practice-hub2.html`, open this one in **the same browser**. Your clients, fees and settings load automatically.
 To move to a different computer or browser, use **Export backup** in the old version and **Restore backup** in this one.
 
 ## Browser support
@@ -82,7 +95,7 @@ To move to a different computer or browser, use **Export backup** in the old ver
 |---|---|---|
 | Chrome, Edge, Brave (Windows / Mac / Linux) | ✅ | ✅ |
 | Firefox, Safari | ✅ | ❌ Use Export backup instead |
-| Phone browsers | ✅ (basic) | ❌ |
+| Phone browsers (Android, iPhone) | ✅ Installable to the home screen | ❌ Use Export backup instead |
 
 ## FAQ
 
@@ -98,8 +111,12 @@ To move to a different computer or browser, use **Export backup** in the old ver
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole app, a single file with no dependencies |
-| `favicon.svg` | App icon (also embedded inside `index.html`) |
+| `app.html` | The whole app, a single file with no dependencies |
+| `index.html` | The website / landing page |
+| `manifest.webmanifest`, `sw.js` | Let the app install and work offline when opened from the website |
+| `favicon.svg`, `icon-*.png`, `apple-touch-icon.png` | App icons |
+| `og-image.jpg` | Picture shown when the link is shared on WhatsApp, Telegram, LinkedIn, etc. |
+| `assets/` | Screenshots used on the website |
 | `README.md` | This guide |
 | `PRODUCT.md` | Product positioning, pricing ideas and roadmap |
 | `CHANGELOG.md` | Version history |

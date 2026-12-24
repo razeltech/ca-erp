@@ -1,5 +1,20 @@
 # Changelog
 
+## v4.0 (December 2026)
+
+- **Website:** a landing page (`index.html`) with a feature tour, message samples, pricing and FAQ. The app itself is now `app.html`. Link previews for WhatsApp, Telegram, LinkedIn and X.
+- **Work tracker:** a board of every filing due in 30 days (waiting for documents → ready → in progress → filed), with acknowledgement numbers, a filing-confirmation message in four languages and custom tasks. Deadline alerts skip clients already marked filed.
+- **Due-date extensions:** extend any deadline in one click. Reminders, work cards and the calendar follow the new date; undo any time.
+- **Recurring fees:** monthly, quarterly or yearly retainers raise their own invoices, labelled by period. Pause and resume.
+- **UPI QR codes:** scan-to-pay QR for the exact amount on unpaid invoices, statements and the Fees screen. Generated offline.
+- **Client statements:** running ledger with balance due; print it or send it on WhatsApp.
+- **Import clients from Excel:** `.xlsx`, CSV or pasted rows, with automatic column matching and duplicate checks.
+- **PIN lock** with idle auto-lock.
+- **Installable app:** works offline once installed from the website, with shortcuts to the Outbox and Fees.
+- **GST invoices:** IGST for clients in another state, CGST + SGST for the same state, place of supply, optional SAC code, client state field. Invoice numbers restart every financial year and invoices keep their issue date.
+- **Phones:** tables become cards on small screens; dashboard cards sit two per row.
+- **Fixes:** WhatsApp numbers written with a leading `0` or `00` now open the right chat. **Erase all** unlinks the auto-save folder first, so an empty copy never overwrites your saved data.
+
 ## v3.0 (December 2026)
 
 - **Works without an API key:** offline message templates in English, formal English, Hindi and Telugu, and a built-in assistant that answers questions about clients, fees, collections and deadlines.

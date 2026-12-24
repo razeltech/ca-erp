@@ -1,0 +1,22 @@
+{
+  "name": "Practice Hub",
+  "short_name": "Practice Hub",
+  "description": "Practice management for CAs and tax consultants: clients, filings, deadlines, fees, invoices and WhatsApp reminders. Works offline.",
+  "id": "./app.html",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f6fa",
+  "theme_color": "#5b5bf0",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Outbox", "url": "./app.html#out", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Fees", "url": "./app.html#fees", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
