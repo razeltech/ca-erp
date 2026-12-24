@@ -1,0 +1,25 @@
+# Practice Hub
+
+> Practice management software for chartered accountants (CAs), tax consultants and GST practitioners in India, made by Razel Tech (https://razeltech.github.io/). Free, works offline, and keeps all client data on the user's own device.
+
+- Website: https://razeltech.github.io/ca-erp/
+- Open the app: https://razeltech.github.io/ca-erp/app.html
+- Try with sample data: https://razeltech.github.io/ca-erp/app.html?demo
+- Made by: Razel Tech, Guntur, Andhra Pradesh, India (razeltech.in@gmail.com)
+
+## What it does
+- Daily briefing: overdue fees, clients missing documents, and GST / ITR / TDS / ROC deadlines that are close.
+- Outbox of ready-to-send reminders (fees, missing documents, deadlines, inquiry replies) that open in WhatsApp or email.
+- Messages in English, formal English, Hindi and Telugu, chosen per client.
+- Work tracker: every filing due in 30 days moves from waiting for documents to filed, with the acknowledgement / ARN / SRN.
+- Compliance calendar: GSTR-1, GSTR-3B, GSTR-9, CMP-08, TDS, advance tax, ITR, tax audit, AOC-4, MGT-7, DIR-3 KYC, LLP forms, plus custom rules and one-click due-date extensions.
+- GST invoices and receipts: per-financial-year numbering, GSTIN, SAC, place of supply, CGST + SGST or IGST, amount in words, and a UPI QR code for the exact amount.
+- Recurring fees, client statements, Excel/CSV client import, PIN lock, installable offline app.
+- Built-in assistant that works without an AI key; optional local AI through Ollama.
+
+## Privacy
+No server, no login, no analytics. Data is stored in the browser and, optionally, in a folder on the user's computer with daily backups.
+
+## Pricing
+- Free: every feature, unlimited clients.
+- Pro: ₹999 a year plus GST, for seasonal due-date updates, WhatsApp support and client-list import.

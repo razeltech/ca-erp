@@ -3,7 +3,9 @@
 ## v4.0.1 (December 2026)
 
 - Website redesigned as a scroll story: scattered notes in the hero follow the mouse and gather into the app as you scroll; six short steps then light up the exact part of each screen (briefing, outbox, language, work board, UPI QR, saved files).
+- Story steps now play on a laptop, with hand-written callout notes and a dashed line pointing at the exact spot on each screen.
 - Pricing set from a market check: Free with every feature, Pro ₹999 a year.
+- SEO: structured data linking Practice Hub to the Razel Tech organization (app, FAQ, breadcrumbs), `sitemap.xml`, `llms.txt`, favicons in every size, and Practice Hub listed on razeltech.github.io.
 
 ## v4.0 (December 2026)
 

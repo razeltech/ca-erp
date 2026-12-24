@@ -116,6 +116,8 @@ To move to a different computer or browser, use **Export backup** in the old ver
 | `manifest.webmanifest`, `sw.js` | Let the app install and work offline when opened from the website |
 | `favicon.svg`, `icon-*.png`, `apple-touch-icon.png` | App icons |
 | `og-image.jpg` | Picture shown when the link is shared on WhatsApp, Telegram, LinkedIn, etc. |
+| `sitemap.xml`, `llms.txt` | Help Google and AI search engines find and describe Practice Hub |
+| `favicon.ico`, `favicon-*.png` | Browser and search-result icons |
 | `assets/` | Screenshots used on the website |
 | `README.md` | This guide |
 | `PRODUCT.md` | Product positioning, pricing ideas and roadmap |
