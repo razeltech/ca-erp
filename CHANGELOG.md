@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.6 (December 2026)
+
+Part payments.
+
+- **Record what actually came in:** an invoice can be paid in several parts. Fees, Dashboard, reminders, QR codes and statements ask only for the balance.
+- **TDS:** enter the TDS a client deducted and the invoice closes correctly. Fees shows the year's total to check against Form 26AS. TDS is not counted as money collected.
+- **Close with a discount:** give up a small remainder and close the invoice.
+- **A receipt for each payment,** showing what was received and the balance due. Receipt messages in English, Hindi and Telugu mention the balance.
+- **By typing:** "Ravi paid 5000", or "Ravi paid 9000 tds 1000". The card shows what will still be due before you save.
+- Each payment can be undone on its own. An amount larger than the balance is refused. The Excel export has new columns for received, TDS, discount and balance.
+- Payments recorded in earlier versions are kept as they are.
+- Fix: when a form opened from the Assistant, the cursor could jump back to the chat box while you typed.
+
 ## v4.5 (December 2026)
 
 An assistant that makes entries, and the right GST returns for each client.

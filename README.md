@@ -26,7 +26,7 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 | **Client timeline** | Click a client's name for their next step, each job's progress and the full history. |
 | **Clients** | PAN, GSTIN, phone, email, preferred language, services and notes, plus a document checklist for each service. Includes search. |
 | **Deadlines** | GST, TDS, income-tax and ROC due dates, with the clients each one affects and how many have filed. Turn off the ones you don't need and add your own. When the government extends a date, click **Extend**, and every reminder and work card follows the new date. |
-| **Fees** | Track what's billed and what's received. Record payments (date, UPI/cash/bank, reference). Print a **tax invoice** or **receipt** with GST breakup and the amount in words. Invoice numbers are automatic and restart every financial year (`INV/2026-27/001`). |
+| **Fees** | Track what's billed and what's received. Record full or part payments (date, UPI/cash/bank, TDS deducted, reference); reminders then ask only for the balance. Print a **tax invoice** or **receipt** with GST breakup and the amount in words. Invoice numbers are automatic and restart every financial year (`INV/2026-27/001`). |
 | **GST invoices** | Supplier and client GSTIN, SAC code, place of supply, CGST + SGST for the same state or IGST for another state, amount in words. Unpaid invoices carry a **UPI QR code** for the exact amount. |
 | **UPI QR** | Click **QR** on any fee to show a scan-to-pay code that opens GPay, PhonePe or Paytm with the amount and invoice number filled in. Made inside the app, offline. |
 | **Expenses and profit** | Record what you spend and see what you keep, by month and financial year. A simple view of cash in and out, not a set of accounts. |
