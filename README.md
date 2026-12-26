@@ -29,6 +29,8 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 | **Fees** | Track what's billed and what's received. Record payments (date, UPI/cash/bank, reference). Print a **tax invoice** or **receipt** with GST breakup and the amount in words. Invoice numbers are automatic and restart every financial year (`INV/2026-27/001`). |
 | **GST invoices** | Supplier and client GSTIN, SAC code, place of supply, CGST + SGST for the same state or IGST for another state, amount in words. Unpaid invoices carry a **UPI QR code** for the exact amount. |
 | **UPI QR** | Click **QR** on any fee to show a scan-to-pay code that opens GPay, PhonePe or Paytm with the amount and invoice number filled in. Made inside the app, offline. |
+| **Expenses and profit** | Record what you spend and see what you keep, by month and financial year. A simple view of cash in and out, not a set of accounts. |
+| **Business profiles** | Not a CA? Choose freelancer, repair, coaching or another service business during setup, or later in Settings. Filings become jobs and tax terms disappear. |
 | **Recurring fees** | Monthly, quarterly or yearly retainers (e.g. *GST filing ₹1,500/month*) raise their own invoice on the right day. Pause and resume any time. |
 | **Client statement** | A running ledger of invoices and payments with the balance due. Print it (with a QR for the balance) or send the summary on WhatsApp in the client's language. |
 | **Import from Excel** | Bring in your existing client list from `.xlsx`, `.csv` or pasted rows. Columns are matched automatically and duplicates (same PAN, GSTIN or phone) are skipped. |

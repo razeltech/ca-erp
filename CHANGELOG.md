@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.3 (December 2026)
+
+For any service business, not only CAs.
+
+- **Business profiles:** choose CA practice, freelancer or agency, repair or contract work, coaching, or other service business. The wording, services, messages, sample data and bill follow the choice. Change it any time in Settings. The CA profile keeps its wording and due dates.
+- **Expenses and profit:** record what you spend and see profit by month and financial year, for every profile. GST included in your fees is left out of profit. Export to Excel (CSV).
+- **Schedule** (service businesses): repeating work, such as a monthly visit, creates its own jobs and reminders.
+- **GST in setup:** say whether you are registered. A business that isn't gets a plain bill with no GST.
+- Close my day asks about expenses. The assistant answers "What is my profit this month?".
+- Clients whose open job is waiting for documents now get a reminder in the Outbox even when no due date is near.
+
 ## v4.2 (December 2026)
 
 A clear start and end to every day.
