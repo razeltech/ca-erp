@@ -1,4 +1,4 @@
-<p align="center"><img src="favicon.svg" width="96" alt="Practice Hub logo"></p>
+<p align="center"><img src="assets/icons/favicon.svg" width="96" alt="Practice Hub logo"></p>
 
 <h1 align="center">Practice Hub</h1>
 <p align="center"><b>Practice management for CAs, tax consultants and GST practitioners.</b><br>
@@ -122,14 +122,15 @@ To move to a different computer or browser, use **Export backup** in the old ver
 | `app.html` | The whole app, a single file with no dependencies |
 | `index.html` | The website / landing page |
 | `manifest.webmanifest`, `sw.js` | Let the app install and work offline when opened from the website |
-| `favicon.svg`, `icon-*.png`, `apple-touch-icon.png` | App icons |
 | `og-image.jpg` | Picture shown when the link is shared on WhatsApp, Telegram, LinkedIn, etc. |
 | `llms.txt` | Helps AI search engines describe Practice Hub (the Google sitemap lives at razeltech.github.io/sitemap.xml) |
-| `favicon.ico`, `favicon-*.png` | Browser and search-result icons |
-| `assets/` | Screenshots used on the website |
-| `README.md` | This guide |
-| `PRODUCT.md` | Product positioning, pricing ideas and roadmap |
+| `assets/icons/` | App, browser and search-result icons |
+| `assets/site/` | Screenshots used on the website |
+| `docs/PRODUCT.md` | Product positioning, pricing ideas and roadmap |
+| `tests/` | Automatic checks. Run `python tests/run.py` |
 | `CHANGELOG.md` | Version history |
+
+`app.html`, `index.html`, `sw.js`, `manifest.webmanifest` and `og-image.jpg` must stay in this main folder. Installed apps and shared links use those addresses.
 
 ---
 

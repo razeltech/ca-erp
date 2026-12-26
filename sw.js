@@ -1,7 +1,7 @@
 // Practice Hub offline support. Online: always the latest code from the website.
 // Offline, or if the network takes over 4 seconds: the last copy saved here.
 const CACHE = 'practice-hub-v4.6';
-const FILES = ['./app.html', './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const FILES = ['./app.html', './manifest.webmanifest', './assets/icons/favicon.svg', './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/icon-maskable-512.png', './assets/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   const fresh = FILES.map((f) => new Request(f, { cache: 'reload' }));
