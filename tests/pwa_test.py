@@ -1,8 +1,8 @@
 import sys, shutil, pathlib, threading, http.server, functools, time
 from playwright.sync_api import sync_playwright
 src=pathlib.Path(sys.argv[1]); d=pathlib.Path(sys.argv[2])/'site'; shutil.rmtree(d,ignore_errors=True); d.mkdir(parents=True)
-for f in ('app.html','index.html','sw.js','manifest.webmanifest'): shutil.copy(src/f,d)
-shutil.copytree(src/'assets',d/'assets')
+for f in ('app.html','index.html','terms.html','sw.js','manifest.webmanifest'): shutil.copy(src/f,d)
+for f in ('assets','data'): shutil.copytree(src/f,d/f)
 import re; VER=re.search(r"APPV='([\d.]+)'",(src/'app.html').read_text(encoding='utf-8')).group(1)
 slow=[0]
 class H(http.server.SimpleHTTPRequestHandler):

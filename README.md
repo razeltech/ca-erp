@@ -84,7 +84,7 @@ Backups and exports **never** include your API key.
 
 GSTR-1 and GSTR-3B (monthly or quarterly) · PMT-06 · CMP-08 · GSTR-4 · GSTR-9 · TDS/TCS deposit · TDS return (quarterly) · Form 16 · Advance tax · ITR (non-audit and audit) · Tax audit report · AOC-4 · MGT-7 · DIR-3 KYC · LLP Form 11 · LLP Form 8
 
-> Due dates follow the usual statutory calendar. **The government often extends them.** Check the official notifications and click **Extend** on that deadline when an extension is announced.
+> Due dates follow the usual statutory calendar. **The government often extends them.** Check the official notifications and click **Extend** on that deadline when an extension is announced. Changes published by Razel Tech are applied by themselves when you are online, and are listed under **Deadlines**.
 
 ## Customising
 
@@ -123,6 +123,8 @@ To move to a different computer or browser, use **Export backup** in the old ver
 | `index.html` | The website / landing page |
 | `manifest.webmanifest`, `sw.js` | Let the app install and work offline when opened from the website |
 | `og-image.jpg` | Picture shown when the link is shared on WhatsApp, Telegram, LinkedIn, etc. |
+| `terms.html` | Terms of use, privacy and due-date disclaimer |
+| `data/due-dates.json` | Published due-date changes. How to edit it: `docs/DUE-DATES.md` |
 | `llms.txt` | Helps AI search engines describe Practice Hub (the Google sitemap lives at razeltech.github.io/sitemap.xml) |
 | `assets/icons/` | App, browser and search-result icons |
 | `assets/site/` | Screenshots used on the website |
