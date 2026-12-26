@@ -37,6 +37,7 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 | **PIN lock** | Settings → Security. Hides everything behind a PIN, with auto-lock after a few idle minutes. |
 | **Install as an app** | On the website, click **Install app** in Chrome or Edge, or *Add to Home Screen* on a phone. It opens in its own window and works offline. |
 | **Assistant** | Ask in plain English, e.g. *"What should I do first today?"*, *"Who owes me money?"*, *"How much did I collect this month?"*, *"Draft a reminder for Amit in Telugu"*. Works **without AI**. |
+| **Entries by typing** | In the Assistant, type *"spent 500 on petrol"*, *"Ravi paid 3500"* or *"GSTR-1 filed for Ravi"*, or paste a WhatsApp message. Check the card and click **Save**. With AI connected it also reads bill photos. |
 | **Search** | Press **Ctrl + K** anywhere to jump to a client, lead or screen. |
 
 ## Getting started (2 minutes)
@@ -81,7 +82,7 @@ Backups and exports **never** include your API key.
 
 ## Built-in deadlines
 
-GSTR-1 · GSTR-3B · CMP-08 · GSTR-9 · TDS/TCS deposit · TDS return (quarterly) · Form 16 · Advance tax · ITR (non-audit and audit) · Tax audit report · AOC-4 · MGT-7 · DIR-3 KYC · LLP Form 11 · LLP Form 8
+GSTR-1 and GSTR-3B (monthly or quarterly) · PMT-06 · CMP-08 · GSTR-4 · GSTR-9 · TDS/TCS deposit · TDS return (quarterly) · Form 16 · Advance tax · ITR (non-audit and audit) · Tax audit report · AOC-4 · MGT-7 · DIR-3 KYC · LLP Form 11 · LLP Form 8
 
 > Due dates follow the usual statutory calendar. **The government often extends them.** Check the official notifications and click **Extend** on that deadline when an extension is announced.
 

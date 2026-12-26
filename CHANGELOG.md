@@ -1,5 +1,17 @@
 # Changelog
 
+## v4.5 (December 2026)
+
+An assistant that makes entries, and the right GST returns for each client.
+
+- **Type it, check it, save it:** "spent 500 on petrol", "Ravi paid 3500", "add client Ravi, GST, 1500 a month", "GSTR-1 filed for Ravi", "Ravi sent bank statement". Works offline in English, without AI. Nothing is saved until you confirm, and the latest entry can be undone.
+- **Paste a WhatsApp message:** a new person becomes an inquiry, an existing client's message becomes work for them.
+- **With AI connected:** longer or mixed sentences become several entries at once, and a photo of a bill becomes an expense. Photos are sent whole, so the app asks first.
+- **GST filing type per client:** regular monthly, regular quarterly (QRMP) or composition. Each client now gets only the returns that apply. Clients with no type set are treated as monthly, and the Dashboard asks you to choose.
+- New due dates: quarterly GSTR-1 and GSTR-3B, PMT-06 and GSTR-4. Quarterly GSTR-3B uses the 22nd; it is the 24th in some states.
+- Documents for quarterly and composition clients are asked for by quarter.
+- Not yet possible: recording a part payment.
+
 ## v4.4 (December 2026)
 
 Bring any AI key, and documents that reset for each filing period.
