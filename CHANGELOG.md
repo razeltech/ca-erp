@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.1 (December 2026)
+
+One connected path from first inquiry to money received.
+
+- **Quotes:** quote a fee from any inquiry or client, once or monthly / quarterly / yearly. Unanswered quotes return to the Outbox every 4 days until they expire.
+- **Accepted:** one click makes the client, starts the job and carries the agreed fee. A repeating fee sets up the recurring invoice.
+- **Filed leads to invoice:** marking a job filed opens the invoice with the amount filled in. Clients on a recurring fee are not asked. Finished jobs with no invoice are flagged on the Dashboard until billed or marked "No charge".
+- **Paid leads to receipt:** recording a payment offers the receipt message and the printed receipt.
+- **Client timeline:** click a client to see the next step, every job's progress and the full history.
+- **Next step** on every client card.
+- Inquiries can be marked Lost and reopened. An inquiry from a phone number you already have can join that client.
+- New quote, invoice and receipt messages in English, formal English, Hindi and Telugu.
+- The assistant answers "What is not invoiced?" and "Which quotes are open?".
+
 ## v4.0.1 (December 2026)
 
 - Website redesigned as a scroll story: scattered notes in the hero follow the mouse and gather into the app as you scroll; six short steps then light up the exact part of each screen (briefing, outbox, language, work board, UPI QR, saved files).

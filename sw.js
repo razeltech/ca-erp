@@ -1,6 +1,6 @@
 // Practice Hub offline support. The app is served from the network when online
 // (so updates arrive at once) and from this cache when offline.
-const CACHE = 'practice-hub-v4.0';
+const CACHE = 'practice-hub-v4.1';
 const FILES = ['./app.html', './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

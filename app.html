@@ -44,6 +44,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--pr)}textarea{width:10
 .ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:10px}.kc b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}.kc span{color:var(--mu);font-size:13px}.kc small{display:block;color:var(--mu);font-size:12px}
 .pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px #1018280a}
 .mo{display:none}
+.nx{background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nx>span{flex:1;min-width:170px}
+.stp{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}.stp span{font-size:12px;padding:2px 9px;border-radius:999px;background:#eef0f6;color:#667085}.stp .y{background:#d1fadf;color:#05603a}.stp .c{background:var(--pr);color:#fff}
+.lk{background:none;border:0;padding:0;font-weight:700;text-align:left}.lk:hover{background:none;color:var(--pr);text-decoration:underline}
 .kb.k4{grid-template-columns:repeat(4,1fr)}@media(max-width:1100px){.kb.k4{grid-template-columns:repeat(2,1fr)}}
 .lock{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#0b1020,#1e1b4b 60%,#4c1d95)}.lbox{background:#fff;border-radius:18px;padding:28px;width:min(340px,90vw);text-align:center;box-shadow:0 20px 60px #0008}.lbox input{width:100%;text-align:center;font-size:24px;letter-spacing:.4em;margin:8px 0 4px}
 .inst{margin:6px 0 8px;background:#ffffff14;border:1px solid #ffffff22;color:#fff;border-radius:10px;padding:8px 11px;display:flex;gap:8px;align-items:center;font-weight:600}.inst:hover{background:#ffffff24;color:#fff;border-color:#ffffff44}
@@ -148,7 +151,7 @@ te:{docs:(n,l)=>`నమస్కారం ${n} గారు, మాకు ఇం
 
 /* ---------- data ---------- */
 const blank=()=>({firm:{name:'Your Firm',phone:'',email:'',pay:'',gstin:'',addr:'',gst:0,lang:'en',setup:false,ai:{p:'none',key:'',model:'',url:''}},
-services:JSON.parse(JSON.stringify(DEF_SVC)),clients:[],leads:[],fees:[],log:[],msg:{},lang:{},ruleOff:{},rules:[],seq:0,seqFY:{},lastBackup:0,work:[],recur:[],ext:{},extNote:{}});
+services:JSON.parse(JSON.stringify(DEF_SVC)),clients:[],leads:[],fees:[],log:[],msg:{},lang:{},ruleOff:{},rules:[],seq:0,seqFY:{},lastBackup:0,work:[],recur:[],ext:{},extNote:{},quotes:[],flow:1});
 const invNo=(n,d)=>`INV/${fy(d||new Date())}/${String(n).padStart(3,'0')}`;
 const nextInv=d=>{const y=fy(d||new Date());db.seqFY=db.seqFY||{};db.seqFY[y]=(+db.seqFY[y]||0)+1;db.seq=(+db.seq||0)+1;return invNo(db.seqFY[y],d||new Date())};
 function load(){let x=null;try{x=JSON.parse(localStorage.getItem(LS))}catch(e){}return migrate(x)}
@@ -159,8 +162,9 @@ function migrate(x){const b=blank();if(!x||typeof x!='object')return b;
  if(x.firm&&!('setup'in x.firm))d.firm.setup=!!(x.clients&&x.clients.length)||d.firm.name!='Your CA Firm';
  if(!Array.isArray(x.services)||!x.services.length)d.services=b.services;
  d.msg={};for(const[k,v]of Object.entries(x.msg||{}))if(v&&typeof v=='object'&&v.t)d.msg[k]=v;  // drop old rewrites that may be stale
- ['clients','leads','fees','log','rules','work','recur'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});['ext','extNote'].forEach(k=>{if(!d[k]||typeof d[k]!='object')d[k]={}});
+ ['clients','leads','fees','log','rules','work','recur','quotes'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});['ext','extNote'].forEach(k=>{if(!d[k]||typeof d[k]!='object')d[k]={}});
  d.clients.forEach(c=>{c.got=c.got||{};c.svc=c.svc||[]});
+ if(!x.flow){d.work.forEach(w=>{if(w.st=='filed')w.nobill='old'});d.flow=1}  // filings done before v4.1 are not reported as unbilled
  d.fees.forEach(f=>{f.amt=+f.amt||0;if(!f.inv){d.seq=(+d.seq||0)+1;f.inv=invNo(d.seq,f.due)}if(!f.on)f.on=f.paidOn||iso(T0())});
  d.seqFY=d.seqFY&&typeof d.seqFY=='object'?d.seqFY:{};d.fees.forEach(f=>{const m=/^INV\/(\d{4}-\d\d)\/(\d+)$/.exec(f.inv||'');if(m)d.seqFY[m[1]]=Math.max(+d.seqFY[m[1]]||0,+m[2])});  // carry on from the highest number used in each year
  return d}
@@ -207,7 +211,8 @@ function queue(){const Q=[],now=Date.now(),sent=(k,d)=>db.log.some(l=>l.k==k&&(n
  pend().filter(f=>fdays(f)<=3).forEach(f=>add({k:'fee:'+f.id,ty:'Fee reminder',c:cl(f.cid),sub:'Payment reminder – '+F().name,b:L=>mFee(f,L),why:inr(f.amt)+' · '+(fdays(f)<0?-fdays(f)+' days overdue':'due soon')},3));
  D.filter(x=>x.n<=15).forEach(x=>usesSvc(x.s).filter(c=>!filedFor(c.id,x.i,x.od)).forEach(c=>add({k:'dl:'+c.id+':'+x.i+':'+x.od,ty:'Deadline alert',c,sub:x.t+' due '+fd(x.d),b:L=>mDl(c,x,L),why:x.t+' · '+x.n+' days left'},30)));
  db.clients.filter(c=>miss(c).length&&D.some(x=>x.n<=45&&c.svc.includes(x.s))).forEach(c=>add({k:'docs:'+c.id,ty:'Missing documents',c,sub:'Pending documents – '+F().name,b:L=>mDocs(c,L),why:miss(c).length+' documents missing'},3));
- db.leads.filter(l=>l.st!='Converted').forEach(l=>add({k:'lead:'+l.id,ty:'Inquiry reply',c:l,sub:'Your inquiry – '+F().name,b:L=>mLead(l,L),why:l.tag+' inquiry via '+l.ch},9999));
+ db.leads.filter(l=>openL(l)&&l.st!='Quoted').forEach(l=>add({k:'lead:'+l.id,ty:'Inquiry reply',c:l,sub:'Your inquiry – '+F().name,b:L=>mLead(l,L),why:l.tag+' inquiry via '+l.ch},9999));
+ db.quotes.filter(q=>q.st=='Sent'&&q.valid>=iso(T0())).forEach(q=>add({k:'quote:'+q.id,ty:'Quote',c:who(q),sub:'Quotation – '+F().name,b:L=>mQuote(q,L),why:inr(q.amt)+PER[q.every]+' · '+q.desc},4));
  Q.forEach(o=>{const L=db.lang[o.k]||ln(o.c),ov=db.msg[o.k];if(ov&&ov.base==o.b('en')){o.m=ov.t;o.L='ai'}else{o.m=o.b(L);o.L=L}});return Q}
 
 /* ---------- shell ---------- */
@@ -240,6 +245,7 @@ function brief(){const P=pend(),od=P.filter(f=>fdays(f)<0),D=DL().filter(x=>uses
  if(od.length){const t=od.reduce((a,f)=>a+f.amt,0),top=[...od].sort((a,b)=>b.amt-a.amt)[0];o.push(`<b>${inr(t)}</b> is overdue across ${od.length} invoice${od.length>1?'s':''}. ${esc(cl(top.cid).name)} owes the most.`)}
  if(D[0])o.push(`<b>${esc(D[0].t)}</b> is due ${fd(D[0].d)} (${D[0].n} days) for ${usesSvc(D[0].s).length} client(s).`);
  if(mc)o.push(`${mc} client${mc>1?'s are':' is'} still missing documents.`);if(ql)o.push(`${ql} qualified lead${ql>1?'s are':' is'} waiting for a reply.`);
+ const ub=db.work.filter(needsBill).length,oq=db.quotes.filter(q=>q.st=='Sent').length;if(ub)o.push(`<b>${ub} finished job${ub>1?'s are':' is'} not invoiced yet.</b>`);if(oq)o.push(`${oq} quote${oq>1?'s are':' is'} waiting for the client's answer.`);
  return o.length?o:['Everything is on track. Nothing needs your attention right now.']}
 function setupCard(){return`<div class="hero"><div class="hl">${ico('ai')} Welcome</div><h2>Set up your practice in 30 seconds</h2><p style="margin:0 0 10px;opacity:.9">These details appear in every reminder and invoice. Everything stays on this computer.</p>
 <div class="row"><input id="w_n" placeholder="Firm / your name" value="${F().setup?esc(F().name):''}"><input id="w_p" placeholder="Phone" value="${esc(F().phone)}"><input id="w_u" placeholder="UPI ID or payment link (optional)" value="${esc(F().pay)}">
@@ -254,15 +260,15 @@ function Dash(){const C=db.clients,L=db.leads;
  const rq=C.reduce((a,c)=>a+need(c).length,0),gt=C.reduce((a,c)=>a+need(c).length-miss(c).length,0),pc=rq?Math.round(gt/rq*100):0,D=DL(),P=pend(),amt=P.reduce((a,f)=>a+f.amt,0),od=P.filter(f=>fdays(f)<0),odA=od.reduce((a,f)=>a+f.amt,0),Q=queue(),
  cnt=s=>L.filter(l=>l.st==s).length,mx=Math.max(1,...P.map(f=>f.amt)),byC={};P.forEach(f=>byC[f.cid]=(byC[f.cid]||0)+f.amt);const h=new Date().getHours(),tot=Math.max(1,L.length),d7=D.filter(x=>x.n<=7).length,mon=paidIn(monthStart(),iso(T0()));
  return`${backupNote()}<div class="hero"><div class="hl">${ico('ai')} Daily briefing</div><h2>Good ${h<12?'morning':h<17?'afternoon':'evening'}. Here is your day.</h2><ul>${brief().map(b=>`<li>${b}</li>`).join('')}</ul>
-<button class="hb" onclick="go('out')">Review ${Q.length} message${Q.length==1?'':'s'}</button><button class="hb o" onclick="askAI('What should I do first today?')">Plan my day</button></div>
+<button class="hb" onclick="go('out')">Review ${Q.length} message${Q.length==1?'':'s'}</button>${db.work.some(needsBill)?`<button class="hb o" onclick="go('work')">Raise pending invoices</button>`:''}<button class="hb o" onclick="askAI('What should I do first today?')">Plan my day</button></div>
 <div class="kp">${kpi('fees','#fef0c7','#b54708','Pending fees',inr(amt),od.length?inr(odA)+' overdue':'Nothing overdue','fees')}${kpi('fees','#d1fadf','#05603a','Collected this month',inr(mon),'FY '+fy(T0())+': '+inr(paidIn(fy(T0()).slice(0,4)+'-04-01',iso(T0()))),'fees')}
 ${kpi('out','#fee4e2','#b42318','Messages today',Q.length,'ready to send','out')}${kpi('dl','#e0e7ff','#3730a3','Deadlines in 7 days',d7,'Next: '+esc(D[0]?D[0].t:'none'),'dl')}
-${(()=>{autoWork();const W=db.work.filter(w=>w.rid!=null&&pdate(w.due)>=T0()&&pdate(w.due)-T0()<=30*DAY),f=W.filter(w=>w.st=='filed').length;return kpi('work','#e0f2fe','#0369a1','Filings in 30 days',f+' / '+W.length,'filed so far'+(W.filter(w=>wState(w)=='docs').length?' · '+W.filter(w=>wState(w)=='docs').length+' waiting for documents':''),'work')})()}${kpi('clients','#d1fadf','#05603a','Clients',C.length,pc+'% documents received','clients')}${kpi('leads','#fce7f6','#c11574','Open leads',L.filter(l=>l.st!='Converted').length,cnt('Qualified')+' qualified','leads')}</div>
+${(()=>{autoWork();const W=db.work.filter(w=>w.rid!=null&&pdate(w.due)>=T0()&&pdate(w.due)-T0()<=30*DAY),f=W.filter(w=>w.st=='filed').length;return kpi('work','#e0f2fe','#0369a1','Filings in 30 days',f+' / '+W.length,'filed so far'+(W.filter(w=>wState(w)=='docs').length?' · '+W.filter(w=>wState(w)=='docs').length+' waiting for documents':''),'work')})()}${kpi('clients','#d1fadf','#05603a','Clients',C.length,pc+'% documents received','clients')}${kpi('leads','#fce7f6','#c11574','Open leads',L.filter(l=>openL(l)).length,cnt('Qualified')+' qualified','leads')}</div>
 <div class="two"><div class="pane"><h2>Today's outbox <button class="s" onclick="go('out')">Open all</button></h2>${Q.slice(0,5).map(a=>`<div class="act">${av(a.c.name)}<div class="in"><b>${esc(a.c.name)}</b> <span class="tag">${a.ty}</span><div class="sm">${esc(a.why)}</div></div><div>${send(a.c,a.sub,a.m,a.k,a.ty+' → '+a.c.name)}</div></div>`).join('')||'<div class="sm">All caught up. Nothing to send today.</div>'}</div>
 <div class="pane"><h2>Upcoming deadlines <button class="s" onclick="go('dl')">Calendar</button></h2>${D.slice(0,5).map(x=>`<div class="tl"><span class="dot ${x.n<=7?'bad':x.n<=15?'warn':''}"></span><div><b>${esc(x.t)}</b><div class="sm">${fd(x.d)} · ${usesSvc(x.s).length} client(s)</div></div>${badge(x.n)}</div>`).join('')||'<div class="sm">No deadlines are being tracked.</div>'}</div></div>
 <div class="g3"><div class="pane"><h2>Documents received</h2><div class="dw">${donut(pc,'#5b5bf0')}<div class="sm">${gt} of ${rq} documents received across ${C.length} clients.</div></div></div>
 <div class="pane"><h2>Fees pending by client</h2>${bars(Object.entries(byC).map(([id,v])=>[cl(id).name,Math.round(v/mx*100),inr(v)]),'f')}</div>
-<div class="pane"><h2>Lead funnel</h2>${bars([['New',Math.round(cnt('New')/tot*100),cnt('New')],['Qualified',Math.round(cnt('Qualified')/tot*100),cnt('Qualified')],['Converted',Math.round(cnt('Converted')/tot*100),cnt('Converted')]])}</div></div>
+<div class="pane"><h2>Lead funnel</h2>${bars([['New',Math.round(cnt('New')/tot*100),cnt('New')],['Qualified',Math.round(cnt('Qualified')/tot*100),cnt('Qualified')],['Quoted',Math.round(cnt('Quoted')/tot*100),cnt('Quoted')],['Converted',Math.round(cnt('Converted')/tot*100),cnt('Converted')]])}</div></div>
 <div class="pane"><h2>Recent activity</h2>${db.log.slice(0,6).map(l=>`<div class="sm">${new Date(l.at).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(l.l)}</div>`).join('')||'<div class="sm">No messages sent yet.</div>'}</div>`}
 
 function Outbox(){const Q=queue();return`<div class="pane"><h2>Messages ready to send (${Q.length})</h2><p class="sm">Built automatically from your fees, deadlines, missing documents and new inquiries. Choose the language, then click WhatsApp, Email or Copy. Sent messages are logged and will not repeat for a few days.</p>
@@ -275,29 +281,31 @@ function setLang(k,v){if(v=='ai')return;db.lang[k]=v;delete db.msg[k];save();R()
 
 function Leads(){const col=(st,h)=>`<div class="col"><h2>${h} (${db.leads.filter(l=>l.st==st).length})</h2>${db.leads.filter(l=>l.st==st).map(l=>`<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${av(l.name)}<b>${esc(l.name)}</b> <span class="tag ${esc(l.tag)}">${esc(l.tag)}</span> <span class="sm">${esc(l.ch)}</span></div><div class="sm">${esc(l.phone)} ${esc(l.email)}</div>
 <div class="bub in">${esc(l.msg)||'(no message)'}</div><div class="bub">${esc(mLead(l))}</div><div style="margin-top:6px">${send(l,'Your inquiry – '+F().name,mLead(l),'lead:'+l.id,'Inquiry reply → '+l.name)}
-${st=='New'?` <button class="s" onclick="mv('${js(l.id)}','Qualified')">Qualify</button>`:''}${st!='Converted'?` <button class="s" onclick="conv('${js(l.id)}')">Make client</button>`:''} <button class="s x" onclick="rm('leads','${js(l.id)}')">Delete</button></div></div>`).join('')||'<div class="sm">Empty</div>'}</div>`;
+${st!='Converted'?` <button class="s p" onclick="newQuote('${js(l.id)}')">Quote</button> <button class="s" onclick="conv('${js(l.id)}')">Make client</button> <button class="s" onclick="mv('${js(l.id)}','Lost')">Lost</button>`:l.cid&&db.clients.some(c=>c.id==l.cid)?` <button class="s" onclick="journey('${js(l.cid)}')">Open client</button>`:''} <button class="s x" onclick="rmLead('${js(l.id)}')">Delete</button></div></div>`).join('')||'<div class="sm">Empty</div>'}</div>`;
+ const oq=db.quotes.filter(q=>q.st=='Sent'),lost=db.leads.filter(l=>l.st=='Lost');
  return`<div class="pane"><h2>New inquiry</h2><div class="row"><input id="ln" placeholder="Name"><input id="lp" placeholder="Phone (WhatsApp)"><input id="le" placeholder="Email (optional)"><select id="lc"><option>WhatsApp</option><option>Email</option><option>Website</option><option>Call</option><option>Walk-in</option><option>Referral</option></select></div>
 <div class="row"><input id="lm" placeholder="What did they ask? e.g. I need to file my ITR, I have Form 16" onkeydown="if(event.key=='Enter')addLead()"><button class="p" onclick="addLead()">Add &amp; auto-tag</button></div>
-<p class="sm">The inquiry is tagged with one of your services (${esc(db.services.map(s=>s.n).join(' / '))}) from its text. Known services are qualified automatically and get the matching document-list reply.</p></div><div class="kb">${col('New','New inquiries')}${col('Qualified','Qualified leads')}${col('Converted','Converted to clients')}</div>`}
+<p class="sm">The inquiry is tagged with one of your services (${esc(db.services.map(s=>s.n).join(' / '))}) from its text. Known services are qualified automatically and get the matching document-list reply.</p></div><div class="kb k4">${col('New','New inquiries')}${col('Qualified','Qualified leads')}<div class="col"><h2>Quoted (${oq.length})</h2>${oq.map(qCard).join('')||'<div class="sm">Empty</div>'}</div>${col('Converted','Converted to clients')}</div>
+${lost.length?`<div class="pane" style="margin-top:16px"><h2>Lost (${lost.length})</h2>${lost.map(l=>`<div class="act"><div class="in"><b>${esc(l.name)}</b> <span class="sm">${esc(l.msg)}</span></div><button class="s" onclick="mv('${js(l.id)}','Qualified')">Reopen</button> <button class="s x" onclick="rmLead('${js(l.id)}')">Delete</button></div>`).join('')}</div>`:''}`}
 function addLead(){const n=$('#ln').value.trim(),m=$('#lm').value.trim();if(!n)return alert('Enter a name.');const tag=tagOf(m);
- db.leads.unshift({id:uid(),name:n,phone:$('#lp').value.trim(),email:$('#le').value.trim(),ch:$('#lc').value,msg:m,tag,st:tag=='General'?'New':'Qualified'});save();R()}
+ db.leads.unshift({id:uid(),name:n,phone:$('#lp').value.trim(),email:$('#le').value.trim(),ch:$('#lc').value,msg:m,tag,on:iso(T0()),st:tag=='General'?'New':'Qualified'});save();R()}
 const mv=(id,s)=>{db.leads.find(l=>l.id==id).st=s;save();R()};
-function conv(id){const l=db.leads.find(x=>x.id==id);db.clients.push({id:uid(),name:l.name,phone:l.phone,email:l.email||'',svc:svcDocs(l.tag).length?[l.tag]:[],got:{},pan:'',gstin:'',notes:l.msg?'Inquiry: '+l.msg:'',lang:''});l.st='Converted';save();go('clients')}
+function conv(id){const cid=toClient(db.leads.find(x=>x.id==id));save();go('clients');journey(cid)}
 
-function Clients(){const q=cq.toLowerCase(),list=db.clients.filter(c=>!q||[c.name,c.phone,c.email,c.pan,c.gstin,c.notes,...c.svc].join(' ').toLowerCase().includes(q));
+function Clients(){autoWork();const q=cq.toLowerCase(),list=db.clients.filter(c=>!q||[c.name,c.phone,c.email,c.pan,c.gstin,c.notes,...c.svc].join(' ').toLowerCase().includes(q));
  return`<div class="pane"><h2>Clients (${db.clients.length}) <span><button onclick="importClients()">Import from Excel</button> <button class="p" onclick="editClient()">+ Add client</button></span></h2><div class="row"><input id="cqf" placeholder="Search by name, phone, PAN, GSTIN, service…" value="${esc(cq)}" oninput="cq=this.value;R();const e=$('#cqf');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div></div>
 <div class="cg">${list.map(c=>{const n=need(c),m=miss(c),pc=n.length?Math.round((n.length-m.length)/n.length*100):0;let i=0;
- return`<div class="pane"><div style="display:flex;gap:10px;align-items:center">${av(c.name)}<div style="flex:1"><b>${esc(c.name)}</b><div class="sm">${pc}% documents received${c.lang?' · '+esc((LANGS.find(x=>x[0]==c.lang)||['',''])[1]):''}</div></div><button class="s" onclick="editClient('${js(c.id)}')">Edit</button></div>
-<div class="sm">${esc(c.phone)} ${esc(c.email)}</div>${c.pan||c.gstin?`<div class="sm">${c.pan?'PAN '+esc(c.pan):''} ${c.gstin?'· GSTIN '+esc(c.gstin):''}</div>`:''}${c.notes?`<div class="sm" style="white-space:pre-wrap">📝 ${esc(c.notes)}</div>`:''}<div class="bar"><i style="width:${pc}%"></i></div>
+ return`<div class="pane"><div style="display:flex;gap:10px;align-items:center">${av(c.name)}<div style="flex:1"><button class="lk" title="Open jobs and timeline" onclick="journey('${js(c.id)}')">${esc(c.name)}</button><div class="sm">${pc}% documents received${c.lang?' · '+esc((LANGS.find(x=>x[0]==c.lang)||['',''])[1]):''}</div></div><button class="s" onclick="editClient('${js(c.id)}')">Edit</button></div>
+<div class="sm">${esc(c.phone)} ${esc(c.email)}</div>${c.pan||c.gstin?`<div class="sm">${c.pan?'PAN '+esc(c.pan):''} ${c.gstin?'· GSTIN '+esc(c.gstin):''}</div>`:''}${c.notes?`<div class="sm" style="white-space:pre-wrap">📝 ${esc(c.notes)}</div>`:''}<div class="bar"><i style="width:${pc}%"></i></div>${(()=>{const x=nextStep(c);return`<div class="nx"><span><b>Next:</b> ${esc(x.t)}</span>${x.k=='docs'?'':x.a}</div>`})()}
 ${c.svc.map(s=>`<div style="margin-top:6px"><span class="tag ${esc(s)}">${esc(s)}</span>${svcDocs(s).map(d=>{const k=i++;return`<label class="c"><input type="checkbox" onchange="tog('${js(c.id)}',${k},this.checked)"${(c.got||{})[n[k]]?' checked':''}> ${esc(d)}</label>`}).join('')}</div>`).join('')||'<div class="sm">No services selected.</div>'}
-<div style="margin-top:8px">${m.length?send(c,'Pending documents – '+F().name,mDocs(c),'docs:'+c.id,'Missing documents → '+c.name):'<span class="tag ok">All received</span>'} <button class="s" onclick="statement('${js(c.id)}')">Statement</button> <button class="s x" onclick="rmClient('${js(c.id)}')">Delete</button></div></div>`}).join('')||`<div class="pane">${q?'No client matches your search.':'No clients yet.'}</div>`}</div>`}
+<div style="margin-top:8px">${m.length?send(c,'Pending documents – '+F().name,mDocs(c),'docs:'+c.id,'Missing documents → '+c.name):'<span class="tag ok">All received</span>'} <button class="s" onclick="journey('${js(c.id)}')">Timeline</button> <button class="s" onclick="statement('${js(c.id)}')">Statement</button> <button class="s x" onclick="rmClient('${js(c.id)}')">Delete</button></div></div>`}).join('')||`<div class="pane">${q?'No client matches your search.':'No clients yet.'}</div>`}</div>`}
 function editClient(id){const c=id?db.clients.find(x=>x.id==id):{name:'',phone:'',email:'',pan:'',gstin:'',notes:'',lang:'',state:'',svc:[]};
  modal(id?'Edit client':'Add client',[{k:'name',l:'Client name *',v:c.name},{k:'phone',l:'Phone (WhatsApp)',v:c.phone},{k:'email',l:'Email',v:c.email},{k:'pan',l:'PAN',v:c.pan||''},{k:'gstin',l:'GSTIN',v:c.gstin||''},
  {k:'lang',l:'Message language',t:'select',v:c.lang||'',o:[['','Firm default'],...LANGS]},{k:'state',l:'State (for GST place of supply, if no GSTIN)',t:'select',v:c.state||'',o:[['','Same as my firm'],...Object.entries(STATES).map(([k,v])=>[k,v+' ('+k+')'])]},{k:'svc',l:'Services',t:'checks',v:c.svc,o:db.services.map(s=>[s.n,s.n])},{k:'notes',l:'Notes',t:'textarea',v:c.notes||''}],
  v=>{if(!v.name.trim())return alert('Enter a client name.'),false;v.pan=v.pan.toUpperCase().trim();v.gstin=v.gstin.toUpperCase().trim();
-  if(id)Object.assign(c,v);else db.clients.push({id:uid(),got:{},...v});save();R()})}
-function rmClient(id){const n=db.fees.filter(f=>f.cid==id&&!f.paid).length;if(!confirm(n?`This client has ${n} unpaid fee(s). Delete the client anyway?`:'Delete this client?'))return;db.clients=db.clients.filter(c=>c.id!=id);db.work=db.work.filter(w=>w.cid!=id);db.recur=db.recur.filter(r=>r.cid!=id);save();R()}
-function tog(id,i,v){const c=db.clients.find(x=>x.id==id);c.got=c.got||{};c.got[need(c)[i]]=v;save();R()}
+  if(id)Object.assign(c,v);else db.clients.push({id:uid(),got:{},on:iso(T0()),...v});save();R()})}
+function rmClient(id){const n=db.fees.filter(f=>f.cid==id&&!f.paid).length;if(!confirm(n?`This client has ${n} unpaid fee(s). Delete the client anyway?`:'Delete this client?'))return;db.clients=db.clients.filter(c=>c.id!=id);db.work=db.work.filter(w=>w.cid!=id);db.recur=db.recur.filter(r=>r.cid!=id);db.quotes=db.quotes.filter(q=>q.cid!=id);save();R()}
+function tog(id,i,v){const c=db.clients.find(x=>x.id==id);c.got=c.got||{};c.got[need(c)[i]]=v;save();R();if(v&&!miss(c).length)toast('All documents received. Work is ready to start.')}
 
 function Deadlines(){const L=DL(),all=allRules().map(r=>({...r,...nextDue(r)})).sort((a,b)=>a.n-b.n);
  return`<div class="pane"><h2>Compliance calendar</h2><div class="tw"><table class="cal"><tr><th>Track</th><th>Filing</th><th>Type</th><th>Next due</th><th>Time left</th><th>Clients</th><th></th></tr>
@@ -322,7 +330,7 @@ ${P.map(f=>`<tr><td class="sm">${esc(f.inv)}</td><td><a href="#" onclick="statem
 function addFee(){const a=+$('#fa').value;if(!(a>0)||!$('#fd').value.trim())return alert('Enter the work and amount.');
  db.fees.push({id:uid(),cid:$('#fc').value,desc:$('#fd').value.trim(),amt:a,due:$('#fu').value||iso(T0()),on:iso(T0()),paid:false,inv:nextInv()});save();R()}
 function paid(id){const f=db.fees.find(x=>x.id==id);modal('Record payment – '+cl(f.cid).name,[{k:'paidOn',l:'Paid on',t:'date',v:iso(T0())},{k:'mode',l:'Mode',t:'select',v:'UPI',o:['UPI','Bank transfer','Cash','Cheque','Card','Other'].map(x=>[x,x])},{k:'ref',l:'Reference / UTR (optional)',v:''}],
- v=>{Object.assign(f,{paid:true,paidOn:v.paidOn||iso(T0()),mode:v.mode,ref:v.ref});save();R()})}
+ v=>{Object.assign(f,{paid:true,paidOn:v.paidOn||iso(T0()),mode:v.mode,ref:v.ref});save();R();paidDone(f)})}
 const unpaid=id=>{const f=db.fees.find(x=>x.id==id);if(confirm('Move this fee back to pending?')){f.paid=false;delete f.paidOn;save();R()}};
 function editFee(id){const f=db.fees.find(x=>x.id==id);modal('Edit fee',[{k:'cid',l:'Client',t:'select',v:f.cid,o:db.clients.map(c=>[c.id,c.name])},{k:'desc',l:'Work',v:f.desc},{k:'amt',l:'Amount ₹',t:'number',v:f.amt},{k:'due',l:'Due date',t:'date',v:f.due}],
  v=>{if(!(+v.amt>0)||!v.desc.trim())return alert('Enter the work and amount.'),false;Object.assign(f,{...v,amt:+v.amt});save();R()})}
@@ -399,11 +407,13 @@ function demo(){if((db.clients.length||db.leads.length)&&!confirm('This replaces
  {id:'c2',name:'Amit Traders',phone:'9876500001',email:'',pan:'',gstin:'36ABCDE1234F1Z5',lang:'te',notes:'',svc:['GST','TDS'],got:{'GST · Sales invoices':true}},
  {id:'c3',name:'Raja Designs LLP',phone:'9876500002',email:'raja@example.com',pan:'',gstin:'',lang:'formal',notes:'',svc:['ROC','GST'],got:{}}];
  db.leads=[{id:'l1',name:'Ravi',phone:'9000000001',email:'',ch:'WhatsApp',msg:'Hi, I need help with GST registration and filing',tag:'GST',st:'Qualified'},{id:'l2',name:'Pooja',phone:'9000000002',email:'',ch:'Email',msg:'Need help with my ITR and Form 16',tag:'ITR',st:'Qualified'},
- {id:'l3',name:'Nikhil',phone:'9000000003',email:'',ch:'Website',msg:'Looking for company setup',tag:'ROC',st:'Qualified'},{id:'l4',name:'Sana',phone:'9000000004',email:'',ch:'WhatsApp',msg:'Hello, are you available?',tag:'General',st:'New'}];
+ {id:'l3',name:'Nikhil',phone:'9000000003',email:'',ch:'Website',msg:'Looking for company setup',tag:'ROC',st:'Quoted'},{id:'l4',name:'Sana',phone:'9000000004',email:'',ch:'WhatsApp',msg:'Hello, are you available?',tag:'General',st:'New'}];
  db.seq=3;db.seqFY={[fy(new Date())]:3};db.fees=[{id:'f1',cid:'c2',desc:'GST filing – Oct',amt:12500,due:d(-7),on:d(-21),paid:false,inv:invNo(1,new Date())},{id:'f2',cid:'c1',desc:'ITR filing FY 2025-26',amt:3500,due:d(2),on:d(-5),paid:false,inv:invNo(2,new Date())},
- {id:'f3',cid:'c3',desc:'AOC-4 filing',amt:8000,due:d(-30),paid:true,paidOn:d(-3),on:d(-40),mode:'UPI',inv:invNo(3,new Date())}];db.log=[];db.msg={};db.lang={};db.ext={};db.extNote={};db.work=[];
+ {id:'f3',cid:'c3',desc:'AOC-4 filing',amt:8000,due:d(-30),paid:true,paidOn:d(-3),on:d(-40),mode:'UPI',inv:invNo(3,new Date())}];db.log=[];db.msg={};db.lang={};db.ext={};db.extNote={};
+ db.quotes=[{id:'q1',lid:'l3',cid:'',s:'ROC',desc:'Private limited company incorporation',amt:9000,every:'',valid:d(12),on:d(-2),st:'Sent'}];
+ db.work=[{id:'w1',key:'t:demo1',cid:'c3',rid:null,t:'LLP agreement amendment',s:'ROC',due:d(-1),st:'filed',ack:'',filedOn:d(-2),amt:4000}];
  db.recur=[{id:'r1',cid:'c2',desc:'GST filing (monthly retainer)',amt:1500,every:'m',next:d(6),day:pdate(d(6)).getDate(),dueIn:7,on:true}];autoWork();
- const w=db.work.find(x=>x.cid=='c2');if(w)Object.assign(w,{st:'filed',filedOn:d(-1),ack:'AA3612250123456'});save();go('dash')}
+ const w=db.work.find(x=>x.cid=='c2'&&x.s=='GST');if(w)Object.assign(w,{st:'filed',nobill:'ret',filedOn:d(-1),ack:'AA3612250123456'});save();go('dash')}
 
 /* ---------- linked folder auto-save (Chrome / Edge) ---------- */
 let fsH=null,fsNeed=false;
@@ -423,7 +433,8 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 /* ---------- assistant: built-in answers + optional AI ---------- */
 const ctx=()=>JSON.stringify({today:iso(new Date()),firm:F().name,clients:db.clients.map(c=>({name:c.name,services:c.svc,missing_documents:missNames(c)})),
 pending_fees:pend().map(f=>({client:cl(f.cid).name,work:f.desc,amount:f.amt,due:f.due,days_overdue:-fdays(f)})),collected_this_month:paidIn(monthStart(),iso(T0())),
-upcoming_deadlines:DL().slice(0,8).map(x=>({filing:x.t,type:x.s,due:iso(x.d),days_left:x.n})),open_leads:db.leads.filter(l=>l.st!='Converted').map(l=>({name:l.name,asked:l.msg,tag:l.tag,status:l.st}))});
+upcoming_deadlines:DL().slice(0,8).map(x=>({filing:x.t,type:x.s,due:iso(x.d),days_left:x.n})),open_leads:db.leads.filter(l=>openL(l)).map(l=>({name:l.name,asked:l.msg,tag:l.tag,status:l.st})),
+open_quotes:db.quotes.filter(q=>q.st=='Sent').map(q=>({name:who(q).name,work:q.desc,amount:q.amt,billing:q.every||'once',valid_till:q.valid})),finished_not_invoiced:db.work.filter(needsBill).map(w=>({client:cl(w.cid).name,work:w.t}))});
 async function ai(prompt,sys){const A=F().ai;
  if(A.p=='ollama'){const u=(A.url||'http://localhost:11434').replace(/\/$/,'');let r;
   try{r=await fetch(u+'/api/chat',{method:'POST',body:JSON.stringify({model:A.model||'llama3.2',stream:false,messages:[{role:'system',content:sys},{role:'user',content:prompt}]})})}catch(e){throw new Error('Cannot reach Ollama. Is it running? If yes, set OLLAMA_ORIGINS=* and restart it.')}
@@ -432,7 +443,7 @@ async function ai(prompt,sys){const A=F().ai;
   body:JSON.stringify({model:A.model||'claude-sonnet-5-5',max_tokens:900,system:sys,messages:[{role:'user',content:prompt}]})});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||'HTTP '+r.status);return j.content.map(b=>b.text||'').join('').trim()}
  throw new Error('AI is off')}
 const SYS='You are the assistant inside a practice-management app for an Indian professional firm (often a chartered accountant). Answer only from the JSON data provided. Be concise and practical. Use ₹ and plain text (no markdown). When asked to draft a message, write it ready to send: polite, short, and keep every name, amount and date exact.';
-function findPerson(s){const hit=x=>x.name.toLowerCase().split(/\s+/).some(w=>w.length>2&&new RegExp('\\b'+reEsc(w)+'\\b').test(s));return{c:db.clients.find(hit),l:db.leads.find(l=>l.st!='Converted'&&hit(l))}}
+function findPerson(s){const hit=x=>x.name.toLowerCase().split(/\s+/).some(w=>w.length>2&&new RegExp('\\b'+reEsc(w)+'\\b').test(s));return{c:db.clients.find(hit),l:db.leads.find(l=>openL(l)&&hit(l))}}
 function local(q){const s=q.toLowerCase(),P=pend(),D=DL(),f2=f=>fdays(f)<0?-fdays(f)+' days overdue':'due in '+fdays(f)+' days',L=LANGS.find(([v,t])=>s.includes(v=='te'?'telugu':v=='hi'?'hindi':v=='formal'?'formal':'@@'))?.[0];
  const{c,l}=findPerson(s),wantDraft=/draft|write|message|remind|send|whatsapp|mail/.test(s);
  if(c){const fees=P.filter(f=>f.cid==c.id),m=missNames(c),nd=D.find(x=>c.svc.includes(x.s));
@@ -441,15 +452,17 @@ function local(q){const s=q.toLowerCase(),P=pend(),D=DL(),f2=f=>fdays(f)<0?-fday
    `Paid so far: ${inr(db.fees.filter(f=>f.cid==c.id&&f.paid).reduce((a,f)=>a+f.amt,0))}`,nd?`Next deadline: ${nd.t} on ${fd(nd.d)} (${nd.n} days)`:'',c.notes?'Notes: '+c.notes:'','\nTip: ask "draft a reminder for '+c.name.split(' ')[0]+'" (add "in Telugu" or "in Hindi").'].filter(Boolean).join('\n')}
  if(l)return wantDraft?`Reply for ${l.name}:\n\n${mLead(l,L)}`:`${l.name} (${l.tag}, ${l.st}) via ${l.ch}: "${l.msg}"\nAsk "draft a reply for ${l.name}" to get the message.`;
  if(/first|today|plan|priorit|brief|morning/.test(s))return'Your plan for today:\n'+brief().map(b=>'• '+strip(b)).join('\n')+(queue().length?`\n\n${queue().length} message(s) are ready in the Outbox.`:'');
+ if(/unbilled|to bill|not (yet )?(been )?(invoiced|billed)/.test(s)){const u=db.work.filter(needsBill);return u.length?'Finished but not invoiced:\n'+u.map(w=>`• ${cl(w.cid).name}: ${w.t} (done ${fd(w.filedOn||w.due)})`).join('\n'):'Every finished job is invoiced.'}
+ if(/quot/.test(s)){const o=db.quotes.filter(x=>x.st=='Sent');return o.length?'Quotes waiting for an answer:\n'+o.map(x=>`• ${who(x).name}: ${inr(x.amt)}${PER[x.every]} for ${x.desc} (valid till ${fd(x.valid)})`).join('\n'):'No quotes are waiting for an answer.'}
  if(/filed|filing status|to file|work status|not filed/.test(s)){autoWork();const o=db.work.filter(w=>w.st!='filed');return o.length?'Filings not yet done:\n'+o.sort((a,b)=>String(a.due).localeCompare(String(b.due))).slice(0,15).map(w=>`• ${cl(w.cid).name}: ${w.t} (due ${fd(w.due)}, ${WST.find(x=>x[0]==wState(w))[1].toLowerCase()})`).join('\n'):'Everything due is filed.'}
  if(/doc|missing|pending paper/.test(s)){const m=db.clients.filter(c=>miss(c).length);return m.length?'Missing documents:\n'+m.map(c=>`• ${c.name}: ${missNames(c).join(', ')}`).join('\n'):'All documents are received.'}
  if(/collect|received|income|earn|revenue|got paid/.test(s)){const fyS=fy(T0()).slice(0,4)+'-04-01';return`Collected this month: ${inr(paidIn(monthStart(),iso(T0())))}\nCollected this financial year (FY ${fy(T0())}): ${inr(paidIn(fyS,iso(T0())))}\nStill pending: ${inr(P.reduce((a,f)=>a+f.amt,0))}`}
  if(/owe|fee|pay|money|overdue|invoice|outstanding/.test(s))return P.length?`Pending fees: ${inr(P.reduce((a,f)=>a+f.amt,0))}\n`+P.map(f=>`• ${cl(f.cid).name}: ${inr(f.amt)} for ${f.desc} (${f2(f)})`).join('\n'):'No pending fees.';
- if(/lead|inquir|enquir|prospect/.test(s)){const o=db.leads.filter(x=>x.st!='Converted');return o.length?o.map(x=>`• ${x.name} (${x.tag}, ${x.st}): ${x.msg}`).join('\n'):'No open leads.'}
+ if(/lead|inquir|enquir|prospect/.test(s)){const o=db.leads.filter(openL);return o.length?o.map(x=>`• ${x.name} (${x.tag}, ${x.st}): ${x.msg}`).join('\n'):'No open leads.'}
  const sv=db.services.find(x=>new RegExp('\\b'+reEsc(x.n.toLowerCase())+'\\b').test(s));
  if(sv||/deadline|due|filing|week|month|calendar/.test(s)){const lst=(sv?D.filter(x=>x.s==sv.n):D).slice(0,8);return(sv?sv.n+' deadlines:\n':'Upcoming deadlines:\n')+(lst.map(x=>`• ${x.t}: ${fd(x.d)} (${x.n} days, ${usesSvc(x.s).length} clients)`).join('\n')||'None tracked.')+(sv?`\n\n${usesSvc(sv.n).length} client(s) use ${sv.n}: ${usesSvc(sv.n).map(c=>c.name).join(', ')||'none'}`:'')}
- if(/summary|report|overview|status|how am i/.test(s))return`Summary:\n• ${db.clients.length} clients, ${db.leads.filter(l=>l.st!='Converted').length} open leads\n• Pending fees ${inr(P.reduce((a,f)=>a+f.amt,0))}, collected this month ${inr(paidIn(monthStart(),iso(T0())))}\n• ${db.clients.filter(c=>miss(c).length).length} clients missing documents\n• Next deadline: ${D[0]?D[0].t+' on '+fd(D[0].d):'none'}`;
- return'I work offline and can answer:\n• "What should I do first today?"\n• "What is not filed yet?"\n• "Who owes me money?" / "How much did I collect this month?"\n• "Who has missing documents?"\n• "GST deadlines" / "What is due this week?"\n• A client name, e.g. "Rohit", or "draft a reminder for Rohit in Telugu"\n\n'+(hasAI()?'':'For free-form questions, turn on AI in Settings (Ollama is free and runs on your PC).')}
+ if(/summary|report|overview|status|how am i/.test(s))return`Summary:\n• ${db.clients.length} clients, ${db.leads.filter(l=>openL(l)).length} open leads\n• Pending fees ${inr(P.reduce((a,f)=>a+f.amt,0))}, collected this month ${inr(paidIn(monthStart(),iso(T0())))}\n• ${db.clients.filter(c=>miss(c).length).length} clients missing documents\n• Next deadline: ${D[0]?D[0].t+' on '+fd(D[0].d):'none'}`;
+ return'I work offline and can answer:\n• "What should I do first today?"\n• "What is not filed yet?" / "What is not invoiced?"\n• "Which quotes are open?"\n• "Who owes me money?" / "How much did I collect this month?"\n• "Who has missing documents?"\n• "GST deadlines" / "What is due this week?"\n• A client name, e.g. "Rohit", or "draft a reminder for Rohit in Telugu"\n\n'+(hasAI()?'':'For free-form questions, turn on AI in Settings (Ollama is free and runs on your PC).')}
 async function askAI(q){q=(q||($('#cq')&&$('#cq').value)||'').trim();cpOpen=1;if(!q){cpRender();return}
  chat.push({r:'u',t:q},{r:'a',t:'Thinking…'});cpRender();const i=chat.length-1;const built=local(q),generic=built.startsWith('I work offline');
  try{chat[i].t=hasAI()&&generic?await ai('Data:\n'+ctx()+'\n\nQuestion: '+q,SYS):built}catch(e){chat[i].t='AI request failed: '+e.message+'\n\n'+built}cpRender()}
@@ -464,19 +477,19 @@ async function rew(k){const a=queue().find(x=>x.k==k);if(!a)return;const L=LANGS
 
 /* ---------- forms (modal) ---------- */
 let _ms=null;
-function modal(title,fields,onSave){_ms={fields,onSave};$('#mod').innerHTML=`<div class="ov" onmousedown="if(event.target==this)closeM()"><div class="mbox"><h2>${esc(title)}</h2><div class="fb">${fields.map(f=>{const id='m_'+f.k;
+function modal(title,fields,onSave,ok,no){_ms={fields,onSave};$('#mod').innerHTML=`<div class="ov" onmousedown="if(event.target==this)closeM()"><div class="mbox"><h2>${esc(title)}</h2><div class="fb">${fields.map(f=>{const id='m_'+f.k;
  if(f.t=='select')return`<label class="fl"><span>${esc(f.l)}</span><select id="${id}">${f.o.map(([v,t])=>`<option value="${esc(v)}"${String(f.v)==String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
  if(f.t=='checks')return`<div class="fl"><span>${esc(f.l)}</span>${f.o.map(([v,t])=>`<label style="margin-right:12px"><input type="checkbox" data-mc="${f.k}" value="${esc(v)}"${(f.v||[]).includes(v)?' checked':''}> ${esc(t)}</label>`).join('')||'<span class="sm">Add services in Settings first.</span>'}</div>`;
  if(f.t=='textarea')return`<label class="fl"><span>${esc(f.l)}</span><textarea id="${id}" rows="3">${esc(f.v)}</textarea></label>`;
  return`<label class="fl"><span>${esc(f.l)}</span><input id="${id}" type="${f.t||'text'}" value="${esc(f.v)}"></label>`}).join('')}</div>
-<div class="ft"><button onclick="closeM()">Cancel</button><button class="p" onclick="saveM()">Save</button></div></div></div>`;const fi=$('#mod input,#mod select');fi&&fi.focus()}
-function saveM(){const v={};_ms.fields.forEach(f=>{v[f.k]=f.t=='checks'?[...document.querySelectorAll(`[data-mc="${f.k}"]:checked`)].map(x=>x.value):$('#m_'+f.k).value});if(_ms.onSave(v)!==false)closeM()}
+<div class="ft"><button onclick="closeM()">${no||'Cancel'}</button><button class="p" onclick="saveM()">${ok||'Save'}</button></div></div></div>`;const fi=$('#mod input,#mod select');fi&&fi.focus()}
+function saveM(){const v={},m0=_ms;_ms.fields.forEach(f=>{v[f.k]=f.t=='checks'?[...document.querySelectorAll(`[data-mc="${f.k}"]:checked`)].map(x=>x.value):$('#m_'+f.k).value});if(m0.onSave(v)!==false&&_ms===m0)closeM()}
 const closeM=()=>{$('#mod').innerHTML='';_ms=null};
 
 /* ---------- command palette ---------- */
 let _pi=[];
 function pal(o){const p=$('#pal');if(!o){p.innerHTML='';return}p.innerHTML=`<div class="ov" onclick="pal(0)"><div class="pbox" onclick="event.stopPropagation()"><input id="pq" placeholder="Search clients, leads, pages… or ask the assistant" oninput="palList()" onkeydown="palKey(event)"><div id="pl"></div></div></div>`;$('#pq').focus();palList()}
-function palList(){const v=$('#pq').value.trim(),q=v.toLowerCase();let it=[...NAV.map(n=>({t:'Go to '+n[1],f:()=>go(n[0])})),...db.clients.map(c=>({t:'Client · '+c.name+(c.pan?' · '+c.pan:''),f:()=>{go('clients');editClient(c.id)}})),...db.leads.map(l=>({t:'Lead · '+l.name,f:()=>go('leads')})),...pend().map(f=>({t:'Fee · '+cl(f.cid).name+' · '+inr(f.amt),f:()=>go('fees')})),...db.clients.map(c=>({t:'Statement · '+c.name,f:()=>statement(c.id)})),{t:'Import clients from Excel',f:()=>{go('clients');importClients()}}].filter(x=>!q||x.t.toLowerCase().includes(q)).slice(0,7);
+function palList(){const v=$('#pq').value.trim(),q=v.toLowerCase();let it=[...NAV.map(n=>({t:'Go to '+n[1],f:()=>go(n[0])})),...db.clients.map(c=>({t:'Client · '+c.name+(c.pan?' · '+c.pan:''),f:()=>{go('clients');journey(c.id)}})),...db.leads.map(l=>({t:'Lead · '+l.name,f:()=>go('leads')})),...pend().map(f=>({t:'Fee · '+cl(f.cid).name+' · '+inr(f.amt),f:()=>go('fees')})),...db.clients.map(c=>({t:'Statement · '+c.name,f:()=>statement(c.id)})),{t:'Import clients from Excel',f:()=>{go('clients');importClients()}}].filter(x=>!q||x.t.toLowerCase().includes(q)).slice(0,7);
  if(v)it.push({t:'✦ Ask: '+v,f:()=>askAI(v)});_pi=it;$('#pl').innerHTML=it.map((x,i)=>`<div class="pi${i?'':' f'}" onclick="palGo(${i})">${esc(x.t)}</div>`).join('')}
 const palGo=i=>{const f=_pi[i].f;pal(0);f()};
 const palKey=e=>{if(e.key=='Escape')pal(0);if(e.key=='Enter'&&_pi[0])palGo(0)};
@@ -563,13 +576,13 @@ function autoWork(){let n=0;const have=new Set(db.work.map(w=>w.key)),D=DL();  /
  db.work.forEach(w=>{if(w.rid==null||w.st=='filed')return;const x=D.find(y=>String(y.i)==String(w.rid));if(x&&wkey(w.cid,x.i,x.od)==w.key)w.due=iso(x.d)});  // follow extensions
  if(n)save();return n}
 let wf={q:'',s:'',show:'open'};
-function Work(){autoWork();const q=wf.q.toLowerCase(),list=db.work.filter(w=>{const c=cl(w.cid);return(!wf.s||w.s==wf.s)&&(wf.show=='all'||w.st!='filed'||(Date.now()-pdate(w.filedOn||w.due))<30*DAY)&&(!q||(c.name+' '+w.t+' '+(w.ack||'')).toLowerCase().includes(q))}).sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+function Work(){autoWork();const q=wf.q.toLowerCase(),list=db.work.filter(w=>{const c=cl(w.cid);return(!wf.s||w.s==wf.s)&&(wf.show=='all'||w.st!='filed'||(Date.now()-pdate(w.filedOn||w.due))<30*DAY||needsBill(w))&&(!q||(c.name+' '+w.t+' '+(w.ack||'')).toLowerCase().includes(q))}).sort((a,b)=>String(a.due).localeCompare(String(b.due)));
  const open=db.work.filter(w=>w.st!='filed'),od=open.filter(w=>pdate(w.due)<T0()).length,cols=WST.map(([k,h,cls])=>{const it=list.filter(w=>wState(w)==k);
   return`<div class="col"><h2>${h} (${it.length})</h2>${it.map(w=>{const c=cl(w.cid),dn=Math.round((pdate(w.due)-T0())/DAY);
    return`<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${av(c.name)}<b>${esc(c.name)}</b>${w.s?` <span class="tag ${esc(w.s)}">${esc(w.s)}</span>`:''}</div>
 <div style="margin:4px 0"><b class="sm" style="color:var(--tx)">${esc(w.t)}</b></div><div class="sm">${k=='filed'?'Filed '+fd(w.filedOn||w.due)+(w.ack?' · Ack '+esc(w.ack):''):'Due '+fd(w.due)+' '+badge(dn)}</div>
 <div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">${k=='docs'?send(c,'Pending documents – '+F().name,mDocs(c),'docs:'+c.id,'Missing documents → '+c.name):''}
-${k=='docs'||k=='ready'?`<button class="s" onclick="wSet('${js(w.id)}','prog')">Start</button>`:''}${k!='filed'?`<button class="s p" onclick="wFile('${js(w.id)}')">Mark filed</button>`:`${send(c,w.t+' filed – '+F().name,mFiled(c,w),'filed:'+w.id,'Filing confirmation → '+c.name)}<button class="s" onclick="wSet('${js(w.id)}','todo')">Undo</button>`}
+${k=='docs'||k=='ready'?`<button class="s" onclick="wSet('${js(w.id)}','prog')">Start</button>`:''}${k!='filed'?`<button class="s p" onclick="wFile('${js(w.id)}')">Mark filed</button>`:`${send(c,w.t+' filed – '+F().name,mFiled(c,w),'filed:'+w.id,'Filing confirmation → '+c.name)}<button class="s" onclick="wSet('${js(w.id)}','todo')">Undo</button>${billBit(w)}`}
 ${w.rid==null?`<button class="s x" onclick="rm('work','${js(w.id)}')">Delete</button>`:''}</div></div>`}).join('')||'<div class="sm">Nothing here.</div>'}</div>`}).join('');
  return`<div class="kp"><div class="kc" style="cursor:default"><b>${open.length}</b><span>Open filings</span><small>${od?od+' past due date':'none past due date'}</small></div><div class="kc" style="cursor:default"><b>${open.filter(w=>wState(w)=='docs').length}</b><span>Waiting for documents</span><small>chase from the card</small></div><div class="kc" style="cursor:default"><b>${db.work.filter(w=>w.st=='filed'&&(Date.now()-pdate(w.filedOn||w.due))<30*DAY).length}</b><span>Filed in 30 days</span><small>send confirmations</small></div></div>
 <div class="pane"><h2>Filing status <button class="p s" onclick="wAdd()">+ Add task</button></h2><div class="row"><input id="wq" placeholder="Search client, filing or acknowledgement no." value="${esc(wf.q)}" oninput="wf.q=this.value;R();const e=$('#wq');e.focus();e.setSelectionRange(e.value.length,e.value.length)">
@@ -577,10 +590,89 @@ ${w.rid==null?`<button class="s x" onclick="rm('work','${js(w.id)}')">Delete</bu
 <p class="sm">A card is created for every client whose service has a filing due in the next 30 days. Cards move to "Ready to start" by themselves once all documents are ticked. Clients whose filing is marked filed don't get deadline reminders.</p></div><div class="kb k4">${cols}</div>`}
 function wSet(id,st){const w=db.work.find(x=>x.id==id);w.st=st;if(st!='filed'){w.filedOn='';}save();R()}
 function wFile(id){const w=db.work.find(x=>x.id==id);modal('Mark filed – '+cl(w.cid).name+' · '+w.t,[{k:'filedOn',l:'Filed on',t:'date',v:iso(T0())},{k:'ack',l:'Acknowledgement / ARN / SRN (optional)',v:w.ack||''}],
- v=>{Object.assign(w,{st:'filed',filedOn:v.filedOn||iso(T0()),ack:v.ack.trim()});save();R();toast('Marked filed. Send the client a confirmation from the card.')})}
+ v=>{Object.assign(w,{st:'filed',filedOn:v.filedOn||iso(T0()),ack:v.ack.trim(),nobill:retained(w)?'ret':''});save();R();needsBill(w)?billWork(w.id):filedDone(w)})}
 function wAdd(){if(!db.clients.length)return alert('Add a client first.');modal('Add a task',[{k:'cid',l:'Client',t:'select',v:db.clients[0].id,o:db.clients.map(c=>[c.id,c.name])},{k:'t',l:'Task (e.g. Company incorporation, Revised ITR)',v:''},{k:'s',l:'Service',t:'select',v:'',o:[['','None'],...db.services.map(s=>[s.n,s.n])]},{k:'due',l:'Target date',t:'date',v:iso(T0().getTime()+7*DAY)}],
  v=>{if(!v.t.trim())return alert('Enter the task.'),false;db.work.push({id:uid(),key:'t:'+uid(),cid:v.cid,rid:null,t:v.t.trim(),s:v.s,due:v.due||iso(T0()),st:'todo',ack:'',filedOn:''});save();R()})}
 const mFiled=(c,w,L)=>{L=ln(c,L);return TPL[L].filed(c.name,w.t,fd(w.filedOn||new Date()),w.ack)+sign(L)};
+
+/* ---------- the job path: inquiry → quote → client → documents → work → invoice → payment ---------- */
+const PER={'':'',m:' per month',q:' per quarter',y:' per year'},openL=l=>l.st!='Converted'&&l.st!='Lost';
+const FLOW={
+en:{per:PER,gst:' (including GST)',quote:(n,f,w,a,v)=>`Hello ${n}, thank you for considering ${f}. Our fee for ${w} is ${a}. This quote is valid till ${v}. Reply YES and we will get started.`,
+ inv:(n,i,a,w,d,p)=>`Hello ${n}, your invoice ${i} for ${w} is ${a}, due on ${d}. Pay here: ${p}. Thank you!`,rcpt:(n,a,w,d,i)=>`Hello ${n}, we have received ${a} for ${w} on ${d} (invoice ${i}). Thank you!`},
+formal:{per:PER,gst:' (including GST)',quote:(n,f,w,a,v)=>`Dear ${n},\n\nThank you for considering ${f}. Our professional fee for ${w} is ${a}. This quotation is valid till ${v}. Kindly confirm your acceptance so that we may begin.\n\nRegards,`,
+ inv:(n,i,a,w,d,p)=>`Dear ${n},\n\nPlease note our invoice ${i} of ${a} towards ${w}, due on ${d}. Payment: ${p}.\n\nRegards,`,rcpt:(n,a,w,d,i)=>`Dear ${n},\n\nWe acknowledge receipt of ${a} towards ${w} on ${d} (invoice ${i}). Thank you.\n\nRegards,`},
+hi:{per:{'':'',m:' प्रति माह',q:' प्रति तिमाही',y:' प्रति वर्ष'},gst:' (GST सहित)',quote:(n,f,w,a,v)=>`नमस्ते ${n} जी, ${f} से संपर्क करने के लिए धन्यवाद। ${w} के लिए हमारी फ़ीस ${a} है। यह कोटेशन ${v} तक मान्य है। काम शुरू करने के लिए कृपया YES लिखकर जवाब दें।`,
+ inv:(n,i,a,w,d,p)=>`नमस्ते ${n} जी, ${w} के लिए आपका इनवॉइस ${i} ${a} का है। देय तिथि: ${d}। भुगतान यहाँ करें: ${p}। धन्यवाद!`,rcpt:(n,a,w,d,i)=>`नमस्ते ${n} जी, ${w} के लिए ${a} का भुगतान ${d} को मिल गया है (इनवॉइस ${i})। धन्यवाद!`},
+te:{per:{'':'',m:' (నెలకు)',q:' (మూడు నెలలకు)',y:' (సంవత్సరానికి)'},gst:' (GST తో కలిపి)',quote:(n,f,w,a,v)=>`నమస్కారం ${n} గారు, ${f}ను సంప్రదించినందుకు ధన్యవాదాలు. ${w} కోసం మా ఫీజు ${a}. ఈ కొటేషన్ ${v} వరకు చెల్లుతుంది. పని ప్రారంభించడానికి దయచేసి YES అని రిప్లై ఇవ్వండి.`,
+ inv:(n,i,a,w,d,p)=>`నమస్కారం ${n} గారు, ${w} కోసం మీ ఇన్‌వాయిస్ ${i} మొత్తం ${a}. గడువు తేదీ: ${d}. దయచేసి ఇక్కడ చెల్లించండి: ${p}. ధన్యవాదాలు!`,rcpt:(n,a,w,d,i)=>`నమస్కారం ${n} గారు, ${w} కోసం ${a} చెల్లింపు ${d} న అందింది (ఇన్‌వాయిస్ ${i}). ధన్యవాదాలు!`}};
+const who=q=>q.cid?cl(q.cid):db.leads.find(l=>l.id==q.lid)||cl('');
+const mQuote=(q,L)=>{const c=who(q);L=ln(c,L);const T=FLOW[L];return T.quote(c.name,F().name,q.desc,inr(q.amt)+T.per[q.every]+(+F().gst?T.gst:''),fd(q.valid))+sign(L)};
+const mInv=(f,L)=>{const c=cl(f.cid);L=ln(c,L);return FLOW[L].inv(c.name,f.inv,inr(f.amt),f.desc,fd(f.due),F().pay||TPL[L].pay)+sign(L)};
+const mRcpt=(f,L)=>{const c=cl(f.cid);L=ln(c,L);return FLOW[L].rcpt(c.name,inr(f.amt),f.desc,fd(f.paidOn),f.inv)+sign(L)};
+function sheet(title,body,foot,w){_ms={fields:[],onSave:()=>{}};$('#mod').innerHTML=`<div class="ov" onmousedown="if(event.target==this)closeM()"><div class="mbox" style="width:min(${w||560}px,96vw)"><h2>${esc(title)}</h2><div class="fb">${body}</div><div class="ft" style="flex-wrap:wrap">${foot||''}<button onclick="closeM()">Close</button></div></div></div>`}
+const sendRow=(t,h)=>`<div class="act"><div class="in">${t}</div><div>${h}</div></div>`;
+
+function newQuote(lid,cid){const l=lid?db.leads.find(x=>x.id==lid):null,o=l&&db.quotes.find(q=>q.lid==lid&&q.st=='Sent'),c=cid?cl(cid):null,tag=o?o.s:l?l.tag:c&&c.svc[0]||'';
+ modal('Quote for '+(l||c).name,[{k:'s',l:'Service',t:'select',v:tag,o:[['','Other'],...db.services.map(s=>[s.n,s.n])]},{k:'desc',l:'Work (as the client will read it)',v:o?o.desc:tag&&tag!='General'?tag+' filing':''},{k:'amt',l:'Fee ₹'+(+F().gst?' (including GST)':''),t:'number',v:o?o.amt:''},
+ {k:'every',l:'Charged',t:'select',v:o?o.every:'',o:[['','Once'],['m','Every month'],['q','Every quarter'],['y','Every year']]},{k:'valid',l:'Valid till',t:'date',v:o?o.valid:iso(T0().getTime()+15*DAY)}],
+ v=>{if(!(+v.amt>0)||!v.desc.trim())return alert('Enter the work and the fee.'),false;const d={...v,desc:v.desc.trim(),amt:+v.amt,valid:v.valid||iso(T0().getTime()+15*DAY)};let q=o;
+  if(o){Object.assign(o,d);db.log=db.log.filter(x=>x.k!='quote:'+o.id)}else{q={id:uid(),lid:lid||'',cid:cid||'',on:iso(T0()),st:'Sent',...d};db.quotes.unshift(q)}if(l)l.st='Quoted';save();R();
+  sheet('Quote ready · '+who(q).name,`<div class="bub">${esc(mQuote(q))}</div>`+sendRow('<span class="sm">Send it now. If there is no answer, it returns to the Outbox after 4 days.</span>',qSend(q)))},'Create quote')}
+const qSend=q=>send(who(q),'Quotation – '+F().name,mQuote(q),'quote:'+q.id,'Quote → '+who(q).name);
+function qCard(q){const p=who(q),ex=q.valid<iso(T0());return`<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${av(p.name)}<b>${esc(p.name)}</b>${q.cid?' <span class="tag">existing client</span>':''}</div>
+<div style="margin:4px 0"><b>${inr(q.amt)}</b>${PER[q.every]} · ${esc(q.desc)}</div><div class="sm">Quoted ${fd(q.on)} · ${ex?'<span class="tag bad">expired</span>':'valid till '+fd(q.valid)}</div>
+<div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">${qSend(q)}<button class="s p" onclick="qAccept('${js(q.id)}')">Accepted</button>${q.lid?`<button class="s" onclick="newQuote('${js(q.lid)}')">Change</button>`:''}<button class="s" onclick="qNo('${js(q.id)}')">Declined</button></div></div>`}
+function qNo(id){if(!confirm('Mark this quote as declined?'))return;const q=db.quotes.find(x=>x.id==id),l=db.leads.find(x=>x.id==q.lid);q.st='Declined';q.ansOn=iso(T0());if(l&&!q.cid)l.st='Lost';save();R()}
+function toClient(l){const p=nPh(l.phone),old=p.length==10&&db.clients.find(c=>nPh(c.phone)==p),known=db.services.some(s=>s.n==l.tag);let c=old&&confirm(old.name+' already has this phone number. Use that client? (Cancel creates a new one.)')?old:null;
+ if(!c){c={id:uid(),name:l.name,phone:l.phone,email:l.email||'',svc:[],got:{},pan:'',gstin:'',notes:l.msg?'Inquiry: '+l.msg:'',lang:l.lang||'',on:iso(T0())};db.clients.push(c)}
+ if(known&&!c.svc.includes(l.tag))c.svc.push(l.tag);l.st='Converted';l.cid=c.id;db.quotes.forEach(q=>{if(q.lid==l.id)q.cid=c.id});autoWork();return c.id}
+function qAccept(id){const q=db.quotes.find(x=>x.id==id),dls=DL().filter(x=>x.s==q.s);
+ modal('Accepted · '+who(q).name,q.every?[{k:'d',l:'First invoice on',t:'date',v:iso(T0())},{k:'in',l:'Days allowed to pay',t:'number',v:7}]:[...(dls.length?[{k:'job',l:'This work is for',t:'select',v:'',o:[['','A separate job (set the date below)'],...dls.map(x=>[String(x.i),x.t+' · due '+fd(x.d)])]}]:[]),{k:'d',l:'Finish by',t:'date',v:iso(T0().getTime()+7*DAY)}],
+ v=>{const l=db.leads.find(x=>x.id==q.lid);if(!q.cid){if(!l)return;q.cid=toClient(l)}q.st='Accepted';q.ansOn=iso(T0());const c=cl(q.cid);if(q.s&&!c.svc.includes(q.s))c.svc.push(q.s);
+  if(q.every){const st=v.d||iso(T0());db.recur.push({id:uid(),cid:c.id,s:q.s,desc:q.desc,amt:q.amt,every:q.every,next:st,day:pdate(st).getDate(),dueIn:Math.max(0,+v.in||0),on:true});runRecur()}
+  else{const x=v.job&&dls.find(y=>String(y.i)==v.job),k=x&&wkey(c.id,x.i,x.od),w=k&&db.work.find(y=>y.key==k);
+   if(w){w.amt=q.amt;w.bd=q.desc}else db.work.push({id:uid(),key:k||'t:'+uid(),cid:c.id,rid:x?x.i:null,t:x?x.t:q.desc,s:q.s,due:x?iso(x.d):v.d||iso(T0()),st:'todo',ack:'',filedOn:'',amt:q.amt,bd:q.desc})}
+  autoWork();save();go('clients');journey(c.id)},'Start the job')}
+function rmLead(id){if(!confirm('Delete this inquiry'+(db.quotes.some(q=>q.lid==id&&!q.cid)?' and its quote':'')+'?'))return;db.leads=db.leads.filter(l=>l.id!=id);db.quotes=db.quotes.filter(q=>q.lid!=id||q.cid);save();R()}
+
+const feeOf=w=>db.fees.find(f=>f.wid==w.id),retained=w=>!!w.s&&!w.amt&&db.recur.some(r=>r.on&&r.cid==w.cid&&(r.s||tagOf(r.desc))==w.s);
+const needsBill=w=>w.st=='filed'&&!w.nobill&&!feeOf(w);
+function billBit(w){const f=feeOf(w);if(f)return`<span class="tag ${f.paid?'ok':'warn'}">${f.paid?'Paid':'Invoiced'} ${inr(f.amt)}</span>`;
+ return`<button class="s${w.nobill?'':' p'}" onclick="billWork('${js(w.id)}')">Raise invoice</button>`+(w.nobill=='ret'?'<span class="tag">Covered by recurring fee</span>':w.nobill?'':`<button class="s" onclick="noBill('${js(w.id)}')">No charge</button>`)}
+function noBill(id){db.work.find(x=>x.id==id).nobill='no';save();R()}
+function billWork(id){const w=db.work.find(x=>x.id==id),c=cl(w.cid),last=db.fees.filter(f=>f.cid==w.cid&&w.s&&tagOf(f.desc)==w.s).sort((a,b)=>String(b.on).localeCompare(String(a.on)))[0];
+ modal('Raise invoice · '+c.name,[{k:'desc',l:'Work',v:w.bd||w.t},{k:'amt',l:'Amount ₹'+(w.amt?' (from the accepted quote)':last?' (same as last time)':''),t:'number',v:w.amt||(last?last.amt:'')},{k:'due',l:'Pay by',t:'date',v:iso(T0().getTime()+7*DAY)}],
+ v=>{if(!(+v.amt>0)||!v.desc.trim())return alert('Enter the work and amount.'),false;const f={id:uid(),cid:w.cid,wid:w.id,desc:v.desc.trim(),amt:+v.amt,due:v.due||iso(T0()),on:iso(T0()),paid:false,inv:nextInv()};db.fees.push(f);save();R();
+  sheet('Invoice '+f.inv+' raised',sendRow('<b>Tell the client it is done</b>',send(c,w.t+' filed – '+F().name,mFiled(c,w),'filed:'+w.id,'Filing confirmation → '+c.name))+sendRow('<b>Send the invoice for '+inr(f.amt)+'</b>',send(c,'Invoice '+f.inv+' – '+F().name,mInv(f),'inv:'+f.id,'Invoice → '+c.name)+` <button class="s" onclick="invoice('${js(f.id)}')">Print / PDF</button>${upiId()?` <button class="s" onclick="payQR('${js(f.id)}')">QR</button>`:''}`),`<button onclick="journey('${js(c.id)}')">Open client</button>`)},'Create invoice','Not now')}
+function filedDone(w){const c=cl(w.cid);sheet('Filed · '+w.t,sendRow('<b>Tell the client it is done</b>'+(w.nobill=='ret'?'<div class="sm">No separate invoice: this client pays a recurring fee for '+esc(w.s)+'.</div>':''),send(c,w.t+' filed – '+F().name,mFiled(c,w),'filed:'+w.id,'Filing confirmation → '+c.name)),`<button onclick="journey('${js(c.id)}')">Open client</button>`)}
+function paidDone(f){const c=cl(f.cid);sheet('Payment recorded · '+inr(f.amt),sendRow('<b>Send the receipt to '+esc(c.name)+'</b>',send(c,'Receipt '+f.inv+' – '+F().name,mRcpt(f),'rcpt:'+f.id,'Receipt → '+c.name)+` <button class="s" onclick="invoice('${js(f.id)}')">Print / PDF</button>`),`<button onclick="journey('${js(c.id)}')">Open client</button>`)}
+
+function wStep(w,j){const id=js(w.id),k=wState(w),f=feeOf(w),re=j?`;journey('${js(w.cid)}')`:'';
+ if(k=='filed')return needsBill(w)?`<button class="s p" onclick="billWork('${id}')">Raise invoice</button>`:f&&!f.paid?`<button class="s p" onclick="paid('${js(f.id)}')">Record payment</button>`:'';
+ return(k=='prog'?'':`<button class="s" onclick="wSet('${id}','prog')${re}">Start</button> `)+`<button class="s${k=='prog'?' p':''}" onclick="wFile('${id}')">Mark filed</button>`}
+function nextStep(c){const W=db.work.filter(w=>w.cid==c.id),ub=W.find(needsBill),P=pend().filter(f=>f.cid==c.id),od=P.find(f=>fdays(f)<0),w=W.filter(x=>x.st!='filed').sort((a,b)=>String(a.due).localeCompare(String(b.due)))[0],m=miss(c).length,q=db.quotes.find(x=>x.cid==c.id&&x.st=='Sent');
+ const pay=f=>`<button class="s p" onclick="paid('${js(f.id)}')">Record payment</button>`;
+ if(!c.svc.length&&!W.length)return{k:'svc',t:'choose the services you handle for this client',a:`<button class="s p" onclick="editClient('${js(c.id)}')">Choose</button>`};
+ if(ub)return{k:'bill',t:'invoice '+ub.t+', it is done but not billed',a:wStep(ub)};
+ if(od)return{k:'pay',t:'collect '+inr(od.amt)+', '+-fdays(od)+' days overdue',a:pay(od)};
+ if(w){const k=wState(w);if(k=='docs')return{k,t:'collect '+m+' document'+(m>1?'s':'')+' for '+w.t+' (due '+fd(w.due)+')',a:send(c,'Pending documents – '+F().name,mDocs(c),'docs:'+c.id,'Missing documents → '+c.name)};return{k,t:(k=='prog'?'finish ':'start ')+w.t+' (due '+fd(w.due)+')',a:wStep(w)}}
+ if(P[0])return{k:'pay',t:'collect '+inr(P[0].amt)+', due '+fd(P[0].due),a:pay(P[0])};
+ if(q)return{k:'quote',t:'waiting for an answer on the '+inr(q.amt)+' quote',a:`<button class="s p" onclick="qAccept('${js(q.id)}')">Accepted</button>`};
+ return{k:'',t:'nothing due in the next 30 days',a:''}}
+function jobRow(w){const k=wState(w),f=feeOf(w),done=k=='filed',S=[];S.push(['Documents',done||k!='docs'],['Work',done]);
+ if(f)S.push(['Invoice '+inr(f.amt),true],['Payment',!!f.paid]);else if(w.nobill)S.push([w.nobill=='ret'?'Recurring fee':'No separate invoice',true]);else if(retained(w))S.push(['Recurring fee',done]);else S.push(['Invoice',false],['Payment',false]);
+ const cur=S.findIndex(x=>!x[1]);return`<div class="act"><div class="in"><b>${esc(w.t)}</b> <span class="sm">${done?'done '+fd(w.filedOn||w.due):'due '+fd(w.due)}</span><div class="stp">${S.map((x,i)=>`<span class="${x[1]?'y':i==cur?'c':''}">${x[1]?'✓ ':''}${esc(x[0])}</span>`).join('')}</div></div><div>${wStep(w,1)}</div></div>`}
+function events(cid){const c=cl(cid),E=[],add=(d,t)=>d&&E.push([typeof d=='number'?d:pdate(d).getTime(),t]),ids=new Set(['docs:'+cid,'stmt:'+cid]);
+ db.leads.filter(l=>l.cid==cid).forEach(l=>{ids.add('lead:'+l.id);add(l.on,'Inquiry via '+l.ch+(l.msg?': "'+l.msg+'"':''))});
+ db.quotes.filter(q=>q.cid==cid).forEach(q=>{ids.add('quote:'+q.id);add(q.on,'Quoted '+inr(q.amt)+PER[q.every]+' for '+q.desc);if(q.ansOn)add(q.ansOn,'Quote '+q.st.toLowerCase()+': '+q.desc)});add(c.on,'Became a client');
+ db.work.filter(w=>w.cid==cid).forEach(w=>{ids.add('filed:'+w.id);if(w.st=='filed')add(w.filedOn,'Filed '+w.t+(w.ack?' · Ack '+w.ack:''))});
+ db.fees.filter(f=>f.cid==cid).forEach(f=>{['fee:','inv:','rcpt:'].forEach(p=>ids.add(p+f.id));add(f.on,'Invoice '+f.inv+' · '+inr(f.amt)+' for '+f.desc);if(f.paid)add(f.paidOn,'Received '+inr(f.amt)+(f.mode?' by '+f.mode:'')+' for '+f.desc)});
+ db.log.filter(l=>ids.has(l.k)||String(l.k).startsWith('dl:'+cid+':')).forEach(l=>add(l.at,l.l));return E.map((e,i)=>[...e,i]).sort((a,b)=>iso(b[0]).localeCompare(iso(a[0]))||b[2]-a[2])}
+function journey(cid){autoWork();const c=db.clients.find(x=>x.id==cid);if(!c)return;const x=nextStep(c),J=db.work.filter(w=>w.cid==cid&&(w.st!='filed'||needsBill(w)||(feeOf(w)&&!feeOf(w).paid)||Date.now()-pdate(w.filedOn||w.due)<60*DAY)).sort((a,b)=>String(a.due).localeCompare(String(b.due))),E=events(cid),oq=db.quotes.filter(q=>q.cid==cid&&q.st=='Sent');
+ sheet(c.name,`<div class="nx"><span><b>Next:</b> ${esc(x.t)}</span>${x.a}</div>${oq.map(qCard).join('')}<h2 style="padding:8px 0 0">Jobs</h2>${J.map(jobRow).join('')||'<div class="sm">No jobs yet.</div>'}
+<h2 style="padding:14px 0 0">Timeline</h2>${E.slice(0,40).map(e=>`<div class="tl" style="padding:6px 0"><span class="sm" style="flex:0 0 86px">${fd(iso(e[0]))}</span><div>${esc(e[1])}</div></div>`).join('')||'<div class="sm">Nothing recorded yet.</div>'}`,
+ `<button onclick="newQuote('','${js(cid)}')">New quote</button><button onclick="editClient('${js(cid)}')">Edit</button><button onclick="statement('${js(cid)}')">Statement</button>`,720)}
 
 /* ---------- recurring fees ---------- */
 const addPer=(d,e,day)=>{d=pdate(d);const m=d.getMonth()+(e=='m'?1:e=='q'?3:12),y=d.getFullYear()+Math.floor(m/12),mm=m%12;return new Date(y,mm,Math.min(day||d.getDate(),new Date(y,mm+1,0).getDate()))};
@@ -640,7 +732,7 @@ function impShow(){const{rows,map}=imp_,H=rows[0],{out,skip}=impRows(),newSvc=un
 <div class="row">${IMPF.map(([k,l])=>`<label class="sm" style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:120px">${l}<select onchange="imp_.map['${k}']=this.value===''?null:+this.value;impShow()"><option value="">—</option>${H.map((h,i)=>`<option value="${i}"${map[k]===i?' selected':''}>${esc(h||'Column '+(i+1))}</option>`).join('')}</select></label>`).join('')}</div>
 <div class="tw"><table><tr><th>Name</th><th>Phone</th><th>PAN</th><th>GSTIN</th><th>Services</th><th>Notes</th></tr>${out.slice(0,8).map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.pan)}</td><td>${esc(c.gstin)}</td><td>${esc(c.svc.join(', '))}</td><td class="sm">${esc(c.notes.slice(0,40))}</td></tr>`).join('')}</table></div>${out.length>8?`<p class="sm">…and ${out.length-8} more.</p>`:''}
 <button class="s" onclick="importClients()">Choose a different file</button>`;$('#impgo').disabled=!out.length;$('#impgo').textContent=out.length?'Import '+out.length+' client'+(out.length==1?'':'s'):'Import'}
-function impSave(){const{out}=impRows();out.forEach(c=>{c.svc=c.svc.map(s=>{const k=db.services.find(x=>x.n.toLowerCase()==s.toLowerCase());if(k)return k.n;db.services.push({n:s,docs:[]});return s});db.clients.push({id:uid(),got:{},...c})});
+function impSave(){const{out}=impRows();out.forEach(c=>{c.svc=c.svc.map(s=>{const k=db.services.find(x=>x.n.toLowerCase()==s.toLowerCase());if(k)return k.n;db.services.push({n:s,docs:[]});return s});db.clients.push({id:uid(),got:{},on:iso(T0()),...c})});
  save();closeM();go('clients');toast(out.length+' client'+(out.length==1?'':'s')+' imported')}
 
 /* ---------- PIN lock (a privacy screen: it hides the app, the data itself is not encrypted) ---------- */
