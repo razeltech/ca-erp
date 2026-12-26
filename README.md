@@ -1,13 +1,13 @@
 <p align="center"><img src="assets/icons/favicon.svg" width="96" alt="Practice Hub logo"></p>
 
 <h1 align="center">Practice Hub</h1>
-<p align="center"><b>Practice management for CAs, tax consultants and GST practitioners.</b><br>
+<p align="center"><b>Practice management for CAs, tax consultants and small service businesses.</b><br>
 Clients, documents, deadlines, fees, invoices and WhatsApp reminders in one file.<br>
-Works offline, needs no login and no API key, and your data stays on your computer.</p>
+Works without internet, needs no login and no AI key, and your data stays on your computer.</p>
 
 <p align="center"><b><a href="https://razeltech.github.io/ca-erp/">Website</a></b> · <b><a href="https://razeltech.github.io/ca-erp/app.html">Open the app</a></b> · <b><a href="https://razeltech.github.io/ca-erp/app.html?demo">Try with demo data</a></b></p>
 
-<p align="center">by <b>Razel Tech</b></p>
+<p align="center">Version 5.0 · by <b>Razel Tech</b></p>
 
 ---
 
@@ -38,7 +38,7 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 | **Import from Excel** | Bring in your existing client list from `.xlsx`, `.csv` or pasted rows. Columns are matched automatically and duplicates (same PAN, GSTIN or phone) are skipped. |
 | **PIN lock** | Settings → Security. Hides everything behind a PIN, with auto-lock after a few idle minutes. |
 | **Install as an app** | On the website, click **Install app** in Chrome or Edge, or *Add to Home Screen* on a phone. It opens in its own window and works offline. |
-| **Assistant** | Ask in plain English, e.g. *"What should I do first today?"*, *"Who owes me money?"*, *"How much did I collect this month?"*, *"Draft a reminder for Amit in Telugu"*. Works **without AI**. |
+| **Assistant** | Ask in plain English, e.g. *"What should I do first today?"*, *"Who owes me money?"*, *"Draft a reminder for Amit in Telugu"*. Works **without AI**. [How it understands you](#the-assistant-how-it-understands-you-without-ai). |
 | **Entries by typing** | In the Assistant, type *"spent 500 on petrol"*, *"Ravi paid 3500"* or *"GSTR-1 filed for Ravi"*, or paste a WhatsApp message. Check the card and click **Save**. With AI connected it also reads bill photos. |
 | **Search** | Press **Ctrl + K** anywhere to jump to a client, lead or screen. |
 
@@ -54,7 +54,7 @@ There's nothing to install and no account to create.
 
 ## Your data and privacy
 
-- All data stays **on your computer**. Nothing is uploaded anywhere unless you connect an online AI (see below).
+- All data stays **on your computer**. Nothing is uploaded anywhere unless you connect an online AI (see [Adding AI](#adding-ai-optional)).
 - Data is kept in the browser and also, once you link a folder, in:
   - `ca-hub-data.json`, the live data
   - `Backups\ca-hub-YYYY-MM-DD.json`, one backup per day
@@ -68,18 +68,104 @@ There's nothing to install and no account to create.
 
 > **Don't clear browser data for this page without a backup.** If you've linked a folder, your data is safe in that folder anyway.
 
-## AI (optional, never required)
+## Using it without internet
 
-Everything works without AI. If you want messages reworded more naturally, open **Settings → Assistant & AI** and choose one:
+Practice Hub is one file that runs inside your browser. There is no server behind it, so there is nothing to connect to.
+
+**Three ways to have it offline. Pick one:**
+
+1. **Install it (best).** Open the [website](https://razeltech.github.io/ca-erp/app.html) once in Chrome or Edge and click **Install app**. On a phone, choose *Add to Home Screen*. It gets its own icon and opens with or without internet.
+2. **Just open the website once.** The browser keeps a copy. The same address opens next time even with no connection.
+3. **Download the file.** Save `app.html` to your computer or a pen drive and double-click it. This copy never updates by itself.
+
+**What works with no internet:** everything inside the app.
+
+- The daily plan, clients, checklists, jobs and deadlines
+- Bills, receipts and statements, printed or saved as PDF
+- UPI QR codes, which are drawn inside the app
+- Every reminder, written in English, Hindi or Telugu
+- The assistant, and entries by typing
+- Excel import, Excel exports and the year-end pack
+- Saving to your folder, and backups
+
+**What needs internet:**
+
+| Needs internet | Why |
+|---|---|
+| Sending a message | The app writes the message. WhatsApp or your email app sends it. Offline, use **Copy** and send it later. |
+| Updates and due-date changes | Picked up by themselves the next time you are online. |
+| Online AI (ChatGPT, Claude, Gemini and others) | Only if you connect one. Ollama runs on your own computer and needs no internet. |
+
+## The assistant: how it understands you without AI
+
+The built-in assistant is **not AI**. It is a set of rules inside the app, so it is instant, free, private and works offline. Nothing you type leaves your device.
+
+**How it reads a sentence.** It looks for a few things:
+
+| It looks for | Examples it understands |
+|---|---|
+| A name from your own clients and inquiries | *Rohit*, *Amit Traders* |
+| A word that says what happened | *paid*, *spent*, *bill*, *filed*, *sent*, *add client*, *inquiry*, *add job* |
+| An amount | *3500*, *₹1,200*, *rs 500*, *5k*, *2 lakh* |
+| A date | *today*, *yesterday*, *5 Dec*, *12/01*, *by next Monday*, *in 3 days* |
+| How it was paid | *UPI*, *GPay*, *cash*, *cheque*, *NEFT*, *card* |
+| How often | *monthly*, *quarterly*, *yearly* |
+| A phone number or email | *9876543210* |
+
+**To record something, type it like a message:**
+
+| You type | What it prepares |
+|---|---|
+| `Rohit paid 3500 by UPI yesterday` | A payment on Rohit's unpaid invoice |
+| `spent 500 on petrol` | An expense under Travel |
+| `bill Rohit 3500 for ITR filing by 5 Jan` | A new invoice |
+| `add client Ravi Kumar 9876543210, GST, 1500 monthly` | A client with a monthly fee |
+| `GSTR-1 filed for Amit` | That job marked done |
+| `Rohit sent bank statement` | That document ticked |
+| `inquiry from Meena 9876543210, needs GST` | A new inquiry. A pasted WhatsApp message from a new person works too. |
+| `add job revised ITR for Rohit by next Monday` | A new job |
+
+**Nothing is saved until you say so.** The assistant shows a card with what it understood. Check it, change it if needed, and click **Save**. **Undo** takes it back.
+
+**To ask something, use plain words.** The answers are worked out from your own records:
+
+- *What should I do first today?*
+- *Who owes me money?* · *How much did I collect this month?* · *What is my profit?*
+- *Who has missing documents?* · *What is not filed yet?* · *What is not invoiced?*
+- *GST deadlines* · *Which quotes are open?*
+- *Rohit* (everything about one client)
+- *Draft a reminder for Amit in Telugu*
+
+**What it cannot do without AI:**
+
+- Understand sentences typed in Hindi or Telugu. Type in English; it can still *write* the message in Hindi or Telugu.
+- Answer open questions such as *"Why is my profit low?"*, or give advice.
+- Write a letter from scratch, or read a photo of a bill.
+
+If it does not understand, it shows the list of sentences it knows.
+
+## Adding AI (optional)
+
+Everything above works without AI. Connect one only if you want more:
+
+- **Open questions and letters:** ask anything about your work in your own words.
+- **Polish with AI:** a button on each message rewrites it to sound more natural.
+- **Bill photos:** take a photo of a bill and it fills in the expense for you to check.
+- **Messy sentences:** entries the built-in rules cannot follow.
+
+**How to connect:** open **Settings → Assistant & AI**, choose one, paste your key and click **Connect**.
 
 | Option | Cost | Privacy | Setup |
 |---|---|---|---|
-| **None** (default) | Free | Nothing leaves your PC | None. The built-in templates and assistant work offline. |
-| **Ollama** | Free | Runs on your own PC, nothing sent online | Install [Ollama](https://ollama.com), run `ollama pull llama3.2`, set the environment variable `OLLAMA_ORIGINS=*`, and restart Ollama. |
-| **Claude, ChatGPT, Gemini, Groq, OpenRouter** | Set by the provider, on your own account | Client names, work, amounts and dates are sent. Phone numbers, emails, UPI IDs, PAN and GSTIN are replaced first. | Paste your own API key and click **Connect**. Only do this on your own device. |
+| **Off** (default) | Free | Nothing leaves your device | None |
+| **Ollama** | Free | Runs on your own PC. Nothing is sent online. | Install [Ollama](https://ollama.com), run `ollama pull llama3.2`, set the environment variable `OLLAMA_ORIGINS=*`, and restart Ollama. |
+| **Claude, ChatGPT, Gemini, Groq, OpenRouter** | Set by the provider, on your own account | See below | Paste your own API key. Only do this on your own device. |
 | **Other** | Depends on the service | Goes to the address you enter | Any OpenAI-compatible address, such as LM Studio on your PC. |
 
-With AI turned on, a **Polish with AI** button appears on each message, and the assistant can answer open-ended questions.
+**What an online AI receives:** your question, and the client names, work, amounts and dates needed to answer it. Phone numbers, emails, UPI IDs, bank details, PAN, TAN and GSTIN are replaced with placeholders before anything is sent, and put back in the answer. A bill photo is sent whole, so the app asks first.
+
+Even with AI on, simple questions and entries are still answered by the built-in assistant, so they stay instant and private. The AI can never save anything by itself: you confirm every entry. Its answers can be wrong, so check them.
+
 Backups and exports **never** include your API key.
 
 ## Built-in deadlines

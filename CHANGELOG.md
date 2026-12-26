@@ -8,6 +8,8 @@ The complete version. From here on: fixes and due dates only, guided by the peop
 - **GST rate kept on each invoice,** so a new rate, or registering for GST later, does not change old bills, profit or the year-end pack.
 - **GST limit warning** when your billing for the year nears the registration limit, if you are not registered.
 - **Your logo, signature and Udyam (MSME) number** on bills.
+- Every GST bill now adds up to the paisa.
+- The README and website explain how it works without internet, how the built-in assistant understands you without AI, and what AI adds.
 
 ## v4.8 (December 2026)
 

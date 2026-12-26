@@ -22,6 +22,9 @@
 - Recurring fees, client statements, Excel/CSV client import, PIN lock, installable offline app.
 - Built-in assistant that answers questions and makes entries from typed sentences ("Ravi paid 3500") without an AI key. Optional AI with the user's own key: Claude, ChatGPT, Gemini, Groq, OpenRouter, or local AI through Ollama.
 
+- Works without internet: installable, or a single downloaded file. Bills, QR codes, messages and Excel files are made on the device. Internet is needed only to send messages, get updates and use online AI.
+- The built-in assistant is rule-based, not AI: it finds a client name, amount, date and words like paid, spent or filed in an English sentence, shows a card to confirm, and answers questions from the user's own records.
+
 ## Privacy
 No server, no account, no analytics. AI is off unless the user connects it. Terms and privacy: https://razeltech.github.io/ca-erp/terms.html Data is stored in the browser and, optionally, in a folder on the user's computer with daily backups.
 
