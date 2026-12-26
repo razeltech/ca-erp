@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.8 (December 2026)
+
+Bills for clients who deduct TDS, and one file for the year end.
+
+- **Expected TDS:** set the TDS % once on a client. Their bills show the total, less TDS, and the net payable. The QR code, reminders and statements ask for the net amount. TDS is worked out on the amount before GST. You can set a different % on one invoice.
+- **Recording the payment** fills in the TDS for you. The assistant does the same when the amount you type is the net amount.
+- **On your bills:** your PAN, your bank details for NEFT or IMPS, and "Not registered under GST. No GST charged." if that applies to you. Add them in Settings. If you have no UPI ID, messages carry the bank details.
+- **TDS by client** on the Fees page, for each financial year, with the client's PAN and TAN and what is still expected, to check against Form 26AS.
+- **Year-end pack:** one Excel file with a summary, invoices, receipts, TDS by client, expenses and GST by month. Find it in Expenses and in Settings.
+- Your bank details are hidden from AI, like phone and tax numbers.
+
 ## v4.7 (December 2026)
 
 Due dates that can be corrected for everyone, and clear terms.

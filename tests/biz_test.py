@@ -23,7 +23,7 @@ with sync_playwright() as p:
     for i in range(3): J(f"tog(db.clients[0].id,{i},true)")
     J("wFile(db.work[0].id)"); ok('done form words','Mark done' in mod() and not ban(mod()),mod()); pg.click('#mod >> text=Save'); pg.click('#mod >> text=Create invoice'); ok('invoice sheet words',not ban(mod()),ban(mod()))
     with pg.context.expect_page() as w: pg.click('#mod >> text=Print / PDF')
-    x=w.value.inner_text('body'); ok('plain bill, no GST','BILL' in x and 'GST' not in x and 'TAX INVOICE' not in x,x[:300])
+    x=w.value.inner_text('body'); ok('plain bill, no GST','BILL' in x and x.count('Not registered under GST. No GST charged.')==1 and 'GST' not in x.replace('Not registered under GST. No GST charged.','') and 'TAX INVOICE' not in x,x[:300])
     J("closeM();go('exp')"); pg.click('text=+ Add expense'); pg.fill('#m_amt','5000'); pg.click('#mod >> text=Save'); J("Object.assign(db.fees[0],{paid:true,paidOn:today(),mode:'UPI'});R()")
     ok('profit',J("cashM(ym(T0())).left")==15000 and '₹15,000' in T()); pg.click('text=Repeat'); ok('repeat prefilled',pg.input_value('#m_amt')=='5000'); pg.click('#mod >> text=Save'); ok('repeat adds',J('db.exp.length')==2)
     pg.click('text=Edit >> nth=0'); pg.fill('#m_amt','1000'); pg.click('#mod >> text=Save'); ok('edit keeps count',J('db.exp.length')==2 and J("cashM(ym(T0())).left")==14000,J("cashM(ym(T0())).left"))
@@ -33,12 +33,12 @@ with sync_playwright() as p:
     for k in ['freelance','repair','coach','other']:
         pg=page(); pg.goto(app+'?demo='+k); bad={}
         for v in ['dash','day','out','leads','clients','work','dl','fees','exp','set']:
-            J(f"go('{v}')"); s=re.sub(r'CA, tax or GST practice|\(SAC, optional\)|\bcode for accounting or tax\b','',H()); 
+            J(f"go('{v}')"); s=re.sub(r'Your PAN|CA, tax or GST practice|\(SAC, optional\)|\bcode for accounting or tax\b','',H()); 
             if ban(s) or 'undefined' in s or 'NaN' in s: bad[v]=ban(s) or 'undefined/NaN'
         ok('demo '+k+' words',not bad,bad)
         m=J("Object.keys(TPL).map(L=>queue().map(o=>o.b(L)).concat([mFiled(db.clients[0],db.work[0],L)]).join(' ')).join(' ')"); ok('messages '+k,not ban(m) and 'undefined' not in m,ban(m)); 
         m=' '.join(J(f"local({q!r})") for q in ['hello','which jobs are open','summary','who has missing details','what is my profit','what should I do first today?','Rohit']); ok('assistant '+k,not ban(m) and 'profit' in m,(ban(m),m[:300])); ok('no errors '+k,not pg.errs,pg.errs)
-        J("editClient('c1')"); ok('client form '+k,not ban(mod()),ban(mod())); J('closeM()')
+        J("editClient('c1')"); cf=re.sub(r'TDS this client deducts from your bills|only if they deduct TDS','',mod()); ok('client form '+k,not ban(cf),ban(cf)); J('closeM()')
         if k=='freelance':
             for v in ['dash','exp','work']: J(f"go('{v}')"); pg.screenshot(path=str(out/f'k_{v}.png'))
     pg=page(); pg.goto(app+'?demo'); ok('CA demo unchanged',J("F().kind")=='ca' and 'Filings in 30 days' in T() and J('DL().length')>10); J("go('set')"); pg.select_option('#sk','repair'); pg.click('.pane >> text="Save" >> nth=0'); ok('switch keeps services when clients exist',J("F().kind")=='repair' and J("db.services[0].n")=='ITR')

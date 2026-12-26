@@ -24,7 +24,7 @@ with sync_playwright() as p:
     due=lambda i:J(f"iso(DL().find(x=>x.i=='{i}').d)")
     J("getFeed(1)"); pg.wait_for_timeout(200); J("autoWork()"); ok('usual date without changes',due('gstr9')=='2026-12-31')
     J("go('dl')"); ok('says nothing published','No changes to the usual dates' in T() and '20 Dec 2026' in T(),T()[-900:])
-    n=len(hits); J("getFeed()"); pg.wait_for_timeout(150); ok('not asked again within hours',len(hits)==n)
+    asked=lambda:sum('due-dates.json' in h.url for h in hits); n=asked(); J("getFeed()"); pg.wait_for_timeout(150); ok('not asked again within hours',asked()==n and n>0,(n,asked()))
     body[0]=feed(G,{**G,'rule':1,'from':'2027-01-20','to':'2027-01-25','link':'javascript:alert(1)'}); J("db.feed.at=0;dispatchEvent(new Event('online'))"); pg.wait_for_timeout(400)
     ok('change applied by itself',due('gstr9')=='2027-01-31',due('gstr9')); ok('listed safely','CBIC No. 9/2026 <b>' in T() and pg.locator('a:text("Notification")').count()==1,T()[-900:]); pg.screenshot(path=str(out/'dl.png'),full_page=True)
     ok('work card follows',J("autoWork(),db.work.filter(w=>w.rid=='gstr9'&&w.st!='filed').every(w=>w.due=='2027-01-31')&&db.work.some(w=>w.rid=='gstr9')"))

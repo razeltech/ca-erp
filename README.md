@@ -27,9 +27,11 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 | **Clients** | PAN, GSTIN, phone, email, preferred language, services and notes, plus a document checklist for each service. Includes search. |
 | **Deadlines** | GST, TDS, income-tax and ROC due dates, with the clients each one affects and how many have filed. Turn off the ones you don't need and add your own. When the government extends a date, click **Extend**, and every reminder and work card follows the new date. |
 | **Fees** | Track what's billed and what's received. Record full or part payments (date, UPI/cash/bank, TDS deducted, reference); reminders then ask only for the balance. Print a **tax invoice** or **receipt** with GST breakup and the amount in words. Invoice numbers are automatic and restart every financial year (`INV/2026-27/001`). |
-| **GST invoices** | Supplier and client GSTIN, SAC code, place of supply, CGST + SGST for the same state or IGST for another state, amount in words. Unpaid invoices carry a **UPI QR code** for the exact amount. |
+| **TDS** | Set the TDS % a client deducts. Bills show the net payable, the QR and reminders ask for that amount, and a yearly table lists TDS by client to check against Form 26AS. |
+| **GST invoices** | Supplier and client GSTIN, SAC code, place of supply, CGST + SGST for the same state or IGST for another state, amount in words. Unpaid invoices carry a **UPI QR code** for the exact amount, and your PAN and bank details if you add them. Not registered for GST? The bill can say so. |
 | **UPI QR** | Click **QR** on any fee to show a scan-to-pay code that opens GPay, PhonePe or Paytm with the amount and invoice number filled in. Made inside the app, offline. |
 | **Expenses and profit** | Record what you spend and see what you keep, by month and financial year. A simple view of cash in and out, not a set of accounts. |
+| **Year-end pack** | One Excel file for a financial year: summary, invoices, receipts, TDS by client, expenses and GST by month. |
 | **Business profiles** | Not a CA? Choose freelancer, repair, coaching or another service business during setup, or later in Settings. Filings become jobs and tax terms disappear. |
 | **Recurring fees** | Monthly, quarterly or yearly retainers (e.g. *GST filing ₹1,500/month*) raise their own invoice on the right day. Pause and resume any time. |
 | **Client statement** | A running ledger of invoices and payments with the balance due. Print it (with a QR for the balance) or send the summary on WhatsApp in the client's language. |

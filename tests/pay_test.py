@@ -40,7 +40,7 @@ with sync_playwright() as p:
     n=len(pg.dlg); pay('f1',amt='-5'); ok('negative refused','negative' in pg.dlg[-1],pg.dlg); J('closeM()')
     pay('f1',tds='1250'); ok('TDS on top explained','without the TDS' in pg.dlg[-1],pg.dlg[-1]); J('closeM()')
     pay('f1',amt='6250',tds='1250',mode='Bank transfer'); ok('TDS settles',J(f"{f1}.paid&&left({f1})==0&&recd({f1})==11250&&tdsOf({f1})==1250"),J(f"JSON.stringify({f1})"))
-    ok('TDS not counted as cash',J("paidIn(monthStart(),iso(T0()))")==19250); J("closeM();go('fees')"); t=pg.inner_text('body'); ok('TDS total for the year','TDS deducted by clients this financial year: ₹1,250' in t); pg.screenshot(path=str(out/'fees2.png'),full_page=True)
+    ok('TDS not counted as cash',J("paidIn(monthStart(),iso(T0()))")==19250); J("closeM();go('fees')"); t=pg.inner_text('body'); ok('TDS total for the year','TDS deducted by clients in FY 2026-27: ₹1,250' in t); pg.screenshot(path=str(out/'fees2.png'),full_page=True)
     w,t=doc(f"invoice('f1',pays({f1})[1].id)"); ok('final receipt','PAID' in t and 'PART PAID' not in t and 'TDS deducted' in t and '-R2' in t and 'Received earlier' in t and 'Six Thousand Two Hundred' in t,t); w.screenshot(path=str(out/'rc2.png'))
     J("statement('c2')"); ok('statement clears','TDS deducted' in mod() and J("ledger('c2').bal")==0,mod()); J('closeM()')
     csv=J("(()=>{let t='';const o=URL.createObjectURL;const B=window.Blob;window.Blob=function(a,b){t=a.join('');return new B(a,b)};try{csv('fees')}finally{window.Blob=B}return t})()"); ok('export columns','"Received","TDS","Discount","Balance"' in csv and '"11250","1250","0","0"' in csv,csv)
