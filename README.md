@@ -215,7 +215,7 @@ To move to a different computer or browser, use **Export backup** in the old ver
 | `data/due-dates.json` | Published due-date changes. How to edit it: `docs/DUE-DATES.md` |
 | `llms.txt` | Helps AI search engines describe Practice Hub (the Google sitemap lives at razeltech.github.io/sitemap.xml) |
 | `assets/icons/` | App, browser and search-result icons |
-| `assets/site/` | Screenshots used on the website |
+| `assets/site/` | Screenshots used on the website (`m-` files are the phone versions) |
 | `tests/` | Automatic checks. Run `python tests/run.py` |
 | `CHANGELOG.md` | Version history |
 

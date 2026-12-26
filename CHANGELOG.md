@@ -10,6 +10,7 @@ The complete version. From here on: fixes and due dates only, guided by the peop
 - **Your logo, signature and Udyam (MSME) number** on bills.
 - Every GST bill now adds up to the paisa.
 - The README and website explain how it works without internet, how the built-in assistant understands you without AI, and what AI adds.
+- On a phone, the website's walkthrough now shows the app on a phone, with phone screenshots.
 
 ## v4.8 (December 2026)
 

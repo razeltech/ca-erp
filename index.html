@@ -387,6 +387,7 @@ p{margin:0}
 .scr{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .5s,transform .6s;display:flex;justify-content:center;background:#fff}
 .scr.on{opacity:1;transform:none}
 .scr .box{position:relative;height:100%;aspect-ratio:16/10}
+.scr .box picture{display:contents}
 .scr .box img{width:100%;height:100%;object-fit:cover}
 .scr.inv .box{aspect-ratio:820/802}
 .hl{position:absolute;border:2.5px solid var(--green);border-radius:8px;box-shadow:0 0 0 9999px #1b1e2740;transition:all .6s cubic-bezier(.6,.05,.2,1);opacity:0;pointer-events:none}
@@ -407,6 +408,7 @@ p{margin:0}
 .files{inset:0;display:grid;place-items:center;background:#1b1e27b3;transform:none}
 .files .card{background:var(--card);border-radius:10px;width:min(430px,84%);padding:18px 20px;box-shadow:0 30px 60px -20px #000c;font-size:14px;transform:translateY(16px);transition:transform .5s}
 .files.on .card{transform:none}
+.files .pm{display:none}
 .files .path{font-size:12.5px;color:var(--mute);margin-bottom:10px}
 .files .row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--rule2);font-variant-numeric:tabular-nums}
 .files .row span{color:var(--mute)}
@@ -484,6 +486,23 @@ footer p{max-width:60ch}
   .files .row{padding:4px 0}
   .files .row.d+.row.d{display:none}
   .files .path{margin-bottom:4px}
+  /* phones get a phone: its own frame and screenshots, with the step text held just under it */
+  .stagewrap{padding:8px 0 50px}
+  .stagewrap>div{display:flex;flex-direction:column;align-items:center}
+  .laptop{width:min(70vw,34vh);width:min(70vw,34svh)}
+  .lid{border-radius:26px;padding:7px}.lid::before,.base{display:none}
+  .stage{border-radius:20px}
+  .bar{height:22px;padding:0 14px;justify-content:space-between}.bar i{display:none}
+  .bar b{margin:0;padding:0;background:none;font-size:11px}.bar span{margin:0;font-size:10.5px}
+  .view,.scr .box,.scr.inv .box{aspect-ratio:5/7}
+  .co{max-width:88%}
+  .chat{left:6%;bottom:5%;width:88%}
+  .stamp{left:33%;top:77%}
+  .files .card{width:90%}.files .pc{display:none}.files .pm{display:block}
+  .step{display:block;min-height:70vh;padding-top:0}
+  .step .tx{position:sticky;top:var(--sb,62vh);padding-top:8px}
+  .step h2{font-size:28px}
+  .steps{padding-bottom:26vh}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -521,14 +540,14 @@ footer p{max-width:60ch}
 
 <div class="story" id="story"><div class="w">
   <div class="steps">
-    <div class="step" data-i="0"><div class="k">01</div><h2>One list, every morning.</h2><p>Overdue fees, missing documents and close deadlines, counted for you.</p></div>
-    <div class="step" data-i="1"><div class="k">02</div><h2>The follow-ups are already written.</h2><p>Ten reminders, ready. Click WhatsApp, press send.</p></div>
-    <div class="step" data-i="2"><div class="k">03</div><h2>In the language they read.</h2><p>English, Hindi or Telugu, set once for each client.</p></div>
-    <div class="step" data-i="3"><div class="k">04</div><h2>Every filing, tracked to done.</h2><p>From waiting for documents to filed, with the acknowledgement number.</p></div>
-    <div class="step" data-i="4"><div class="k">05</div><h2>Invoices they pay by scan.</h2><p>GST breakup, and a UPI QR for the exact amount.</p></div>
-    <div class="step" data-i="5"><div class="k">06</div><h2>Paid in parts? It keeps count.</h2><p>Record ₹5,000 of ₹12,500, or the TDS they cut. Reminders ask only for the balance.</p></div>
-    <div class="step" data-i="6"><div class="k">07</div><h2>Type it like a message.</h2><p>"Amit Traders paid 5000." Check the card, click Save. No AI needed.</p></div>
-    <div class="step" data-i="7"><div class="k">08</div><h2>Your data stays with you.</h2><p>No server, no login, no tracking. It works offline, and AI is off unless you connect it.</p></div>
+    <div class="step" data-i="0"><div class="tx"><div class="k">01</div><h2>One list, every morning.</h2><p>Overdue fees, missing documents and close deadlines, counted for you.</p></div></div>
+    <div class="step" data-i="1"><div class="tx"><div class="k">02</div><h2>The follow-ups are already written.</h2><p>Ten reminders, ready. Click WhatsApp, press send.</p></div></div>
+    <div class="step" data-i="2"><div class="tx"><div class="k">03</div><h2>In the language they read.</h2><p>English, Hindi or Telugu, set once for each client.</p></div></div>
+    <div class="step" data-i="3"><div class="tx"><div class="k">04</div><h2>Every filing, tracked to done.</h2><p>From waiting for documents to filed, with the acknowledgement number.</p></div></div>
+    <div class="step" data-i="4"><div class="tx"><div class="k">05</div><h2>Invoices they pay by scan.</h2><p>GST breakup, and a UPI QR for the exact amount.</p></div></div>
+    <div class="step" data-i="5"><div class="tx"><div class="k">06</div><h2>Paid in parts? It keeps count.</h2><p>Record ₹5,000 of ₹12,500, or the TDS they cut. Reminders ask only for the balance.</p></div></div>
+    <div class="step" data-i="6"><div class="tx"><div class="k">07</div><h2>Type it like a message.</h2><p>"Amit Traders paid 5000." Check the card, click Save. No AI needed.</p></div></div>
+    <div class="step" data-i="7"><div class="tx"><div class="k">08</div><h2>Your data stays with you.</h2><p>No server, no login, no tracking. It works offline, and AI is off unless you connect it.</p></div></div>
   </div>
   <div class="stagewrap">
     <div style="width:100%">
@@ -536,16 +555,21 @@ footer p{max-width:60ch}
       <div class="stage" id="stage">
         <div class="bar"><i></i><i></i><i></i><b id="lbl">Dashboard</b><span id="cnt">1 / 8</span></div>
         <div class="view">
-          <div class="scr on" data-s="dash"><div class="box"><img src="assets/site/dash.webp" width="1440" height="900" alt="Dashboard with today's briefing"></div></div>
-          <div class="scr" data-s="out"><div class="box"><img src="assets/site/out.webp" width="1440" height="900" alt="Outbox with messages ready to send" loading="lazy"></div></div>
-          <div class="scr" data-s="work"><div class="box"><img src="assets/site/work.webp" width="1440" height="900" alt="Work board with filing status" loading="lazy"><div class="ov stamp" id="stamp">FILED<small>ACK AA3612250123456</small></div></div></div>
-          <div class="scr inv" data-s="inv"><div class="box"><img src="assets/site/invoice-crop.webp" width="820" height="802" alt="GST invoice with UPI QR code" loading="lazy"></div></div>
-          <div class="scr" data-s="fees"><div class="box"><img src="assets/site/fees.webp" width="1440" height="900" alt="Fees page with a part-paid invoice and its balance" loading="lazy"></div></div>
-          <div class="scr" data-s="chat"><div class="box"><img src="assets/site/chat.webp" width="1440" height="900" alt="Assistant turning a typed sentence into a payment entry" loading="lazy"></div></div>
+          <div class="scr on" data-s="dash"><div class="box"><picture><source media="(max-width:640px)" srcset="assets/site/m-dash.webp"><img src="assets/site/dash.webp" width="1440" height="900" alt="Dashboard with today's briefing"></picture></div></div>
+          <div class="scr" data-s="out"><div class="box"><picture><source media="(max-width:640px)" srcset="assets/site/m-out.webp"><img src="assets/site/out.webp" width="1440" height="900" alt="Outbox with messages ready to send" loading="lazy"></picture></div></div>
+          <div class="scr" data-s="work"><div class="box"><picture><source media="(max-width:640px)" srcset="assets/site/m-work.webp"><img src="assets/site/work.webp" width="1440" height="900" alt="Work board with filing status" loading="lazy"></picture><div class="ov stamp" id="stamp">FILED<small>ACK AA3612250123456</small></div></div></div>
+          <div class="scr inv" data-s="inv"><div class="box"><picture><source media="(max-width:640px)" srcset="assets/site/m-inv.webp"><img src="assets/site/invoice-crop.webp" width="820" height="802" alt="GST invoice with UPI QR code" loading="lazy"></picture></div></div>
+          <div class="scr" data-s="fees"><div class="box"><picture><source media="(max-width:640px)" srcset="assets/site/m-fees.webp"><img src="assets/site/fees.webp" width="1440" height="900" alt="Fees page with a part-paid invoice and its balance" loading="lazy"></picture></div></div>
+          <div class="scr" data-s="chat"><div class="box"><picture><source media="(max-width:640px)" srcset="assets/site/m-chat.webp"><img src="assets/site/chat.webp" width="1440" height="900" alt="Assistant turning a typed sentence into a payment entry" loading="lazy"></picture></div></div>
           <div class="hl" id="hl"></div>
           <div class="ping" id="ping"></div>
           <div class="ov chat" id="chat"><div class="hd">Amit Traders <em id="chatL">తెలుగు</em></div><div class="bub" id="chatB"></div></div>
-          <div class="ov files" id="files"><div class="card">
+          <div class="ov files" id="files"><div class="card pm">
+            <div class="path">On this phone</div>
+            <div class="row"><b>Your records</b><span>in this browser</span></div>
+            <div class="row"><b>Backup file</b><span>when you close the day</span></div>
+            <div class="tags"><b>Not uploaded anywhere</b><b>Works offline</b><b>PIN lock</b></div>
+          </div><div class="card pc">
             <div class="path">This PC › Documents › Practice Hub Data</div>
             <div class="row"><b>ca-hub-data.json</b><span>today, 9:52 am</span></div>
             <div class="row"><b>Backups</b><span>one file a day</span></div>
@@ -694,20 +718,22 @@ drawNotes();
 
 /* story: each step picks a screen, a highlight and an overlay */
 const STEPS = [
-  // co: callout note. a = point it marks (% of the screenshot), at = where the note sits (% of the laptop), m = the same on phones
-  { s: 'dash', lbl: 'Dashboard', hl: [18.6, 18.8, 79.4, 34.1], co: { t: '₹12,500 overdue. Counted for you.', a: [25, 30], at: [-4, -17], m: [2, 104], r: -4 } },
-  { s: 'out', lbl: 'Outbox', hl: [19.7, 28.6, 77.4, 21], ping: [86.8, 39.5], co: { t: 'Already written. Just press send.', a: [86.8, 39.5], at: [60, -17], m: [40, 104], r: 3 } },
-  { s: 'out', lbl: 'Outbox', hl: [22.4, 45.2, 9.8, 4.2], ov: 'chat', co: { t: 'Pick the language once per client', a: [27.5, 47.4], at: [52, 103], m: [44, 104], r: -2 } },
-  { s: 'work', lbl: 'Work', hl: [18.6, 53, 79.4, 46.5], ov: 'stamp', co: { t: 'Cards move on their own as papers arrive', a: [28, 62], at: [-4, 103], m: [2, 104], r: 2 } },
-  { s: 'inv', lbl: 'Invoice', hl: [74.6, 63.9, 17.3, 17.4], co: { t: 'Scan → GPay opens with ₹12,500 filled in', a: [83, 71], at: [58, 103], m: [36, 104], r: -3 } },
-  { s: 'fees', lbl: 'Fees', hl: [19.7, 43.8, 77.4, 9], co: { t: '₹7,500 left. Nothing to work out.', a: [59, 46], at: [-4, -17], m: [2, 104], r: -3 } },
-  { s: 'chat', lbl: 'Assistant', hl: [71.1, 18.6, 28, 23.6], co: { t: 'Nothing is saved until you say so', a: [73.5, 39], at: [56, 103], m: [40, 104], r: 3 } },
-  { s: 'dash', lbl: 'Saved on this computer', ov: 'files', co: { t: 'On your PC. Not on ours.', a: [50, 22], at: [62, -17], m: [40, 104], r: 4 } }
+  // co: callout note. a = point it marks (% of the screenshot), at = where the note sits (% of the laptop), m = the same on tablets
+  // M: the same step on a phone, which has its own screenshot. hl and a are % of that screenshot, p is where the note sits (% of the phone)
+  { s: 'dash', lbl: 'Dashboard', hl: [18.6, 18.8, 79.4, 34.1], co: { t: '₹12,500 overdue. Counted for you.', a: [25, 30], at: [-4, -17], m: [2, 104], r: -4 }, M: { hl: [8, 39.5, 86, 16.5], a: [22, 55], p: [-8, 96] } },
+  { s: 'out', lbl: 'Outbox', hl: [19.7, 28.6, 77.4, 21], ping: [86.8, 39.5], co: { t: 'Already written. Just press send.', a: [86.8, 39.5], at: [60, -17], m: [40, 104], r: 3 }, M: { hl: [8, 18, 86, 46], ping: [22.6, 58.7], a: [22.6, 62], p: [24, 96] } },
+  { s: 'out', lbl: 'Outbox', hl: [22.4, 45.2, 9.8, 4.2], ov: 'chat', co: { t: 'Pick the language once per client', a: [27.5, 47.4], at: [52, 103], m: [44, 104], r: -2 }, M: { hl: [9, 44.3, 43, 8.2], a: [30, 48], p: [14, 96] } },
+  { s: 'work', lbl: 'Work', hl: [18.6, 53, 79.4, 46.5], ov: 'stamp', co: { t: 'Cards move on their own as papers arrive', a: [28, 62], at: [-4, 103], m: [2, 104], r: 2 }, M: { hl: [6.5, 47.5, 87, 45], a: [20, 92], p: [-8, 96] } },
+  { s: 'inv', lbl: 'Invoice', hl: [74.6, 63.9, 17.3, 17.4], co: { t: 'Scan → GPay opens with ₹12,500 filled in', a: [83, 71], at: [58, 103], m: [36, 104], r: -3 }, M: { lbl: 'Pay by QR', hl: [11, 22, 78, 56], a: [50, 78], p: [10, 96] } },
+  { s: 'fees', lbl: 'Fees', hl: [19.7, 43.8, 77.4, 9], co: { t: '₹7,500 left. Nothing to work out.', a: [59, 46], at: [-4, -17], m: [2, 104], r: -3 }, M: { hl: [7, 52, 86, 17], a: [24, 69], p: [-8, 96] } },
+  { s: 'chat', lbl: 'Assistant', hl: [71.1, 18.6, 28, 23.6], co: { t: 'Nothing is saved until you say so', a: [73.5, 39], at: [56, 103], m: [40, 104], r: 3 }, M: { hl: [4, 35, 92, 50], a: [50, 85], p: [16, 96] } },
+  { s: 'dash', lbl: 'Saved on this computer', ov: 'files', co: { t: 'On your PC. Not on ours.', a: [50, 22], at: [62, -17], m: [40, 104], r: 4 }, M: { lbl: 'Saved on this phone', t: 'On your phone. Not on ours.', a: [50, 22], p: [20, 96] } }
 ];
 const hl = $('#hl'), ping = $('#ping'), stage = $('#stage'), dots = $('#dots');
 const steps = $$('.step');
 steps.forEach((st, i) => { const d = document.createElement('i'); d.title = st.querySelector('h2').textContent; d.onclick = () => st.scrollIntoView({ behavior: 'smooth', block: 'center' }); dots.appendChild(d); });
 let cur = -1;
+const phone = () => innerWidth <= 640;
 function place(el, box, r) {   // r is in % of the screenshot box; convert to % of the view
   const v = box.parentElement.parentElement.getBoundingClientRect(), b = box.getBoundingClientRect();
   const ox = ((b.left - v.left) / v.width) * 100, sx = b.width / v.width;
@@ -716,8 +742,9 @@ function place(el, box, r) {   // r is in % of the screenshot box; convert to % 
 }
 function mark() {   // highlight and pulse for the current step
   const S = STEPS[cur], box = $(`.scr[data-s="${S.s}"] .box`);
-  hl.classList.toggle('on', !!S.hl); if (S.hl) place(hl, box, S.hl);
-  ping.classList.toggle('on', !!S.ping); if (S.ping) place(ping, box, S.ping);
+  const V = phone() ? S.M : S;
+  hl.classList.toggle('on', !!V.hl); if (V.hl) place(hl, box, V.hl);
+  ping.classList.toggle('on', !!V.ping); if (V.ping) place(ping, box, V.ping);
 }
 const laptop = $('#laptop'), co = $('#co'), wg = $('#wg'), wp = $('#wp'), wc = $('#wc');
 function offs(el) {   // position inside the laptop, ignoring the tilt
@@ -726,11 +753,11 @@ function offs(el) {   // position inside the laptop, ignoring the tilt
   return [x, y];
 }
 function callout() {
-  const C = STEPS[cur].co; if (!C) return;
+  const C = STEPS[cur].co, M = STEPS[cur].M; if (!C) return;
   const box = $(`.scr[data-s="${STEPS[cur].s}"] .box`), [bx, by] = offs(box);
-  const ax = bx + (box.offsetWidth * C.a[0]) / 100, ay = by + (box.offsetHeight * C.a[1]) / 100;
-  const at = innerWidth < 900 ? C.m : C.at;
-  co.textContent = C.t; co.style.setProperty('--r', C.r + 'deg');
+  const a = phone() ? M.a : C.a, ax = bx + (box.offsetWidth * a[0]) / 100, ay = by + (box.offsetHeight * a[1]) / 100;
+  const at = phone() ? M.p : innerWidth < 900 ? C.m : C.at;
+  co.textContent = (phone() && M.t) || C.t; co.style.setProperty('--r', C.r + 'deg');
   co.style.left = at[0] + '%'; co.style.top = at[1] + '%';
   const nx = co.offsetLeft + co.offsetWidth / 2, ny = co.offsetTop + (at[1] < 0 ? co.offsetHeight : 0);
   wp.setAttribute('d', `M${nx},${ny} Q${nx},${ay} ${ax},${ay}`);
@@ -746,15 +773,26 @@ function show(i) {
   steps.forEach((st, k) => st.classList.toggle('on', k === i));
   [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
   $$('.scr').forEach((x) => x.classList.toggle('on', x.dataset.s === S.s));
-  $('#lbl').textContent = S.lbl; $('#cnt').textContent = i + 1 + ' / ' + STEPS.length;
+  $('#lbl').textContent = (phone() && S.M.lbl) || S.lbl; $('#cnt').textContent = i + 1 + ' / ' + STEPS.length;
   mark();
   ['chat', 'stamp', 'files'].forEach((o) => $('#' + o).classList.remove('on'));
   if (S.ov) setTimeout(() => cur === i && $('#' + S.ov).classList.add('on'), S.ov === 'stamp' ? 650 : 250);
 }
-const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && show(+e.target.dataset.i)), { rootMargin: '-45% 0px -45% 0px' });
-steps.forEach((s) => io.observe(s));
+/* a step is the current one while it crosses a line: the middle of the screen, or on a phone just under the stage, where its text sits */
+let io, ioW = 0;
+function watch() {
+  if (io && ioW === innerWidth) return; ioW = innerWidth; if (io) io.disconnect();
+  let rm = '-45% 0px -45% 0px';
+  if (phone()) {
+    const w = $('.stagewrap'), sb = parseFloat(getComputedStyle(w).top) + w.offsetHeight - 6, line = Math.min(sb + 80, innerHeight - 60);
+    $('#story').style.setProperty('--sb', sb + 'px'); rm = `-${line}px 0px -${Math.max(0, innerHeight - line - 1)}px 0px`;
+  }
+  io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && show(+e.target.dataset.i)), { rootMargin: rm });
+  steps.forEach((s) => io.observe(s));
+}
+watch();
 show(0);
-addEventListener('resize', () => { mark(); callout(); });
+addEventListener('resize', () => { watch(); const i = cur; cur = -1; show(i); });
 
 /* the stage tilts a little toward the mouse */
 if (!calm) {

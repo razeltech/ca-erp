@@ -5,6 +5,7 @@ def ok(n,c,x=''):
     global fails
     fails+=not c; print(('PASS ' if c else 'FAIL ')+n,'' if c else x)
 SITE='https://razeltech.github.io/ca-erp/'; ver=re.search(r"APPV='([\d.]+)'",app.read_text(encoding='utf-8'))[1]
+ok('phone screenshots exist',all((repo/'assets/site'/f'm-{n}.webp').is_file() for n in('dash','out','work','inv','fees','chat')))
 for f in('index.html','app.html','terms.html','README.md','llms.txt'):
     t=(repo/f).read_text(encoding='utf-8'); L=[u for u in re.findall(r'(?:src|href|content)="([^"$]+)"',t)+re.findall(re.escape(SITE)+r'[\w./?=-]+',t)]
     L={u.replace(SITE,'').split('?')[0].split('#')[0].rstrip('.') for u in L}; bad=[u for u in L if re.match(r'[\w./-]+\.(png|svg|jpg|webp|ico|html|webmanifest|json)$',u) and not (repo/u).is_file()]
@@ -23,6 +24,8 @@ with sync_playwright() as p:
             try: pg.wait_for_function("t=>document.querySelector('#cnt').textContent==t",arg=f'{i+1} / {n}',timeout=4000)
             except Exception: pass
             seen.append(pg.inner_text('#cnt'))
+        if w<700: ok('phones get phone screenshots, with the text below the phone',pg.evaluate("(()=>{const im=document.querySelector('.scr.on img'),t=document.querySelector('.step.on h2').getBoundingClientRect(),s=document.querySelector('#laptop').getBoundingClientRect();return /\\/m-\\w+\\.webp$/.test(im.currentSrc)&&im.naturalWidth>0&&t.top>=s.bottom&&t.bottom<=innerHeight})()"))
+        else: ok('wide screens keep the laptop screenshots',pg.evaluate("!/\\/m-/.test(document.querySelector('.scr.on img').currentSrc)"))
         ok(f'every step shows its screen at {w}',seen==[f'{i+1} / {n}' for i in range(n)],seen); ok(f'no side scroll or errors at {w}',not errs and pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),errs)
     for k in('freelance','repair','coach'):
         pg=b.new_context().new_page(); pg.goto((repo/'index.html').as_uri()); pg.click(f'a[href="app.html?demo={k}"]'); pg.wait_for_selector('.side'); ok('sample opens: '+k,pg.evaluate('db.firm.kind')==k and pg.evaluate('db.clients.length')>0)
