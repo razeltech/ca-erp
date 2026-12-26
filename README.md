@@ -51,7 +51,7 @@ There's nothing to install and no account to create.
 
 ## Your data and privacy
 
-- All data stays **on your computer**. Nothing is uploaded anywhere unless you switch on the optional Claude AI (see below).
+- All data stays **on your computer**. Nothing is uploaded anywhere unless you connect an online AI (see below).
 - Data is kept in the browser and also, once you link a folder, in:
   - `ca-hub-data.json`, the live data
   - `Backups\ca-hub-YYYY-MM-DD.json`, one backup per day
@@ -73,7 +73,8 @@ Everything works without AI. If you want messages reworded more naturally, open 
 |---|---|---|---|
 | **None** (default) | Free | Nothing leaves your PC | None. The built-in templates and assistant work offline. |
 | **Ollama** | Free | Runs on your own PC, nothing sent online | Install [Ollama](https://ollama.com), run `ollama pull llama3.2`, set the environment variable `OLLAMA_ORIGINS=*`, and restart Ollama. |
-| **Claude** | Pay per use | Client details are sent to Anthropic | Paste your own API key. Only use this on your own PC. |
+| **Claude, ChatGPT, Gemini, Groq, OpenRouter** | Set by the provider, on your own account | Client names, work, amounts and dates are sent. Phone numbers, emails, UPI IDs, PAN and GSTIN are replaced first. | Paste your own API key and click **Connect**. Only do this on your own device. |
+| **Other** | Depends on the service | Goes to the address you enter | Any OpenAI-compatible address, such as LM Studio on your PC. |
 
 With AI turned on, a **Polish with AI** button appears on each message, and the assistant can answer open-ended questions.
 Backups and exports **never** include your API key.
@@ -86,7 +87,7 @@ GSTR-1 · GSTR-3B · CMP-08 · GSTR-9 · TDS/TCS deposit · TDS return (quarterl
 
 ## Customising
 
-- **Services and document checklists:** Settings → Services & document checklists. Add things like *Payroll*, *Audit* or *Trademark* with their own document lists. New inquiries are tagged with these too.
+- **Services and document checklists:** Settings → Services & document checklists. Put * after a document you need again for every month or year. Add things like *Payroll*, *Audit* or *Trademark* with their own document lists. New inquiries are tagged with these too.
 - **Message tone and language:** set a default language per client, or switch any single message in the Outbox.
 - **Custom deadlines:** Deadlines → Add your own deadline, e.g. *PF return on the 15th*.
 

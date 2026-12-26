@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.4 (December 2026)
+
+Bring any AI key, and documents that reset for each filing period.
+
+- **Any AI provider:** Claude, ChatGPT, Gemini, Groq, OpenRouter, Ollama, or any OpenAI-compatible address. Paste a key and click Connect: the app picks a model and tests it. Each provider keeps its own key.
+- **Private details stay here:** phone numbers, emails, UPI IDs, PAN and GSTIN are replaced before anything is sent, then put back in the answer. Before this version, polishing a message sent your firm's phone and UPI ID with it.
+- **Safer polishing:** an AI message that changes an amount, or drops the client's name, phone or UPI ID, is rejected and your original is kept.
+- **Assistant:** facts such as who owes money still come from the app itself. Open questions and letters go to the AI, which remembers the last few messages of the chat.
+- **Fix: monthly documents.** Bank statements, invoices and other repeating papers are now ticked for each month (or each year for ITR and ROC), so last month's tick no longer counts for this month. Late months are listed first, and reminders name the month. Existing ticks count for the current period.
+- Choose which documents repeat in Settings: put * after the name.
+
 ## v4.3 (December 2026)
 
 For any service business, not only CAs.
