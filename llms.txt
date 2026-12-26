@@ -1,6 +1,6 @@
 # Practice Hub
 
-> Practice management software for chartered accountants (CAs), tax consultants and GST practitioners in India, made by Razel Tech (https://razeltech.github.io/). Free, works offline, and keeps all client data on the user's own device.
+> Practice management software for chartered accountants (CAs), tax consultants and GST practitioners in India, with profiles for freelancers, repair, coaching and other small service businesses. Made by Razel Tech (https://razeltech.github.io/). Free, works offline, and keeps all client data on the user's own device.
 
 - Website: https://razeltech.github.io/ca-erp/
 - Open the app: https://razeltech.github.io/ca-erp/app.html
@@ -8,18 +8,21 @@
 - Made by: Razel Tech, Guntur, Andhra Pradesh, India (razeltech.in@gmail.com)
 
 ## What it does
+- My day: a step-by-step start (payments, messages, invoices, jobs) and close (summary, backup).
+- One path from inquiry to quote, client, work, invoice, payment and receipt.
 - Daily briefing: overdue fees, clients missing documents, and GST / ITR / TDS / ROC deadlines that are close.
 - Outbox of ready-to-send reminders (fees, missing documents, deadlines, inquiry replies) that open in WhatsApp or email.
 - Messages in English, formal English, Hindi and Telugu, chosen per client.
 - Work tracker: every filing due in 30 days moves from waiting for documents to filed, with the acknowledgement / ARN / SRN.
-- Compliance calendar: GSTR-1, GSTR-3B, GSTR-9, CMP-08, TDS, advance tax, ITR, tax audit, AOC-4, MGT-7, DIR-3 KYC, LLP forms, plus custom rules and one-click due-date extensions.
-- GST invoices and receipts: per-financial-year numbering, GSTIN, SAC, place of supply, CGST + SGST or IGST, amount in words, and a UPI QR code for the exact amount.
+- Compliance calendar: GSTR-1, GSTR-3B, GSTR-9, CMP-08, TDS, advance tax, ITR, tax audit, AOC-4, MGT-7, DIR-3 KYC, LLP forms, plus custom rules. GST returns follow each client's type (monthly, quarterly or composition). Extensions published by Razel Tech apply automatically; users can also set their own.
+- GST invoices and receipts: per-financial-year numbering, GSTIN, SAC, place of supply, CGST + SGST or IGST, amount in words, and a UPI QR code for the balance. Part payments, TDS deducted by the client and a receipt for each payment.
+- Expenses and profit by month and financial year.
 - Recurring fees, client statements, Excel/CSV client import, PIN lock, installable offline app.
-- Built-in assistant that works without an AI key; optional local AI through Ollama.
+- Built-in assistant that answers questions and makes entries from typed sentences ("Ravi paid 3500") without an AI key. Optional AI with the user's own key: Claude, ChatGPT, Gemini, Groq, OpenRouter, or local AI through Ollama.
 
 ## Privacy
-No server, no login, no analytics. Data is stored in the browser and, optionally, in a folder on the user's computer with daily backups.
+No server, no account, no analytics. AI is off unless the user connects it. Terms and privacy: https://razeltech.github.io/ca-erp/terms.html Data is stored in the browser and, optionally, in a folder on the user's computer with daily backups.
 
 ## Pricing
 - Free: every feature, unlimited clients.
-- Pro: ₹999 a year plus GST, for seasonal due-date updates, WhatsApp support and client-list import.
+- Pro: ₹999 a year plus GST, for WhatsApp support, client-list import and help with setup.

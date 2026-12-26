@@ -7,6 +7,7 @@ Due dates that can be corrected for everyone, and clear terms.
 - **Published due-date changes:** when Razel Tech publishes an extension, the app picks it up by itself while online. The calendar, reminders and work cards follow the new date, and the daily briefing says so.
 - **Deadlines lists each change** with its notification and a link. A date you set yourself always wins, and you can go back to the usual date.
 - The list shows the day the official portals were last checked, and warns when that is over 45 days ago.
+- Website brought up to date: new screenshots, features, questions and samples for other businesses.
 - **Terms and privacy** page, linked from the welcome screen, Settings and the website.
 - Files in this project are sorted into folders, with the automatic tests included.
 

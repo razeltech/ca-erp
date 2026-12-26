@@ -111,7 +111,7 @@
     "height": 630
    },
    "inLanguage": "en-IN",
-   "dateModified": "2026-12-25"
+   "dateModified": "2026-12-26"
   },
   {
    "@type": "BreadcrumbList",
@@ -144,16 +144,24 @@
    "applicationCategory": "BusinessApplication",
    "applicationSubCategory": "Practice management software",
    "operatingSystem": "Windows, macOS, Linux, Android, iOS (web browser, installable PWA)",
-   "description": "Practice management for chartered accountants, tax consultants and GST practitioners in India: clients, document checklists, GST/ITR/TDS/ROC deadlines, work tracker, fees, GST invoices with UPI QR, client statements and WhatsApp reminders in English, Hindi and Telugu. Works offline; data stays on the device.",
+   "description": "Practice management for chartered accountants, tax consultants and GST practitioners in India, and for small service businesses: quotes, clients, document checklists, GST/ITR/TDS/ROC deadlines, jobs, GST invoices with UPI QR, part payments, expenses, client statements and WhatsApp reminders in English, Hindi and Telugu. Works offline; data stays on the device.",
    "featureList": [
     "Daily briefing of overdue fees, missing documents and deadlines",
+    "Start and close the day, step by step",
     "Ready-to-send WhatsApp and email reminders",
     "Messages in English, Hindi and Telugu",
+    "Inquiry, quote, client, work, invoice, payment and receipt in one path",
     "Work tracker with acknowledgement numbers",
     "Compliance calendar with due-date extensions",
+    "GST returns by filing type: monthly, quarterly or composition",
     "GST invoices with CGST/SGST or IGST, SAC and place of supply",
-    "UPI QR codes for the exact amount",
+    "Part payments and TDS deducted by the client",
+    "UPI QR codes for the exact balance",
     "Recurring fees and client statements",
+    "Expenses and profit",
+    "Entries by typing a sentence, without AI",
+    "Optional AI with your own key",
+    "Profiles for freelancers, repair, coaching and other service businesses",
     "Import clients from Excel",
     "PIN lock",
     "Works offline as an installable app"
@@ -162,6 +170,8 @@
     "https://razeltech.github.io/ca-erp/assets/site/dash.webp",
     "https://razeltech.github.io/ca-erp/assets/site/out.webp",
     "https://razeltech.github.io/ca-erp/assets/site/work.webp",
+    "https://razeltech.github.io/ca-erp/assets/site/fees.webp",
+    "https://razeltech.github.io/ca-erp/assets/site/chat.webp",
     "https://razeltech.github.io/ca-erp/assets/site/invoice-crop.webp"
    ],
    "image": "https://razeltech.github.io/ca-erp/og-image.jpg",
@@ -183,7 +193,7 @@
      "name": "Pro",
      "price": "999",
      "priceCurrency": "INR",
-     "description": "Per year, plus GST. Due-date updates each season, WhatsApp support and client-list import."
+     "description": "Per year, plus GST. WhatsApp support, client-list import and help with setup."
     }
    ],
    "publisher": {
@@ -191,7 +201,8 @@
    },
    "creator": {
     "@id": "https://razeltech.github.io/#org"
-   }
+   },
+   "softwareVersion": "4.7"
   },
   {
    "@type": "FAQPage",
@@ -210,7 +221,23 @@
      "name": "What if I clear my browser or change computers?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Your linked folder still has everything. You can also export a backup and restore it on another computer."
+      "text": "If you linked a folder, it still has everything. You can also export a backup and restore it on another computer. Without either, the data cannot be recovered, so set one up on the first day."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I am not a CA. Can I use it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Choose freelancer, repair, coaching or other service business when you start. The tax wording and due dates disappear, and quotes, jobs, bills, payments and expenses stay."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need AI or an API key?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Messages, entries by typing and answers about your own data work offline without AI. If you connect your own key, phone numbers, emails, UPI IDs, PAN and GSTIN are replaced before text is sent. A bill photo is sent whole, so the app asks first."
      }
     },
     {
@@ -242,7 +269,7 @@
      "name": "Are the due dates always right?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "They follow the standard calendar. When a date is extended, use Extend. Always confirm on the official portal."
+      "text": "They follow the usual calendar, plus the extensions we publish. A date can still be late or missing, so always confirm on the official portal. You can change any date yourself."
      }
     },
     {
@@ -354,7 +381,7 @@ p{margin:0}
 .chat .hd{background:var(--green);color:#fff;font-size:13px;padding:8px 12px;display:flex;justify-content:space-between}
 .chat .hd em{font-style:normal;background:#ffffff2e;border-radius:99px;padding:0 8px}
 .chat .bub{margin:12px;background:#d9fdd3;border-radius:8px 0 8px 8px;padding:9px 11px;font-size:13.5px;line-height:1.5;min-height:84px;transition:opacity .25s}
-.stamp{left:73%;top:57%;white-space:nowrap;transform:rotate(-9deg) scale(1.6);border:3px double var(--red);color:var(--red);font:700 13px/1.2 var(--sans);letter-spacing:.12em;padding:6px 10px;border-radius:4px;background:#fffdf8ee;text-align:center;opacity:0;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stamp{left:73%;top:71%;white-space:nowrap;transform:rotate(-9deg) scale(1.6);border:3px double var(--red);color:var(--red);font:700 13px/1.2 var(--sans);letter-spacing:.12em;padding:6px 10px;border-radius:4px;background:#fffdf8ee;text-align:center;opacity:0;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
 .stamp small{display:block;font-size:10px;letter-spacing:.05em}
 .stamp.on{opacity:1;transform:rotate(-9deg) scale(1)}
 .files{inset:0;display:grid;place-items:center;background:#1b1e27b3;transform:none}
@@ -432,7 +459,7 @@ footer p{max-width:60ch}
   .plan{padding:26px 22px}
   .chat{width:78%}
   .chat .bub{font-size:12px;min-height:0}
-  .stamp{font-size:9px;padding:4px 6px;left:58%;top:60%}
+  .stamp{font-size:9px;padding:4px 6px;left:46%;top:72%}
   .files .card{font-size:12.5px;padding:12px 14px}
   .files .row{padding:4px 0}
   .files .row.d+.row.d{display:none}
@@ -467,7 +494,7 @@ footer p{max-width:60ch}
     <h1>Stop running your practice <em>from memory.</em></h1>
     <p class="lead">Practice Hub turns your client list into today's to-do list, with every WhatsApp follow-up already written.</p>
     <div class="cta"><a class="btn dk" href="app.html">Start free</a><a class="btn lt" href="app.html?demo">See it with sample clients</a></div>
-    <p class="meta">For CAs and tax consultants · No sign-up · Works offline</p>
+    <p class="meta">For CAs, tax consultants and small service businesses · No sign-up · Works offline</p>
   </div>
   <div class="cue">Scroll<i></i></div>
 </div>
@@ -479,18 +506,22 @@ footer p{max-width:60ch}
     <div class="step" data-i="2"><div class="k">03</div><h2>In the language they read.</h2><p>English, Hindi or Telugu, set once for each client.</p></div>
     <div class="step" data-i="3"><div class="k">04</div><h2>Every filing, tracked to done.</h2><p>From waiting for documents to filed, with the acknowledgement number.</p></div>
     <div class="step" data-i="4"><div class="k">05</div><h2>Invoices they pay by scan.</h2><p>GST breakup, and a UPI QR for the exact amount.</p></div>
-    <div class="step" data-i="5"><div class="k">06</div><h2>Nothing leaves your computer.</h2><p>No server, no login, no tracking. It works offline.</p></div>
+    <div class="step" data-i="5"><div class="k">06</div><h2>Paid in parts? It keeps count.</h2><p>Record ₹5,000 of ₹12,500, or the TDS they cut. Reminders ask only for the balance.</p></div>
+    <div class="step" data-i="6"><div class="k">07</div><h2>Type it like a message.</h2><p>"Amit Traders paid 5000." Check the card, click Save. No AI needed.</p></div>
+    <div class="step" data-i="7"><div class="k">08</div><h2>Your data stays with you.</h2><p>No server, no login, no tracking. It works offline, and AI is off unless you connect it.</p></div>
   </div>
   <div class="stagewrap">
     <div style="width:100%">
       <div class="laptop" id="laptop"><div class="lid">
       <div class="stage" id="stage">
-        <div class="bar"><i></i><i></i><i></i><b id="lbl">Dashboard</b><span id="cnt">1 / 6</span></div>
+        <div class="bar"><i></i><i></i><i></i><b id="lbl">Dashboard</b><span id="cnt">1 / 8</span></div>
         <div class="view">
           <div class="scr on" data-s="dash"><div class="box"><img src="assets/site/dash.webp" width="1440" height="900" alt="Dashboard with today's briefing"></div></div>
           <div class="scr" data-s="out"><div class="box"><img src="assets/site/out.webp" width="1440" height="900" alt="Outbox with messages ready to send" loading="lazy"></div></div>
           <div class="scr" data-s="work"><div class="box"><img src="assets/site/work.webp" width="1440" height="900" alt="Work board with filing status" loading="lazy"><div class="ov stamp" id="stamp">FILED<small>ACK AA3612250123456</small></div></div></div>
           <div class="scr inv" data-s="inv"><div class="box"><img src="assets/site/invoice-crop.webp" width="820" height="802" alt="GST invoice with UPI QR code" loading="lazy"></div></div>
+          <div class="scr" data-s="fees"><div class="box"><img src="assets/site/fees.webp" width="1440" height="900" alt="Fees page with a part-paid invoice and its balance" loading="lazy"></div></div>
+          <div class="scr" data-s="chat"><div class="box"><img src="assets/site/chat.webp" width="1440" height="900" alt="Assistant turning a typed sentence into a payment entry" loading="lazy"></div></div>
           <div class="hl" id="hl"></div>
           <div class="ping" id="ping"></div>
           <div class="ov chat" id="chat"><div class="hd">Amit Traders <em id="chatL">తెలుగు</em></div><div class="bub" id="chatB"></div></div>
@@ -514,51 +545,65 @@ footer p{max-width:60ch}
   </div>
 </div></div>
 
-<section id="more" class="rule"><div class="w">
-  <div class="sh"><h2>And the rest of the practice.</h2><p>All in the same app, all offline, nothing extra to buy.</p></div>
+<section id="who" class="rule"><div class="w">
+  <div class="sh"><h2>Not a CA? It speaks your work too.</h2><p>Choose your business when you start. The words, services, messages and bills change to match, with no tax jargon.</p></div>
   <div class="idx">
+    <div><b>Freelancers and agencies</b><span>Quotes, jobs, client details and payments. <a href="app.html?demo=freelance">See a sample</a></span></div>
+    <div><b>Repair and contract work</b><span>Visits, yearly maintenance and part payments. <a href="app.html?demo=repair">See a sample</a></span></div>
+    <div><b>Coaching and training</b><span>Batches, admission forms and monthly fees. <a href="app.html?demo=coach">See a sample</a></span></div>
+  </div>
+</div></section>
+
+<section id="more" class="rule"><div class="w">
+  <div class="sh"><h2>From the first inquiry to the last rupee.</h2><p>All in the same app, all offline, nothing extra to buy.</p></div>
+  <div class="idx">
+    <div><b>Start and close the day</b><span>Go through payments, messages and invoices each morning. Close with a summary and a backup.</span></div>
+    <div><b>Inquiry to receipt</b><span>A quote becomes a client, then work, an invoice and a receipt. Each client shows the next step.</span></div>
     <div><b>Compliance calendar</b><span>GST, TDS, income tax and ROC dates, with the clients each affects.</span></div>
-    <div><b>Date extensions</b><span>Click Extend once; every reminder follows the new date.</span></div>
+    <div><b>Right GST returns</b><span>Monthly, quarterly or composition, set per client, so each gets only what applies.</span></div>
+    <div><b>Date extensions</b><span>Extensions we publish apply by themselves. Or set your own date once.</span></div>
+    <div><b>Document checklists</b><span>Tick papers as they come. Bank statements are asked for again every month.</span></div>
     <div><b>Recurring fees</b><span>Monthly or yearly retainers invoice themselves.</span></div>
-    <div><b>Client statements</b><span>Invoices, payments and balance for one client.</span></div>
-    <div><b>Document checklists</b><span>Tick papers as they come; reminders list only what's missing.</span></div>
-    <div><b>Import from Excel</b><span>Bring your client list in from .xlsx or CSV.</span></div>
-    <div><b>Inquiries</b><span>New leads tagged by service, with a reply drafted.</span></div>
-    <div><b>Assistant</b><span>"Who owes me money?" answered offline, no AI key needed.</span></div>
-    <div><b>Install as an app</b><span>On Windows, Mac, Android or iPhone.</span></div>
+    <div><b>Client statements</b><span>Invoices, payments, TDS and balance for one client.</span></div>
+    <div><b>Expenses and profit</b><span>Note what you spend and see what the month left you.</span></div>
+    <div><b>Unbilled work</b><span>Finished jobs with no invoice stay on your list until you bill them.</span></div>
+    <div><b>Your own AI, if you want</b><span>Connect ChatGPT, Claude, Gemini or free local Ollama. It can polish messages and read a bill photo.</span></div>
+    <div><b>Import and install</b><span>Bring clients in from Excel. Install on Windows, Mac, Android or iPhone, with a PIN.</span></div>
   </div>
 </div></section>
 
 <section id="pricing" class="rule"><div class="w">
-  <div class="sh"><h2>Free. Pro if you want help.</h2><p>Pro sends you the season's due-date changes and gives you a person to call.</p></div>
+  <div class="sh"><h2>Free. Pro if you want help.</h2><p>The app is the same for everyone. Pro adds a person who sets it up with you and answers when you are stuck.</p></div>
   <div class="plans">
     <div class="plan">
       <h3>Free</h3>
       <div class="amt">₹0</div>
       <p class="who">Every feature, unlimited clients.</p>
-      <ul><li>Clients, documents, deadlines, work board</li><li>Messages in four languages</li><li>GST invoices, UPI QR, statements</li><li>Excel import, PIN lock, offline app</li></ul>
+      <ul><li>Clients, documents, deadlines and jobs</li><li>Messages in English, Hindi and Telugu</li><li>GST invoices, part payments, UPI QR, statements</li><li>Expenses, Excel import, PIN lock, offline app</li></ul>
       <a class="btn lt" href="app.html">Start free</a>
     </div>
     <div class="plan">
       <h3>Pro</h3>
       <div class="amt">₹999 <small>a year + GST</small></div>
-      <p class="who">For a practice that would rather not track extensions itself.</p>
-      <ul><li>Everything in Free</li><li>Due-date changes sent to you each season</li><li>WhatsApp support from a person</li><li>We import your client list for you</li></ul>
+      <p class="who">For anyone who would rather not set it up alone.</p>
+      <ul><li>Everything in Free</li><li>WhatsApp support from a person</li><li>We import your client list for you</li><li>We set up your services, invoice and messages with you</li></ul>
       <a class="btn dk" href="#contact" data-buy>Get Pro</a>
     </div>
   </div>
-  <p class="mkt">Cloud software for CA firms usually costs ₹5,000 to ₹7,000 a year because it's built for teams. Practice Hub is built for one practitioner, and priced for that.</p>
+  <p class="mkt">Practice Hub is built for one person running their own practice or business, and priced for that.</p>
 </div></section>
 
 <section id="faq" class="rule"><div class="w faq">
   <h2>Questions</h2>
   <div>
     <details><summary>Where is my data stored?</summary><p>In your browser on this device, and in a folder on your computer if you link one, with a backup file for each day. There is no Practice Hub server.</p></details>
-    <details><summary>What if I clear my browser or change computers?</summary><p>Your linked folder still has everything. You can also export a backup and restore it on another computer.</p></details>
+    <details><summary>What if I clear my browser or change computers?</summary><p>If you linked a folder, it still has everything. You can also export a backup and restore it on another computer. Without either, the data cannot be recovered, so set one up on the first day.</p></details>
+    <details><summary>I am not a CA. Can I use it?</summary><p>Yes. Choose freelancer, repair, coaching or other service business when you start. The tax wording and due dates disappear, and quotes, jobs, bills, payments and expenses stay.</p></details>
+    <details><summary>Do I need AI or an API key?</summary><p>No. Messages, entries by typing and answers about your own data work offline without AI. If you connect your own key, phone numbers, emails, UPI IDs, PAN and GSTIN are replaced before text is sent. A bill photo is sent whole, so the app asks first.</p></details>
     <details><summary>Does it replace Tally or the filing utilities?</summary><p>No. It handles follow-ups, documents, fees and deadlines. Keep filing and bookkeeping where they are.</p></details>
     <details><summary>Does it send WhatsApp messages by itself?</summary><p>No. It opens the chat with the message typed; you press send. Your number stays safe from spam blocks.</p></details>
     <details><summary>Are the invoices GST compliant?</summary><p>They show both GSTINs, SAC, place of supply, CGST + SGST or IGST, amount in words and a serial number per financial year. Review the format for your practice before relying on it.</p></details>
-    <details><summary>Are the due dates always right?</summary><p>They follow the standard calendar. When a date is extended, use Extend. Always confirm on the official portal.</p></details>
+    <details><summary>Are the due dates always right?</summary><p>They follow the usual calendar, plus the extensions we publish. A date can still be late or missing, so always confirm on the official portal. You can change any date yourself.</p></details>
     <details><summary>Can my staff use it?</summary><p>Not yet. It's built for one person on one device. Shared access for firms is planned.</p></details>
   </div>
 </div></section>
@@ -614,11 +659,13 @@ drawNotes();
 /* story: each step picks a screen, a highlight and an overlay */
 const STEPS = [
   // co: callout note. a = point it marks (% of the screenshot), at = where the note sits (% of the laptop), m = the same on phones
-  { s: 'dash', lbl: 'Dashboard', hl: [18.6, 18.8, 79.4, 28.7], co: { t: '₹12,500 overdue. Counted for you.', a: [25, 33.5], at: [-4, -17], m: [2, 104], r: -4 } },
-  { s: 'out', lbl: 'Outbox', hl: [19.9, 29, 77, 20], ping: [86.8, 39.5], co: { t: 'Already written. Just press send.', a: [86.8, 39.5], at: [60, -17], m: [40, 104], r: 3 } },
-  { s: 'out', lbl: 'Outbox', hl: [22.6, 45.3, 9.8, 4.2], ov: 'chat', co: { t: 'Pick the language once per client', a: [27.5, 47.4], at: [52, 103], m: [44, 104], r: -2 } },
-  { s: 'work', lbl: 'Work', hl: [18.6, 53, 79.4, 46.5], ov: 'stamp', co: { t: 'Cards move on their own as papers arrive', a: [27, 64], at: [-4, 103], m: [2, 104], r: 2 } },
-  { s: 'inv', lbl: 'Invoice', hl: [74.5, 62.8, 17.2, 17.2], co: { t: 'Scan → GPay opens with ₹12,500 filled in', a: [83, 71], at: [58, 103], m: [36, 104], r: -3 } },
+  { s: 'dash', lbl: 'Dashboard', hl: [18.6, 18.8, 79.4, 34.1], co: { t: '₹12,500 overdue. Counted for you.', a: [25, 30], at: [-4, -17], m: [2, 104], r: -4 } },
+  { s: 'out', lbl: 'Outbox', hl: [19.7, 28.6, 77.4, 21], ping: [86.8, 39.5], co: { t: 'Already written. Just press send.', a: [86.8, 39.5], at: [60, -17], m: [40, 104], r: 3 } },
+  { s: 'out', lbl: 'Outbox', hl: [22.4, 45.2, 9.8, 4.2], ov: 'chat', co: { t: 'Pick the language once per client', a: [27.5, 47.4], at: [52, 103], m: [44, 104], r: -2 } },
+  { s: 'work', lbl: 'Work', hl: [18.6, 53, 79.4, 46.5], ov: 'stamp', co: { t: 'Cards move on their own as papers arrive', a: [28, 62], at: [-4, 103], m: [2, 104], r: 2 } },
+  { s: 'inv', lbl: 'Invoice', hl: [74.6, 63.9, 17.3, 17.4], co: { t: 'Scan → GPay opens with ₹12,500 filled in', a: [83, 71], at: [58, 103], m: [36, 104], r: -3 } },
+  { s: 'fees', lbl: 'Fees', hl: [19.7, 43.8, 77.4, 9], co: { t: '₹7,500 left. Nothing to work out.', a: [59, 46], at: [-4, -17], m: [2, 104], r: -3 } },
+  { s: 'chat', lbl: 'Assistant', hl: [71.1, 18.6, 28, 23.6], co: { t: 'Nothing is saved until you say so', a: [73.5, 39], at: [56, 103], m: [40, 104], r: 3 } },
   { s: 'dash', lbl: 'Saved on this computer', ov: 'files', co: { t: 'On your PC. Not on ours.', a: [50, 22], at: [62, -17], m: [40, 104], r: 4 } }
 ];
 const hl = $('#hl'), ping = $('#ping'), stage = $('#stage'), dots = $('#dots');
