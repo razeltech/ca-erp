@@ -27,7 +27,7 @@ with sync_playwright() as p:
     J("closeM();go('exp')"); pg.click('text=+ Add expense'); pg.fill('#m_amt','5000'); pg.click('#mod >> text=Save'); J("Object.assign(db.fees[0],{paid:true,paidOn:today(),mode:'UPI'});R()")
     ok('profit',J("cashM(ym(T0())).left")==15000 and '₹15,000' in T()); pg.click('text=Repeat'); ok('repeat prefilled',pg.input_value('#m_amt')=='5000'); pg.click('#mod >> text=Save'); ok('repeat adds',J('db.exp.length')==2)
     pg.click('text=Edit >> nth=0'); pg.fill('#m_amt','1000'); pg.click('#mod >> text=Save'); ok('edit keeps count',J('db.exp.length')==2 and J("cashM(ym(T0())).left")==14000,J("cashM(ym(T0())).left"))
-    J("db.firm.gst=18"); ok('GST is not counted as profit',J("cashM(ym(T0())).got")==16949); J("db.firm.gst=0")
+    J("db.firm.gst=18;db.fees.forEach(f=>f.gst=18)"); ok('GST is not counted as profit',J("cashM(ym(T0())).got")==16949); J("db.firm.gst=0;db.fees.forEach(f=>f.gst=0)")
     J("go('dl')"); ok('no tax dates',J('DL().length')==0); pg.fill('#rt','Backup check'); pg.fill('#rd','28'); pg.click('.pane >> text="Add"'); ok('repeating work makes job',J("autoWork(),db.work.some(w=>w.t=='Backup check')"))
     ok('no errors',not pg.errs,pg.errs)
     for k in ['freelance','repair','coach','other']:

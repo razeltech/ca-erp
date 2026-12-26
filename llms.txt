@@ -15,7 +15,7 @@
 - Messages in English, formal English, Hindi and Telugu, chosen per client.
 - Work tracker: every filing due in 30 days moves from waiting for documents to filed, with the acknowledgement / ARN / SRN.
 - Compliance calendar: GSTR-1, GSTR-3B, GSTR-9, CMP-08, TDS, advance tax, ITR, tax audit, AOC-4, MGT-7, DIR-3 KYC, LLP forms, plus custom rules. GST returns follow each client's type (monthly, quarterly or composition). Extensions published by Razel Tech apply automatically; users can also set their own.
-- GST invoices and receipts: per-financial-year numbering, GSTIN, SAC, place of supply, CGST + SGST or IGST, amount in words, and a UPI QR code for the balance. Part payments and a receipt for each payment. The biller's PAN and bank details, and a "Not registered under GST" line, are optional.
+- GST invoices and receipts: per-financial-year numbering, GSTIN, SAC, place of supply, CGST + SGST or IGST, amount in words, and a UPI QR code for the balance. Part payments and a receipt for each payment. The biller's PAN and bank details, and a "Not registered under GST" line, are optional. Bills can hold several items with quantity and rate, a logo, a signature and a Udyam number. Each invoice keeps its own GST rate, and unregistered users are warned near the GST registration limit.
 - TDS: a TDS % per client, net payable on bills, QR codes and reminders, and TDS by client for each year to check against Form 26AS.
 - Year-end pack: one Excel file with invoices, receipts, TDS by client, expenses and GST by month.
 - Expenses and profit by month and financial year.

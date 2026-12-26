@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.0 (December 2026)
+
+The complete version. From here on: fixes and due dates only, guided by the people who use it.
+
+- **Several items on one bill,** each with a quantity and rate. The total is worked out for you.
+- **GST rate kept on each invoice,** so a new rate, or registering for GST later, does not change old bills, profit or the year-end pack.
+- **GST limit warning** when your billing for the year nears the registration limit, if you are not registered.
+- **Your logo, signature and Udyam (MSME) number** on bills.
+
 ## v4.8 (December 2026)
 
 Bills for clients who deduct TDS, and one file for the year end.
