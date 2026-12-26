@@ -128,7 +128,6 @@ To move to a different computer or browser, use **Export backup** in the old ver
 | `llms.txt` | Helps AI search engines describe Practice Hub (the Google sitemap lives at razeltech.github.io/sitemap.xml) |
 | `assets/icons/` | App, browser and search-result icons |
 | `assets/site/` | Screenshots used on the website |
-| `docs/PRODUCT.md` | Product positioning, pricing ideas and roadmap |
 | `tests/` | Automatic checks. Run `python tests/run.py` |
 | `CHANGELOG.md` | Version history |
 
