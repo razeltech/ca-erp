@@ -17,6 +17,7 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 
 | Area | What you get |
 |---|---|
+| **My day** | **Start my day** walks you through payments, messages, invoices and today's jobs. **Close my day** sums it up, carries unfinished jobs to tomorrow and saves a backup. |
 | **Dashboard** | Today's plan: overdue fees, deadlines this week, clients with missing documents, new inquiries. |
 | **Outbox** | Ready-to-send messages for every client who needs one. Click **WhatsApp**, **Email** or **Copy**. Messages are available in English, formal English, Hindi or Telugu. |
 | **Work** | A board for every filing due in the next 30 days: *waiting for documents → ready → in progress → filed*. Cards move by themselves as documents arrive. **Mark filed** records the date and acknowledgement / ARN / SRN and drafts a confirmation message for the client. Add your own tasks too. |
@@ -39,10 +40,10 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 ## Getting started (2 minutes)
 
 1. **Open <https://razeltech.github.io/ca-erp/app.html>**, or double-click `app.html` in this folder. Chrome or Edge is recommended.
-2. Fill in the setup card: firm name, phone, UPI ID and GST %. Or click **Try with demo data** to explore first.
-3. Go to **Settings → Data → Link a folder (auto-save)** and pick a folder, for example `Documents\Practice Hub Data`.
+2. Click **Set up my practice** and follow the screens: firm details, services, sign-in PIN and save folder. Or click **Look around with sample clients** to explore first. If you charge GST, add your GSTIN and rate in **Settings**.
+3. If you skipped the save folder, go to **Settings → Data → Link a folder (auto-save)** and pick a folder, for example `Documents\Practice Hub Data`.
    From then on every change is saved to that folder automatically, with a dated backup each day.
-4. Add your clients and fees. The Outbox and Dashboard fill themselves.
+4. Add your clients and fees. Then click **Start my day** each morning and **Close my day** when you finish.
 
 There's nothing to install and no account to create.
 
@@ -56,6 +57,7 @@ There's nothing to install and no account to create.
 - **Clients → Import** brings in a client list from Excel (`.xlsx`) or CSV.
 - **Settings → Clients → Excel (CSV)** and **Fees → Excel (CSV)** export your data for Excel.
 - The app reminds you if you haven't backed up in a while.
+- The website and installed versions update by themselves when you are online. Your data is kept. A copy of `app.html` opened as a file does not update.
 - The website version is the same file: it has no server, no analytics and no login. Your data lives only in the browser you open it in.
 - The PIN is stored separately from your data, as a salted hash, and is never part of a backup file.
 

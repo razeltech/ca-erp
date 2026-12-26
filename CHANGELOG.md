@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.2 (December 2026)
+
+A clear start and end to every day.
+
+- **Welcome and setup:** first-time screens for your firm, your services, a sign-in PIN, a save folder and your clients. Or look around with sample clients, or restore a backup.
+- **Start my day:** record payments, send messages one at a time, invoice finished work, then choose today's jobs. Steps with nothing to do are skipped.
+- **Close my day:** see what was collected, sent, filed and invoiced. Unfinished jobs carry to tomorrow, with a note for yourself and a backup.
+- **Sign-in screen** greets you by name. With a PIN set, you can sign out when you close the day.
+- **Always up to date:** the installed app checks for a new version when it opens, reconnects or comes back into view. It updates by itself if you have just opened it, otherwise it asks first. Offline use is unchanged.
+- Due dates for services you don't offer are switched off during setup.
+
 ## v4.1 (December 2026)
 
 One connected path from first inquiry to money received.
