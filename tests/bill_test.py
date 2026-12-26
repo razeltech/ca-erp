@@ -37,6 +37,15 @@ with sync_playwright() as p:
     ok('older data gets its rate',J("(()=>{const x=JSON.parse(JSON.stringify(db));x.fees.forEach(f=>delete f.gst);x.firm.gst=18;return migrate(x).fees.every(f=>f.gst==18)})()"))
     # with items and GST in another state
     J("(()=>{Object.assign(cl('c3'),{gstin:'27ABCDE1234F1Z5'});db.fees.push({id:'g',cid:'c3',desc:'Two things',amt:2360,items:[{d:'A',q:1,r:1180},{d:'B',q:2,r:590}],gst:18,due:'2027-01-01',on:'2026-12-26',inv:'INV/2026-27/090'});db.firm.sac='998311';save()})()")
+    bad=[]
+    for L in([[1,100]]*3,[[3,33.33],[7,19.99],[1,0.01]],[[2.5,99.5],[1,1]],[[1,999.99]]*7,[[0.333,1000]],[[1,1180]]):
+        for st,rate in(('36',18),('27',18),('36',5),('36',0)):
+            pg.evaluate("x=>{const[L,st,rate]=x;cl('c1').gstin=st+'ABCDE1234F1Z5';db.fees=db.fees.filter(f=>f.id!='r');const it=L.map(([q,r],i)=>({d:'i'+i,q,r}));db.fees.push({id:'r',cid:'c1',desc:'r',amt:itSum(it),items:it,gst:rate,due:'2027-01-01',on:'2026-12-26',inv:'R/1'})}",[L,st,rate])
+            with pg.context.expect_page() as e: J("invoice('r')")
+            w=e.value; w.wait_for_load_state(); n=w.evaluate("()=>{const num=s=>Math.round(+s.replace(/[^\\d.]/g,'')*100),R=[...document.querySelectorAll('table tr')].map(r=>[...r.cells].map(c=>c.innerText)),g=k=>{const r=R.find(r=>r[0].startsWith(k));return r?num(r[r.length-1]):0};return[R.filter(r=>r.length>3&&/^\\d+$/.test(r[0])).reduce((a,r)=>a+num(r[r.length-1]),0),g('CGST'),g('SGST'),g('IGST'),g('Total')]}"); w.close()
+            if n[0]+n[1]+n[2]+n[3]!=n[4] or n[1]!=n[2] or (rate>0)!=(n[1]+n[3]>0): bad.append((L[:2],st,rate,n))
+    ok('every bill adds up to the paisa',not bad,bad); J("db.fees=db.fees.filter(f=>f.id!='r');cl('c1').gstin='';save()")
+    s=J("(()=>{const f={id:'r',cid:'c1',amt:6999.93,gst:18,on:'2026-12-26',due:'2026-12-26',inv:'R'},g=gstOf(f);return [g.base,g.tax].join()})()"); ok('pack split adds up too',s=='5932.15,1067.78',s)
     # logo, signature, Udyam
     J("go('set')"); pg.fill('#sa','Unsaved street'); pg.set_input_files('#pic_logo input',{'name':'l.png','mimeType':'image/png','buffer':png(1600,500)}); pg.wait_for_function("F().logo"); pg.set_input_files('#pic_sign input',{'name':'s.png','mimeType':'image/png','buffer':png(300,100)}); pg.wait_for_function("F().sign"); ok('typed text not lost',pg.input_value('#sa')=='Unsaved street'); ok('pictures kept small',J("F().logo.length")<150000)
     pg.set_input_files('#pic_logo input',{'name':'x.png','mimeType':'image/png','buffer':b'nope'}); pg.wait_for_timeout(300); ok('bad picture refused, old one kept','picture' in pg.dlg[-1] and J("!!pic('logo')"),pg.dlg[-1])
