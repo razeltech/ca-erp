@@ -19,6 +19,7 @@
 - TDS: a TDS % per client, net payable on bills, QR codes and reminders, and TDS by client for each year to check against Form 26AS.
 - Year-end pack: one Excel file with invoices, receipts, TDS by client, expenses and GST by month.
 - Expenses and profit by month and financial year.
+- Bank and cash balance: a passbook built from recorded payments and expenses, and a self-check that compares it with the real bank balance and points to the entries to verify.
 - Recurring fees, client statements, Excel/CSV client import, PIN lock, installable offline app.
 - Built-in assistant that answers questions and makes entries from typed sentences ("Ravi paid 3500") without an AI key. Optional AI with the user's own key: Claude, ChatGPT, Gemini, Groq, OpenRouter, or local AI through Ollama.
 

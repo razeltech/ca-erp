@@ -1,5 +1,15 @@
 # Changelog
 
+## v5.1 (December 2026)
+
+Asked for by a CA who reviewed the app: a bank balance you can check yourself.
+
+- **Bank and cash balance** on the Expenses page. Enter your opening balance once. Every payment you record adds to it and every expense takes from it. Cash is kept apart from money in the bank.
+- **Check with my bank:** type the balance your bank shows. The app says if it matches. If not, it shows the gap, what usually causes it, and which entries to look at first.
+- **Passbook** for bank and for cash, with a running balance and a tick for each entry you have seen in your statement.
+- **Other money in or out:** your own money, loans, cash deposited or withdrawn. These change the balance but not your profit.
+- The year-end pack gains a bank book, a cash book and the closing balances. The assistant answers "What is my bank balance?".
+
 ## v5.0 (December 2026)
 
 The complete version. From here on: fixes and due dates only, guided by the people who use it.

@@ -7,7 +7,7 @@ Works without internet, needs no login and no AI key, and your data stays on you
 
 <p align="center"><b><a href="https://razeltech.github.io/ca-erp/">Website</a></b> · <b><a href="https://razeltech.github.io/ca-erp/app.html">Open the app</a></b> · <b><a href="https://razeltech.github.io/ca-erp/app.html?demo">Try with demo data</a></b></p>
 
-<p align="center">Version 5.0 · by <b>Razel Tech</b></p>
+<p align="center">Version 5.1 · by <b>Razel Tech</b></p>
 
 ---
 
@@ -31,7 +31,8 @@ Every morning, Practice Hub tells you **who to chase and what to say**:
 | **GST invoices** | Supplier and client GSTIN, SAC code, place of supply, CGST + SGST for the same state or IGST for another state, amount in words. Unpaid invoices carry a **UPI QR code** for the exact amount, and your PAN and bank details if you add them. Not registered for GST? The bill can say so, and the app warns you as your yearly billing nears the registration limit. Add your logo, signature and Udyam number too. |
 | **UPI QR** | Click **QR** on any fee to show a scan-to-pay code that opens GPay, PhonePe or Paytm with the amount and invoice number filled in. Made inside the app, offline. |
 | **Expenses and profit** | Record what you spend and see what you keep, by month and financial year. A simple view of cash in and out, not a set of accounts. |
-| **Year-end pack** | One Excel file for a financial year: summary, invoices, receipts, TDS by client, expenses and GST by month. |
+| **Bank and cash balance** | Enter your opening balance once. Payments add to it and expenses take from it, with cash kept apart from the bank. Includes a passbook with a running balance and a tick for entries seen in your statement, plus other money in or out (own money, loans, cash deposits or withdrawals) that change the balance without affecting profit. **Check with my bank** compares it with your real balance and shows what to look at when they differ. |
+| **Year-end pack** | One Excel file for a financial year: summary, invoices, receipts, TDS by client, expenses, GST by month, bank book, cash book and closing balances. |
 | **Business profiles** | Not a CA? Choose freelancer, repair, coaching or another service business during setup, or later in Settings. Filings become jobs and tax terms disappear. |
 | **Recurring fees** | Monthly, quarterly or yearly retainers (e.g. *GST filing ₹1,500/month*) raise their own invoice on the right day. Pause and resume any time. |
 | **Client statement** | A running ledger of invoices and payments with the balance due. Print it (with a QR for the balance) or send the summary on WhatsApp in the client's language. |
@@ -130,7 +131,7 @@ The built-in assistant is **not AI**. It is a set of rules inside the app, so it
 **To ask something, use plain words.** The answers are worked out from your own records:
 
 - *What should I do first today?*
-- *Who owes me money?* · *How much did I collect this month?* · *What is my profit?*
+- *Who owes me money?* · *How much did I collect this month?* · *What is my profit?* · *What is my bank balance?*
 - *Who has missing documents?* · *What is not filed yet?* · *What is not invoiced?*
 - *GST deadlines* · *Which quotes are open?*
 - *Rohit* (everything about one client)

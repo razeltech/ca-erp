@@ -80,7 +80,7 @@ with sync_playwright() as p:
         with pg.expect_download() as d: pg.click('#mod >> text=Download')
         x=out/f'pack{y}{n}.xlsx'; d.value.save_as(x); return book(x)
     k=pack('2026-27'); D=datetime.date
-    ok('sheets',list(k)==['Summary','Invoices','Receipts','TDS by client','Expenses','GST by month'],list(k))
+    ok('sheets',list(k)==['Summary','Invoices','Receipts','TDS by client','Expenses','Bank book','Cash book','GST by month'],list(k))
     ok('invoices sheet',len(k['Invoices'])==4 and k['Invoices'][1][1]==D(2026,6,1) and k['Invoices'][1][5:7]==['Work A & <B>',50000] and k['Invoices'][1][10:]==[59000,54000,5000,0,0] and sum(k['Invoices'][1][7:10])==9000,k['Invoices'])
     ok('invoice totals',k['Invoices'][3][10]==70800 and k['Invoices'][3][14]==11800,k['Invoices'][3]); ok('receipts by date paid',[x[1] for x in k['Receipts'][1:3]]==['INV/2025-26/001','INV/2026-27/001'] and k['Receipts'][3][6]==55180,k['Receipts'])
     ok('TDS sheet',k['TDS by client'][1]==[name,'AAAAA0000A','ABCD12345E',60000,5000,1000],k['TDS by client']); ok('only this year, text stays text',k['Expenses'][1:]==[[D(2026,5,1),'Rent','=1+1','Cash',3000],['Total','','','',3000]],k['Expenses'])
